@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7d6e0">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="2026-12-07 13:56">
+<meta name="build" content="2026-12-07 14:24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -123,6 +123,115 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 .tbl.stack td:first-child::before{display:none}
 }
 @media print{nav.chips{display:none}body{font-size:13px}.card,details{break-inside:avoid}}
+
+/* ===== v2: 큰 글씨 · 그림 체크리스트 · '이렇게 하면 끝' ===== */
+body{font-size:18px;line-height:1.7}
+.lead{font-size:16.5px}
+.note,.small,.muted{font-size:16px}
+table{font-size:16px}
+.tag{font-size:14px}
+nav.chips a{font-size:16px;padding:8px 14px}
+.when{font-size:15.5px}
+.ver{font-size:15px}
+.how>.hd h3{font-size:20px}
+.how>.hd .amt{font-size:16px}
+.how>.hd input,ul.check>li>input{width:28px;height:28px;flex:0 0 28px}
+.w6 dt{font-size:16px}
+.tbl.stack td::before{font-size:14px}
+h2{font-size:23px}
+
+/* 이렇게 하면 끝 */
+.doit{padding:14px 16px 8px;background:#fff}
+.doit .go{margin:0 0 4px;font-size:17px;font-weight:900;color:var(--pri)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;margin:0;padding:11px 0 11px 50px;border-bottom:1px dashed var(--line);font-size:18px;line-height:1.55}
+.steps>li:last-child{border-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:9px;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-weight:900;font-size:19px;line-height:36px;text-align:center}
+.steps>li.ok::before{content:"✔";background:var(--ok)}
+.steps .tap{background:#fff1b8;border-radius:5px;padding:0 5px;font-weight:800;white-space:nowrap}
+.steps .say{background:var(--pri2);border-radius:5px;padding:0 5px;font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:15.5px;font-weight:800;background:#f3eee8;color:#4a3f45;line-height:1.5}
+.pill.due{background:#fde3e3;color:#b3261e}
+.pill.won{background:#e1f3e8;color:#17683f}
+.pill.bring{background:#e6eefb;color:#2c5fa8}
+.warnline{margin:8px 0 6px;padding:10px 12px;border-radius:12px;background:var(--warnbg);color:#6e4300;font-weight:700;font-size:17px;line-height:1.5}
+details.more{margin:0;padding:0 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:#fcfaf8}
+details.more>summary{padding:13px 0;font-weight:800;color:var(--sub);font-size:16.5px}
+details.more[open]{padding-bottom:4px}
+details.more>.w6{padding:0 0 10px}
+.how:has(>.hd input:checked)>.doit,.how:has(>.hd input:checked)>details.more{opacity:.55}
+
+/* 그림 체크리스트 */
+.prog{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--line)}
+.prog .bar{flex:1;height:14px;border-radius:999px;background:#f1e7e0;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f08aa8,#d2557a);border-radius:999px;transition:width .3s}
+.prog b{font-size:18px;white-space:nowrap}
+.lane{margin:18px 0 6px}
+.lane-h{margin:0 0 4px;font-size:20px;font-weight:900;line-height:1.35}
+.lane-h small{display:block;font-size:15.5px;color:var(--sub);font-weight:700}
+.tile{display:flex;align-items:flex-start;gap:0;margin:9px 0;background:#fff;border:1.5px solid var(--line);border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden}
+.tile>input{width:30px;height:30px;flex:0 0 30px;margin:22px 0 0 12px;accent-color:var(--ok)}
+.tile>a{flex:1;min-width:0;display:flex;gap:12px;align-items:flex-start;padding:13px 10px 12px 12px;color:var(--ink);text-decoration:none}
+.tile .ico{flex:0 0 54px;height:54px;border-radius:16px;background:var(--pri2);font-size:31px;line-height:54px;text-align:center}
+.tile .tx{flex:1;min-width:0}
+.tile .tx>b{display:block;font-size:19px;line-height:1.35}
+.tile .one{display:block;margin-top:4px;font-size:17px;line-height:1.5;color:#3f4552}
+.tile .arr{align-self:center;font-size:28px;color:#cdbdb2;padding-left:2px}
+.tile:has(>input:checked){background:#f1faf5;border-color:#bfe5d2}
+.tile:has(>input:checked) .tx>b{text-decoration:line-through;color:#5f8a74}
+.tile:has(>input:checked) .one,.tile:has(>input:checked) .pills{opacity:.5}
+.tile:has(>input:checked) .ico{filter:grayscale(1);opacity:.55}
+.tile.done{background:#f1faf5;border-color:#bfe5d2}
+.tile.done>.mark{flex:0 0 30px;margin:20px 0 0 12px;font-size:26px;color:var(--ok);font-weight:900;text-align:center}
+.lane.l1 .ico{background:#fde3e3}.lane.l2 .ico{background:#fff1d6}.lane.l3 .ico{background:#e3f1ff}.lane.l4 .ico{background:#e7f6ec}
+h3.sub{margin:30px 0 4px;font-size:20px}
+
+/* 머복이 지도 */
+.road{position:relative;margin:10px 0;padding:4px 0}
+.road::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:4px;background:#efd9e1;border-radius:4px}
+.rn{position:relative;display:flex;gap:14px;align-items:flex-start;padding:8px 0}
+.rn .rd{flex:0 0 58px;height:58px;border-radius:50%;background:#fff;border:3px solid #efd9e1;font-size:28px;line-height:52px;text-align:center;position:relative;z-index:1}
+.rn>div{flex:1;min-width:0;padding-top:4px;font-size:17.5px;line-height:1.45}
+.rn>div>b:first-child{display:block;font-size:19px;color:var(--pri)}
+.rn [data-wk]{display:block;font-size:15.5px;color:var(--sub);font-weight:700}
+.rn.past{opacity:.45}.rn.past .rd{filter:grayscale(1)}
+.rn.past>div>b:first-child::after{content:" ✔";color:var(--ok)}
+.rn.next .rd{border-color:var(--pri);box-shadow:0 0 0 5px rgba(210,85,122,.15)}
+.rn.next>div>b:first-child::after{content:"다음";margin-left:8px;font-size:14.5px;background:var(--pri);color:#fff;border-radius:999px;padding:2px 9px;vertical-align:3px}
+
+/* 받을 돈 한눈에 */
+.money{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.mt{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:11px 12px;min-width:0}
+.mt .e{font-size:28px;line-height:1.1}
+.mt .n{display:block;font-size:24px;font-weight:900;color:#17683f;line-height:1.25;margin-top:4px;letter-spacing:-.5px}
+.mt .l{display:block;font-size:16px;font-weight:800;line-height:1.35}
+.mt .w{display:block;font-size:15.5px;color:var(--sub);font-weight:700;margin-top:2px;line-height:1.35}
+.mt.big{grid-column:1/-1;background:#eef9f2;border-color:#bfe5d2}
+.mt.big .n{font-size:30px}
+
+/* 선물 */
+.gift{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line)}
+.gift:last-child{border-bottom:0}
+.gift>input{width:28px;height:28px;flex:0 0 28px;margin:14px 0 0;accent-color:var(--ok)}
+.gift .ico{flex:0 0 52px;height:52px;border-radius:15px;background:#fff1d6;font-size:29px;line-height:52px;text-align:center}
+.gift .tx{flex:1;min-width:0;font-size:17px;line-height:1.5}
+.gift .tx>b{display:block;font-size:19px;line-height:1.35}
+.gift .tx .get{display:block;margin-top:2px}
+.gift .tx .hw{display:block;margin-top:5px;padding:7px 10px;border-radius:10px;background:#f7f3ef;font-size:16.5px}
+.gift:has(>input:checked) .tx>b{text-decoration:line-through;color:#5f8a74}
+.gift:has(>input:checked) .ico{filter:grayscale(1);opacity:.55}
+.cal{margin:8px 0}
+.cr{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.cr:last-child{border-bottom:0}
+.cr .cd{flex:0 0 76px;border-radius:12px;background:#fde3e3;color:#9b1c1c;text-align:center;padding:7px 4px;font-size:15.5px;font-weight:800;line-height:1.3}
+.cr .cd b{display:block;font-size:17px}
+.cr .ct{flex:1;min-width:0;font-size:17px;line-height:1.5}
+.cr .ct>b{font-size:18.5px}
+.cr .ct .hw{display:block;font-size:16px;color:#4a4f5c;margin-top:3px}
+.hl{background:linear-gradient(transparent 60%,#ffe08a 60%)}
+
+footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
 </style>
 </head>
 <body>
@@ -148,18 +257,19 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 </div></header>
 
 <nav class="chips" aria-label="바로가기">
-  <a href="#calc">주수 계산</a><a href="#today">오늘 할 일</a><a href="#card">삼성카드</a><a class="hot" href="#danger">🚨 바로 병원</a><a href="#timeline">주수별 타임라인</a><a href="#money">받을 돈</a><a href="#biz">사업자·세금</a><a href="#after">출산 후</a><a href="#dad">아빠 할 일</a><a href="#life">생활 수칙</a><a href="#food">음식·약</a><a href="#prep">준비물</a><a href="#myth">가짜 정보</a><a href="#contact">연락처</a><a href="#src">출처</a>
+  <a href="#calc">주수 계산</a><a href="#today">✅ 체크리스트</a><a href="#h-gift">🎁 무료 선물</a><a href="#card">삼성카드</a><a class="hot" href="#danger">🚨 바로 병원</a><a href="#timeline">주수별 타임라인</a><a href="#money">받을 돈</a><a href="#biz">사업자·세금</a><a href="#after">출산 후</a><a href="#dad">아빠 할 일</a><a href="#life">생활 수칙</a><a href="#food">음식·약</a><a href="#prep">준비물</a><a href="#myth">가짜 정보</a><a href="#contact">연락처</a><a href="#src">출처</a>
 </nav>
 
 <main class="wrap">
 
-<div class="card warn" style="margin-top:16px">
-  <b>읽는 법</b>
-  <ul>
-    <li>모든 항목은 <b>무엇 · 누가 · 언제 · 어디서 · 어떻게 · 왜</b> 순서예요. 정부·서울시·도봉구·국세청 공식 페이지와 법 조문으로 확인한 내용만 넣었고, 아직 발표 전인 것만 <span class="tag t-warn">바뀔 수 있음</span>으로 표시했어요 — 발표되면 이 앱을 업데이트해요.</li>
-    <li>건강 내용은 <b>담당 산부인과 의사의 지시가 항상 먼저</b>예요. 이 문서는 진료를 대신하지 않아요.</li>
-    <li>체크박스에 체크하면 이 기기(브라우저)에 저장돼요. 주수 계산기도 한 번 넣으면 기억해요.</li>
-  </ul>
+<div class="card warn" style="margin-top:16px;font-size:17.5px">
+  <b style="font-size:19px">📖 이렇게 보면 돼요</b>
+  <ol class="steps" style="margin-top:4px">
+    <li>맨 위 <a href="#calc">①</a>에 <b>출산예정일</b> 넣기 → 모든 날짜가 달력 날짜로 바뀌어요.</li>
+    <li><a href="#today">② 체크리스트</a>만 위에서부터 하나씩. 제목을 누르면 <b>"이렇게 하면 끝"</b> 순서가 나와요.</li>
+    <li>끝낸 건 네모 ☑ (이 폰에 저장돼요). 긴 설명은 <b>"자세히 보기"</b>를 눌렀을 때만 나와요.</li>
+  </ol>
+  <p class="note" style="margin:6px 0 0">건강은 담당 산부인과 의사 말이 먼저예요. 공식 자료로 확인한 것만 넣었고, 발표 전인 건 <span class="tag t-warn">바뀔 수 있음</span>으로 표시했어요.</p>
 </div>
 
 <!-- ===================== 계산기 ===================== -->
@@ -176,11 +286,67 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
   </div>
   <button type="button" id="calcReset">날짜 지우기</button>
 </div>
+<div class="card" id="road" style="scroll-margin-top:58px">
+  <h3 style="margin:0 0 2px;font-size:21px">🗺️ 머복이 지도 — 큰 일정만</h3>
+  <p class="note" style="margin:0 0 4px">위에 예정일을 넣으면 날짜가 나오고, 지난 건 ✔, 다음 일정엔 '다음'이 붙어요.</p>
+  <div class="road">
+    <div class="rn" data-w="11"><span class="rd">🩺</span><div><b>11주</b>1차 기형아 검사 · <b>태아보험은 이 전에</b><span data-wk="11"></span></div></div>
+    <div class="rn" data-w="16"><span class="rd">🩸</span><div><b>16주</b>보건소: 철분제 · 쿼드 검사 · 주차 표지<span data-wk="16"></span></div></div>
+    <div class="rn" data-w="20"><span class="rd">🔍</span><div><b>20~24주</b>정밀 초음파 · 첫 태동<span data-wk="20"></span></div></div>
+    <div class="rn" data-w="22.857"><span class="rd">🛡️</span><div><b>22주 6일</b>태아보험 태아특약 · 엄마보험 산모특약 <b>마감</b><span data-wk="22.857"></span></div></div>
+    <div class="rn" data-w="24"><span class="rd">🍬</span><div><b>24~28주</b>임신성 당뇨 검사<span data-wk="24"></span></div></div>
+    <div class="rn" data-w="27"><span class="rd">💉</span><div><b>27~36주</b>백일해 주사 (국민행복카드로 결제)<span data-wk="27"></span></div></div>
+    <div class="rn" data-w="28"><span class="rd">💓</span><div><b>28주</b>태동 세기 시작 · 진료 2주마다<span data-wk="28"></span></div></div>
+    <div class="rn" data-w="34.286"><span class="rd">🧳</span><div><b>34주 2일</b>산후도우미 신청 시작 (예정일 40일 전) · 출산가방<span data-wk="34.286"></span></div></div>
+    <div class="rn" data-w="36"><span class="rd">🚗</span><div><b>36주</b>매주 진료 · 카시트 설치 · 병원 가는 길 확인<span data-wk="36"></span></div></div>
+    <div class="rn" data-w="40"><span class="rd">🎉</span><div><b>40주</b>머복이 만나는 날<span data-wk="40"></span></div></div>
+  </div>
+</div>
 </section>
 
 <!-- ===================== 지금 할 일 ===================== -->
 <section id="today">
-<h2>② 오늘·이번 주 할 일 (순서대로)</h2>
+<h2>② 체크리스트 — 위에서부터 하나씩</h2>
+<div class="board-tiles">
+<div class="prog" id="prog"><b>📋 체크리스트</b><span class="bar"><i id="progBar"></i></span><b id="progTxt">0 / 0</b></div>
+<p class="note" style="margin:6px 2px 0">끝낸 건 왼쪽 네모를 눌러 ☑. 제목을 누르면 <b>"이렇게 하면 끝"</b> 순서가 나와요.</p>
+
+<div class="lane l4">
+  <p class="lane-h">✅ 이미 끝낸 것</p>
+  <div class="tile done"><span class="mark">✔</span><a href="#h-bogun"><span class="ico">🏥</span><span class="tx"><b>보건소 임산부 등록 (12/7)</b><span class="one">피검사 · 배지 · 엽산 · 축하 선물까지 받음</span></span><span class="arr">›</span></a></div>
+  <div class="tile done"><span class="mark">✔</span><a href="#h-flu"><span class="ico">💉</span><span class="tx"><b>독감 예방접종</b><span class="one">이번 겨울은 끝. 다시 안 맞아도 돼요</span></span><span class="arr">›</span></a></div>
+</div>
+
+<div class="lane l1">
+  <p class="lane-h">🔥 오늘 ~ 이번 주<small>12월 안에 끝내기</small></p>
+  <div class="tile"><input type="checkbox" data-k="t-card" aria-label="완료"><a href="#h-card"><span class="ico">💳</span><span class="tx"><b>국민행복카드 + 진료비 100만원</b><span class="one">카드 오면 <b>삼성카드 앱 → 국가바우처 → 진료비 신청</b></span><span class="pills"><span class="pill won">💰 100만원</span><span class="pill due">⏰ 오늘</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-epost" aria-label="완료"><a href="#h-epost"><span class="ico">📮</span><span class="tx"><b>우체국 엄마보험 (무료 태아보험)</b><span class="one">우체국 가서 <b>"엄마보험 가입하러 왔어요"</b></span><span class="pills"><span class="pill won">💰 보험료 0원</span><span class="pill due">⏰ 12/31까지</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-biz" aria-label="완료"><a href="#h-biz"><span class="ico">💼</span><span class="tx"><b>유이 사업자등록</b><span class="one"><b>손택스 앱 → 사업자등록 신청</b> (코드는 2문항으로)</span><span class="pills"><span class="pill won">💰 출산급여 240만 · 세금 감면</span><span class="pill due">⏰ 12/31까지</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-gov24" aria-label="완료"><a href="#h-gov24"><span class="ico">📱</span><span class="tx"><b>정부24 '맘편한 임신'</b><span class="one"><b>정부24 앱 → '맘편한 임신' → 코레일·교통비 체크</b></span><span class="pills"><span class="pill won">🚆 KTX 40% 할인</span><span class="pill due">⏰ 이번 주</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-bus" aria-label="완료"><a href="#h-bus"><span class="ico">🚌</span><span class="tx"><b>서울 임산부 교통비</b><span class="one"><b>몽땅정보통 → 임산부 교통비 → 영상 10분 → 신청</b></span><span class="pills"><span class="pill won">💰 70만원</span><span class="pill due">⏰ 카드 받으면 바로</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-carins" aria-label="완료"><a href="#h-carins"><span class="ico">🚗</span><span class="tx"><b>자동차보험 자녀 할인</b><span class="one">보험사에 전화 <b>"자녀 할인 특약 넣어 주세요"</b></span><span class="pills"><span class="pill won">💰 6~23% 할인</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-meds" aria-label="완료"><a href="#h-meds"><span class="ico">💊</span><span class="tx"><b>먹는 약·영양제 점검</b><span class="one"><b>1588-7309</b>에 약 이름 불러 주기 (무료)</span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-gift" aria-label="완료"><a href="#h-gift"><span class="ico">🎁</span><span class="tx"><b>무료 선물 신청</b><span class="one">신청만 하면 오는 곳부터 (허그박스·압타클럽 등)</span><span class="pills"><span class="pill won">🎁 6곳 + 매달 추첨</span></span></span><span class="arr">›</span></a></div>
+</div>
+
+<div class="lane l2">
+  <p class="lane-h">⏰ 1차 기형아 검사(11주) 전<small><span data-wk="11"></span></small></p>
+  <div class="tile"><input type="checkbox" data-k="t-fetal" aria-label="완료"><a href="#h-fetal"><span class="ico">🛡️</span><span class="tx"><b>머복이 태아보험</b><span class="one">2~3곳 <b>같은 조건</b>으로 견적 → 11주 전에 가입</span><span class="pills"><span class="pill won">💰 월 3~5만원대가 보통</span><span class="pill due">⏰ 마감 22주 6일</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-hosp" aria-label="완료"><a href="#h-hosp"><span class="ico">🏨</span><span class="tx"><b>분만 병원 정하기</b><span class="one">다니는 병원에 <b>"여기서 분만도 하세요?"</b></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-joriwon" aria-label="완료"><a href="#h-joriwon"><span class="ico">🛏️</span><span class="tx"><b>산후조리원 예약</b><span class="one">2~3곳 투어 → 1곳 <b>계약금만</b> 걸기</span><span class="pills"><span class="pill won">💰 2주 약 500만 (안심 조리원 250만)</span></span></span><span class="arr">›</span></a></div>
+</div>
+
+<div class="lane l3">
+  <p class="lane-h">🌱 16주 ~ 20주쯤<small><span data-wk="16"></span></small></p>
+  <div class="tile"><input type="checkbox" data-k="t-folic" aria-label="완료"><a href="#h-bogun"><span class="ico">🩸</span><span class="tx"><b>보건소 한 번 더</b><span class="one"><b>철분제 5개월치 + 쿼드 검사 + 주차 표지</b></span><span class="pills"><span class="pill won">💰 무료</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-gasa" aria-label="완료"><a href="#h-gasa"><span class="ico">🧹</span><span class="tx"><b>서울형 가사서비스</b><span class="one"><b>몽땅정보통 → 서울형 가사서비스 → 신청</b></span><span class="pills"><span class="pill won">💰 70만원어치 (소득 조건)</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-saving" aria-label="완료"><a href="#h-saving"><span class="ico">🐷</span><span class="tx"><b>임산부 적금 (선택)</b><span class="one">하나 아이키움 적금 — <b>12/31까지</b></span></span><span class="arr">›</span></a></div>
+</div>
+
+<p class="note" style="margin:10px 2px">그 뒤 일정(정밀초음파·임당·백일해·출산가방·산후도우미)은 <a href="#road">🗺️ 머복이 지도</a>와 <a href="#timeline">⑤ 타임라인</a>에, 출산 후 할 일은 <a href="#after">⑧</a>에 있어요.</p>
+<h3 class="sub">👇 하나씩 자세히 — 위 순서 그대로</h3>
+
+</div>
 <div class="card ok">
   <p style="margin:0"><span class="done">✔ 12월 7일 완료</span> 보건소 임산부 등록 · 산전 혈액검사(채혈) · 임산부 배지 · 엽산제</p>
   <p class="note">혈액검사 결과는 며칠 뒤 <b>공공보건포털 e-health.go.kr → 모성검사</b>에서 폰으로 볼 수 있어요 → 캡처해서 산부인과 첫 진료 때 보여 주면 같은 피검사를 또 안 해요.</p>
@@ -189,11 +355,11 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
   <p style="margin:0"><span class="done">✔ 독감 예방접종 완료</span> (이번 겨울 접종 끝 — <b>한 번이면 충분</b>, 다시 안 맞아도 돼요)</p>
   <p class="note">이미 낸 접종비는 돌려받는 제도가 없어요. 대신 <b>앞으로 병원·약국·예방접종 비용은 국민행복카드로 결제</b>하면 진료비 100만원에서 빠져요 — 27~36주에 맞는 <b>백일해(Tdap)</b> 주사도 이 카드로 낼 수 있어요(<a href="#timeline">타임라인 27~36주</a>).</p>
 </div>
-<p class="note">위에서부터 순서대로 하면 돼요. 끝낸 건 제목 옆 네모를 눌러 체크하세요.</p>
 <h3>오늘</h3>
 <div class="how" id="h-card">
   <div class="hd"><input type="checkbox" data-k="t-card" id="t-card"><h3>삼성 국민행복카드 만들기 + 진료비 100만원 바우처 신청<span class="amt">임신·출산 진료비 100만원 · 오늘</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 100만원</span><span class="pill due">⏰ 오늘</span><span class="pill bring">📎 본인 인증만</span></div><ol class="steps"><li><b>카드 신청</b> — 베팡 앱(또는 삼성카드 모니모 앱)에서 <span class="tap">국민행복 삼성카드 V2</span> <b>신용카드</b>로, <b>유이 본인 명의</b>. 이미 했으면 2번으로.</li><li>카드가 집에 오면(며칠~1주) <b>삼성카드 앱</b> → <span class="tap">국민행복카드·국가바우처</span> → <span class="tap">임신·출산 진료비 신청</span>. 카드 신청 때 같이 체크했으면 이 단계는 끝.</li><li>다음 산부인과부터 이 카드를 내면서 <span class="say">"국민행복카드 바우처로 해 주세요"</span>. 남은 돈은 결제 문자에 나와요.</li></ol><p class="warnline">⚠ 바우처 신청 화면에 임신 정보가 안 뜨면 → 다니는 산부인과에 <b>"건강보험공단에 임신 등록해 주세요"</b> 전화 한 통.</p></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>나라에서 주는 <b>임신·출산 진료비 100만원</b>을 담는 카드예요. 이 카드로 병원비를 내면 100만원에서 먼저 빠져서 우리 돈이 안 나가요. 같은 카드로 <b>서울 교통비 70만원 · 산후조리경비 100만원</b>까지 받아요(<a href="#card">③ 카드 설명서</a>).</dd></div>
     <div><dt>누가</dt><dd><b>유이 본인 명의</b>로 만들어요(서울 교통비·산후조리경비는 산모 본인 카드에만 들어와요).</dd></div>
     <div><dt>언제</dt><dd><b>오늘.</b> 진료비 바우처는 바로 쓸 수 있고, 남은 돈은 <b>출산예정일부터 2년</b>이 지나면 사라져요.</dd></div>
@@ -206,12 +372,13 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li>카드는 보통 며칠~일주일 안에 집으로 와요.</li>
       </ol></dd></div>
     <div class="why"><dt>왜</dt><dd>진료비 100만원은 <b>병원비·약값·산전검사·주사(백일해 등)·초음파</b>에 다 써요. 카드가 늦으면 그동안 낸 병원비는 바우처로 못 돌려받아요. 그래서 <b>오늘 만들고, 다음 진료부터 이 카드로 결제</b>하는 게 핵심이에요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <div class="how" id="h-epost">
   <div class="hd"><input type="checkbox" data-k="t-epost" id="t-epost"><h3>우체국 '대한민국 엄마보험' 무료 가입 (무료 태아보험)<span class="amt">보험료 0원 · 이번 달(12월) 안에 · 22주 전에</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 보험료 0원</span><span class="pill due">⏰ 12월 31일까지</span><span class="pill bring">📎 신분증 · 임신확인서</span></div><ol class="steps"><li><b>유이 신분증 + 임신확인서</b>를 들고 집 근처 <b>아무 우체국</b>(보험 창구)으로.</li><li><span class="say">"대한민국 엄마보험 가입하러 왔어요"</span> → 서류 몇 장 쓰고 서명.</li><li>끝. 보험료 0원. <span class="small">(앱으로 하려면 '우체국 잇다 보험' 앱 → 임신확인서 사진 올리기)</span></li></ol><p class="warnline">⚠ 유이 몫 보장(임신중독증·임신성 당뇨 등)은 <b>22주 안</b>에 가입해야 붙어요. 판매가 12/31 끝날 수 있어서 이번 달에.</p></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>우체국이 보험료를 <b>전액 대신 내 주는</b> 공익보험(정식 이름: 무배당 우체국대한민국엄마보험). 소득 조건·건강검진 없어요. 2025년엔 출생아 절반쯤(13만여 명)이 가입했어요.
       <ul>
         <li><b>유이 보장(특약)</b>: 분만 때까지 — 임신중독증 <b>10만원</b>, 임신고혈압 <b>5만원</b>, 임신성 당뇨 <b>3만원</b>(각 1번)</li>
@@ -227,23 +394,25 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li>앱으로 하면 임신확인서 사진을 올려요.</li>
       </ol></dd></div>
     <div class="why"><dt>왜</dt><dd>이게 <b>우체국이 무료로 해 주는 태아보험</b>이에요(가입자가 머복이). 공짜인데 임신성 당뇨·고혈압처럼 꽤 흔한 일에 돈이 나와요. 다만 머복이 보장은 희귀질환 100만원뿐이라, 선천이상·인큐베이터·입원은 <a href="#h-fetal">아래 태아보험(유료)</a>으로 따로 준비해요. 둘 다 들어도 돼요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <div class="how" id="h-biz">
   <div class="hd"><input type="checkbox" data-k="t-biz" id="t-biz"><h3>유이 사업자등록 (홈택스)<span class="amt">올해 안에 · 업종코드는 아래 2문항으로 결정</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 출산급여 240만원 받는 조건</span><span class="pill due">⏰ 12월 31일까지</span></div><ol class="steps"><li>아래 <a href="#biz">⑦</a>의 <b>2문항</b>에 답해서 업종코드 정하기 → <b>921505</b> 또는 <b>940306</b>.</li><li><b>손택스 앱</b>(홈택스) → <span class="tap">신청/제출</span> → <span class="tap">사업자등록 신청(개인)</span>.</li><li>상호(채널 이름) · 개업일(<b>신청하는 날</b>) · 주소(집) · 업종코드 넣고 제출. 등록증은 2일 안에 앱으로 나와요.</li></ol><p class="warnline">⚠ 개업일을 <b>지난 날짜로 쓰지 말기</b> — 가산세가 붙고 세금 감면이 막힐 수 있어요.</p></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>유튜브 수익을 '사업'으로 등록하는 것. 업종코드에 따라 <b>5년 동안 소득세 50% 감면</b>을 받을 수 있느냐가 갈려요.</dd></div>
     <div><dt>언제</dt><dd><b>12월 31일 전에.</b> 2026년에 창업하면 지금 기준(서울 청년 50%)이 확정되고, 2027년 창업부터는 지역 구분이 바뀌는 새 기준이 적용될 예정이라 50%가 보장되지 않아요.</dd></div>
     <div><dt>어떻게</dt><dd><b><a href="#biz">⑦ 사업자등록·세금</a>의 2문항 체크 → 나온 코드로 홈택스 등록</b> (10분이면 끝, 등록증은 2일 안에 나와요)</dd></div>
     <div class="why"><dt>왜</dt><dd>사업자등록이 있어야 출산 후 <b>1인 사업자 출산급여 150만 + 서울 90만 = 240만원</b>을 깔끔하게 받아요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <h3>이번 주</h3>
 <div class="how" id="h-gov24">
   <div class="hd"><input type="checkbox" data-k="t-gov24" id="t-gov24"><h3>정부24 '맘편한 임신' 신청<span class="amt">KTX·SRT 40% 할인 · 산모수첩 · 서울 교통비 사전신청</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">🚆 KTX·SRT 40% (유이+1명)</span><span class="pill due">⏰ 이번 주 · 교통비보다 먼저</span><span class="pill bring">📎 임신확인서 사진</span></div><ol class="steps"><li><b>코레일톡 앱</b> 회원가입 먼저 (KTX 할인용).</li><li><b>정부24 앱</b> → 검색창에 <span class="tap">맘편한 임신</span> → <span class="tap">신청하기</span>.</li><li>체크: ☑ <b>맘편한 코레일</b> ☑ <b>서울 임산부 교통비 사전신청</b> ☑ 표준모자보건수첩(보건소에서 받았으면 빼기) → 신청.</li><li>이제 코레일톡에서 표 살 때 <b>'임산부' 할인</b>이 떠요.</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>임신 지원을 한 번에 신청하는 정부24 메뉴예요. 우리 집에 필요한 건 3가지예요.
       <ul>
         <li><b>맘편한 코레일</b> — 유이 + 같이 타는 1명이 <b>KTX·SRT·모든 열차 일반실 40% 할인</b>, KTX 특실을 일반실 값에. 출산예정일 뒤 1년까지 (2026년 9월부터 SRT도 같은 할인)</li>
@@ -261,12 +430,13 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li>코레일 할인은 등록이 끝나면 코레일톡에서 표 살 때 '임산부' 할인이 떠요.</li>
       </ol></dd></div>
     <div class="why"><dt>왜</dt><dd>교통비 70만원은 이 사전신청이 있어야 진행돼요. KTX 할인은 친정·시댁 갈 때 바로 쓰여요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <div class="how" id="h-bus">
   <div class="hd"><input type="checkbox" data-k="t-bus" id="t-bus"><h3>서울 임산부 교통비 70만원 신청<span class="amt">70만원 · 삼성카드 결제금액에서 자동으로 빠짐</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 70만원</span><span class="pill due">⏰ 카드 받으면 바로</span><span class="pill bring">📎 유이 본인 휴대폰</span></div><ol class="steps"><li>정부24 '맘편한 임신' 먼저 (바로 위 카드).</li><li><b>몽땅정보통</b>(umppa.seoul.go.kr) 로그인 → <span class="tap">임산부 교통비</span> → 교육 영상 1편(약 10분) 보기.</li><li>카드사 <b>삼성카드</b> 선택 + 같은 화면의 <span class="tap">서울 엄마 북돋움</span>(책 3권 무료)도 체크 → 신청.</li><li>1~3일 뒤 삼성카드 "사용 가능" 문자 → 그다음부터 <b>버스·지하철·택시·KTX를 그냥 이 카드로</b>. 카드값에서 자동으로 빠져요.</li></ol><p class="warnline">⚠ 유이 <b>본인 휴대폰 인증</b>으로만 돼요(남편 대리 X). 신청 뒤엔 카드사를 못 바꿔요.</p></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>서울시가 주는 교통비 70만원. 삼성카드로 <b>버스·지하철·택시(카카오T 등)·KTX·SRT·고속버스·서울 주유소·전기차 충전·기후동행카드 충전</b>에 결제하면, 따로 말 안 해도 카드값에서 자동으로 빠져요.</dd></div>
     <div><dt>누가</dt><dd><b>유이 본인만</b>(본인 휴대폰 인증, 대리 안 됨). 신청하는 날 기준 <b>서울에 90일 이상</b> 주민등록이 돼 있어야 해요.</dd></div>
     <div><dt>언제</dt><dd><b>카드 받은 뒤 바로.</b> 임신 중 ~ 출산 후 6개월 안에 신청, <b>출산예정일부터 1년</b> 안에 써요(남으면 사라짐).</dd></div>
@@ -279,12 +449,13 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li>서울시 승인 → 다음 날 지급 → 삼성카드가 1~2일 안에 "사용 가능" 문자</li>
       </ol></dd></div>
     <div class="why"><dt>왜·주의</dt><dd>버스·지하철은 <b>후불교통 되는 신용카드</b>여야 해요. 선불 교통카드 충전, 기차표 취소 위약금엔 안 써져요. 주유는 2026년 7월부터 <b>서울 주유소만</b> 돼요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <div class="how" id="h-carins">
   <div class="hd"><input type="checkbox" data-k="t-carins" id="t-carins"><h3>자동차보험 '자녀 할인' 특약 추가<span class="amt">임신 중부터 · 보험사별 약 6~23% 할인</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 보험료 약 6~23% 할인</span><span class="pill due">⏰ 지금</span><span class="pill bring">📎 임신확인서</span></div><ol class="steps"><li>우리 차 보험사 앱을 열거나 고객센터에 전화.</li><li><span class="say">"임신 중인데 자녀 할인 특약 넣어 주세요"</span>.</li><li>안내대로 <b>임신확인서 사진</b> 1장 보내기 (남편 명의 보험이면 가족관계증명서도). 남은 보험 기간만큼 돌려받아요.</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>차 보험에 <b>태아(임신 중)부터</b> 자녀가 있으면 보험료를 깎아 주는 특약. 이미 가입한 보험에 <b>중간에 추가해도</b> 할인돼요(남은 기간만큼 돌려줌).
       <ul>
         <li>삼성화재 다이렉트 '자녀사랑 할인': 태아~만 18세, 0.1~23.2%</li>
@@ -295,12 +466,13 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
     <div><dt>언제</dt><dd><b>지금 바로.</b> 지금 넣어야 남은 보험 기간 동안 할인을 받아요. 갱신할 때도 꼭 다시 체크.</dd></div>
     <div><dt>어떻게</dt><dd>보험사 앱/고객센터 → '자녀 할인 특약 추가' → <b>임신확인서 1장</b> 제출(남편 명의 보험이면 가족관계증명서 1장 추가).</dd></div>
     <div class="why"><dt>왜</dt><dd>전화 한 통으로 매년 몇만 원이 줄어요. 모르면 아무도 안 알려줘요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <div class="how" id="h-meds">
   <div class="hd"><input type="checkbox" data-k="t-meds" id="t-meds"><h3>지금 먹는 약·영양제·한약 점검<span class="amt">이번 주 · 전화 한 통</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 무료</span><span class="pill due">⏰ 이번 주</span></div><ol class="steps"><li>지금 먹는 약·영양제·한약 <b>사진 찍기</b> (약 봉투·통).</li><li><b>1588-7309</b>(한국마더세이프, 무료, 평일 낮)에 전화 → 이름 불러 주기.</li><li>들은 대로 정리. 갑상선약·우울증약 같은 건 <b>혼자 끊지 말고</b> 먼저 물어보기.</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>지금 먹는 약(감기약·피부약·여드름약·두통약·갑상선약 등), 영양제, 한약이 임신 중 괜찮은지 확인.</dd></div>
     <div><dt>어디서</dt><dd><b>한국마더세이프전문상담센터 <span class="tel">1588-7309</span></b> (무료, 평일 낮) — 약 이름을 불러 주면 전문가가 바로 답해 줘요. 또는 다음 산부인과 진료 때 약 봉투·영양제 사진 보여 주기.</dd></div>
     <div><dt>어떻게</dt><dd>
@@ -309,11 +481,12 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li><b>엽산</b>: 하루 0.4mg이면 충분(보건소 엽산제). 종합비타민을 같이 먹으면 <b>비타민A(레티놀)가 겹치지 않게</b> — 많이 먹으면 기형 위험이 있어서, 임산부용 종합비타민 하나로 정리하는 게 제일 간단해요.</li>
         <li>열·두통엔 <b>아세트아미노펜(타이레놀)</b>은 괜찮고, 이부프로펜·아스피린 같은 소염진통제는 20주 이후 피해요(⑪ 음식·약).</li>
       </ul></dd></div>
-  </dl>
+  </dl></details>
 </div>
 <div class="how" id="h-saving">
   <div class="hd"><input type="checkbox" data-k="t-saving" id="t-saving"><h3>임산부 우대 적금 (선택)<span class="amt">하나 아이키움 적금 최고 3.5% · 12월 31일까지</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12월 31일까지</span><span class="pill ">선택 — 모을 돈이 있을 때만</span></div><ol class="steps"><li><b>하나은행 앱</b> → 검색 <span class="tap">아이키움 적금</span> → 가입 (월 1만~30만원, 1년).</li><li><b>임신확인서 사진</b> 제출 → 임산부 우대 +1.5%p (최고 3.5%).</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>임신확인서를 내면 금리를 더 주는 적금.
       <ul>
         <li><b>하나 아이키움 적금</b>: 기본 2.0% + 임산부 <b>1.5%p</b>, 1년, 월 1만~30만원 · <b>2026년 12월 31일까지</b>(7만 좌 다 차면 조기 종료)</li>
@@ -321,13 +494,14 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
       </ul></dd></div>
     <div><dt>어떻게</dt><dd>은행 앱 또는 영업점에서 가입 → 임신확인서 제출(우대금리용).</dd></div>
     <div class="why"><dt>솔직히</dt><dd>월 30만원 1년이면 이자는 몇만 원 수준이에요. 어차피 모을 돈이 있으면 하고, 아니면 건너뛰어도 돼요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <h3>12주 전후까지 (1차 기형아 검사 전)</h3>
 <div class="how" id="h-fetal">
   <div class="hd"><input type="checkbox" data-k="t-fetal" id="t-fetal"><h3>머복이 태아보험 가입<span class="amt">1차 기형아 검사(11주) 전이 제일 좋음 · 늦어도 22주 6일</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 11주 전 <span data-wk="11"></span></span><span class="pill due">마감 22주 6일</span><span class="pill won">💰 월 3~5만원대가 보통</span></div><ol class="steps"><li>견적 조건을 이 문장 그대로 불러 주기: <span class="say">"30세 만기, 순수보장형, 비갱신 위주로 태아특약 + 실손 + 수술·입원·진단비 넣어 주세요"</span>.</li><li>이 조건으로 <b>2~3곳</b> 견적 받기 — 현대해상 · KB · 메리츠 (<a href="#h-fetal2">아래 카드</a>).</li><li>비교: <b>출생 후 월 3~5만원대</b>면 보통. <b>10만원 넘으면</b> 겹치는 특약 빼 달라고 하기.</li><li><b>11주(1차 기형아 검사) 전에</b> 휴대폰 전자서명으로 가입. 유이 병력·먹는 약은 <b>사실대로</b>.</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd><b>태아보험 = 어린이보험 + 태아특약 + 산모특약.</b> 뱃속에 있을 때 가입해서, 태어나자마자 생길 수 있는 일(선천이상 수술, 인큐베이터, 신생아 입원)부터 크면서 아픈 것·다친 것까지 보장해요. 실제 보장은 <b>태어난 날부터</b> 시작(산모특약은 임신 중부터).
       <br><span class="note"><b>우체국 무료 태아보험은?</b> 위 '대한민국 엄마보험'이 우체국이 무료로 해 주는 유일한 태아 보험이에요(머복이가 가입자). 그런데 머복이 보장은 <b>희귀질환 진단 100만원 1번(10년)</b>뿐이라, 선천이상 수술·인큐베이터·입원은 안 돼요. 그래서 엄마보험(무료)은 그냥 들고, <b>태아보험(유료)은 따로</b> 정하는 거예요.</span></dd></div>
     <div><dt>누가</dt><dd>계약자(보험료 내는 사람)는 유이나 남편, 피보험자는 <b>머복이(태아)</b>, 유이는 산모특약의 '종피보험자'로 같이 들어가요.</dd></div>
@@ -362,7 +536,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
       </ol></dd></div>
     <div class="why"><dt>왜·얼마나</dt><dd>나라가 이미 해 주는 게 있어요: <b>2세 미만 입원비 본인부담 0%</b>(급여), 국민행복카드 진료비(2세까지), 서울 미숙아 의료비 최대 2,000만원, 엄마보험 희귀질환 100만원. 그래서 태아보험은 <b>정해진 돈을 주는 담보(수술비·입원일당·진단비) + 실손</b> 위주로, 특약을 과하게 넣지 않는 게 핵심이에요. 견적 받을 때 "30세 만기·순수보장형·비갱신 위주, 태아특약 4가지 + 실손 + 수술·입원·진단비"로 같은 조건을 불러 주면 비교가 쉬워요.
       <br><span class="note">유이 본인 실손보험: 5세대 실손은 임신·출산 급여 의료비를 보장하지만 <b>분만예정일 280일 전(임신 전)에 가입한 경우만</b>이라, 지금 새로 들면 이번 임신 비용은 보장 안 돼요.</span></dd></div>
-  </dl>
+  </dl></details>
 </div>
 <div class="how" id="h-fetal2">
   <div class="hd"><h3>태아보험 어디로? — 많이 드는 곳 3곳 + 엄마들이 실제로 하는 방법<span class="amt">2026년 12월 기사·블로그·스레드·인스타 조사</span></h3></div>
@@ -402,7 +576,8 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 </div>
 <div class="how" id="h-joriwon">
   <div class="hd"><input type="checkbox" data-k="t-joriwon" id="t-joriwon"><h3>산후조리원 정하기<span class="amt">서울 일반실 2주 평균 약 500만원 · 반값 '서울형 안심 조리원'이 도봉에 있음</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12주 전후</span><span class="pill won">💰 2주 약 500만 · 안심 조리원 250만</span></div><ol class="steps"><li>집 근처 2~3곳에 전화해서 <b>투어 예약</b> — 마미캠프 <span class="tel">02-993-4300</span> · 에이치큐브 <span class="tel">02-995-8000</span> · 소중한맘 <span class="tel">02-903-0033</span>.</li><li>투어 때 <b>2주 총액·추가 요금·환불 규정</b> 묻기 → 마음에 드는 1곳에 <b>계약금만</b> 걸고 예약. 계약서 사진 찍기.</li><li><b>서울형 안심 조리원</b>(마미캠프, 250만원) 7월 출산분 모집이 나오면 이 앱에 올릴게요 → 붙으면 일반 조리원 취소 (입소 31일 전까지 전액 환불).</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>출산 후 2주 머무는 곳. 서울 평균은 <b>일반실 2주 약 480~505만원, 특실 약 760~810만원</b>(전국에서 제일 비싸요).
       <br><b>반값 방법:</b> 도봉 창동 <b>'마미캠프'</b>가 <b>서울형 안심 산후조리원</b>이에요. 표준요금 390만원 중 서울시가 140만원을 내 줘서 <b>본인부담 250만원</b>.</dd></div>
     <div><dt>누가</dt><dd>안심 조리원은 <b>신청일 기준 서울에 1년 이상 산 산모</b>. 일반 조리원은 조건 없음.</dd></div>
@@ -423,11 +598,12 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li>계약서 사진 찍어 두기.</li>
       </ol></dd></div>
     <div class="why"><dt>왜·돈</dt><dd>조리원비는 지원금으로 못 내요(서울 산후조리경비 100만원은 조리원 X). 대신 <b>남편이 회사원이면 연말정산 의료비 공제(200만원 한도)</b>에 넣을 수 있어요. 국민행복 삼성카드로 결제하면 7% 할인(월 한도 안에서)도 붙어요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 <div class="how" id="h-hosp">
   <div class="hd"><input type="checkbox" data-k="t-hosp" id="t-hosp"><h3>분만 병원 정하기<span class="amt">임신 12주 전후 · 다니는 산부인과가 분만을 안 하면 옮기기</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12주 전후 (늦어도 20주)</span></div><ol class="steps"><li>다니는 산부인과에 <span class="say">"여기서 분만도 하세요?"</span>.</li><li><b>한다</b> → 거기서 계속. <b>안 한다</b> → 아래 표에서 고르기 (도봉구 분만 병원은 <b>에이치큐브병원</b> 1곳).</li><li>옮길 병원에 <b>초진 예약</b> → 보건소 피검사 결과지·초음파 사진 챙겨 가기.</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>머복이를 낳을 병원. 동네 산부인과 중엔 <b>진료만 하고 분만은 안 하는 곳</b>이 많아서, 그런 곳이면 중기 전에 분만 병원으로 옮겨야 해요.</dd></div>
     <div><dt>누가</dt><dd>유이 + 남편이 같이 정해요. 진통 오면 남편이 운전해서 가야 하니까 <b>집에서 30분 안</b>이 기준.</dd></div>
     <div><dt>언제</dt><dd><b>12주 전후(1차 기형아 검사 무렵)까지</b> 정하면 여유 있어요. 옮길 거면 늦어도 20주 전에.</dd></div>
@@ -449,13 +625,14 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li>처음 가는 날 '초진 예약' → 지금까지 검사 결과(보건소 결과지·초음파 사진) 챙겨 가기.</li>
       </ol></dd></div>
     <div class="why"><dt>왜</dt><dd>진통은 밤에 오는 경우가 많고, 첫째는 진통이 길어요. 가까운 24시간 분만 병원이 제일 중요하고, 혹시 모를 상황엔 NICU가 있는 대학병원이 안전해요. 임신성 고혈압·당뇨처럼 위험 요인이 생기면 중간에 대학병원으로 옮기기도 해요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <h3>여유 있을 때</h3>
 <div class="how" id="h-bogun">
   <div class="hd"><input type="checkbox" data-k="t-folic" id="t-folic"><h3>도봉구보건소에서 공짜로 받는 것 챙기기<span class="amt">엽산제 · 철분제 · 산전검사 · 산모수첩 · 주차 표지 · 출산교실</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 전부 무료</span><span class="pill due">⏰ 다음 방문 16주</span><span class="pill bring">📎 임신확인서 · 신분증</span></div><ol class="steps"><li class="ok">12/7 등록 · 피검사 · 배지 · 엽산 · 임신 축하 선물 받음.</li><li>며칠 뒤 <b>e-health.go.kr</b> → <span class="tap">모성검사</span> → 결과 캡처 → 산부인과에 보여 주기 (같은 피검사 안 해도 돼요).</li><li><b>16주</b>에 보건소 3층 다시 — <b>철분제 5개월치 + 쿼드 검사 + 임산부 주차 표지</b>. 임신확인서·신분증 들고. <span data-wk="16"></span></li><li><b>20주 넘으면</b> 출산준비교실 · 간호사 집 방문(서울아기 건강첫걸음) 신청.</li></ol><p class="warnline">⚠ 철분제는 <b>16주부터</b> 먹기 시작해요. 늦게 가면 그만큼 늦게 먹게 되니 16주 되면 바로.</p></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>
       <ul>
         <li><b>엽산제</b> — 임신 12주까지 (오늘 받았으면 끝)</li>
@@ -482,45 +659,91 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li><b>출산교실·태교 프로그램 신청</b>: 서울시 임신출산정보센터 <b>seoul-agi.seoul.go.kr</b>에서 '도봉구' 프로그램 선택 → 신청. 문의 <span class="tel">02-2091-4554</span></li>
       </ol></dd></div>
     <div class="why"><dt>왜</dt><dd>보건소 검사는 무료라서 병원 검사비를 아끼고, 철분제는 <b>보건소 등록자만</b> 받아요. 임신 중기부터는 빈혈이 잘 생겨서 철분이 꼭 필요해요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <div class="how" id="h-gasa">
   <div class="hd"><input type="checkbox" data-k="t-gasa" id="t-gasa"><h3>서울형 가사서비스 신청 (청소·빨래 도우미)<span class="amt">연 70만원어치 · 임신 3개월부터</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 70만원어치</span><span class="pill due">⏰ 9주 이후 아무 때나</span></div><ol class="steps"><li><b>몽땅정보통</b> → <span class="tap">서울형 가사서비스</span> → 신청 (소득 판정은 서울시가 알아서 해요).</li><li>승인 문자가 오면 → 지정업체 목록에서 골라 <b>전화로 예약</b>.</li><li>1년 70만원어치 청소·빨래 도우미 → <b>배가 많이 나온 30주 이후나 출산 직후</b>에 쓰면 제일 좋아요.</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>인증받은 가사업체가 집에 와서 <b>청소·세탁</b>을 해 주는 서비스를 <b>1년에 70만원어치</b> 카드 바우처로 줘요.</dd></div>
     <div><dt>누가</dt><dd>서울에 사는 <b>임산부(임신 3개월 ~ 출산 후 1년)</b>, 소득이 <b>기준 중위소득 180% 이하</b>인 집. 소득은 신청하면 서울시가 판정해 줘요 — 안 되면 '부적합'으로 나올 뿐 손해는 없어요.</dd></div>
     <div><dt>언제</dt><dd>임신 3개월(9주쯤)부터. 몸이 무거워지는 <b>중기·후기나 출산 직후</b>에 쓰면 제일 도움 돼요.</dd></div>
     <div><dt>어디서</dt><dd>몽땅정보통(umppa.seoul.go.kr) 온라인 · 문의 도봉구청 가족정책과 <span class="tel">02-2091-3146</span></dd></div>
     <div><dt>어떻게</dt><dd>몽땅정보통 → '서울형 가사서비스' → 신청 → 승인되면 카드에 바우처 → 지정업체 목록에서 골라 예약.</dd></div>
     <div class="why"><dt>왜</dt><dd>임신 중엔 허리 숙이는 청소·무거운 빨래가 힘들고, 출산 직후엔 아기 돌보느라 집안일이 밀려요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
-<div class="how" id="h-free">
-  <div class="hd"><input type="checkbox" data-k="m-free" id="m-free"><h3>엄마들이 많이 챙기는 무료 선물·혜택 (지금도 하는 것만)<span class="amt">2026년 12월에 공식 페이지로 진행 여부 확인</span></h3></div>
-  <dl class="w6">
-    <div><dt>지금</dt><dd>
-      <ul>
-        <li><b>맘스다이어리</b>(앱) — 하루 사진 1장 + 글 한 줄로 육아일기를 쓰면 <b>책으로 무료 출판</b>. 매달 임신·출산 선물 세트(맘스팩) 추첨도 있어요(산모수첩 사진 필요). 임신 중 일기부터 써 두면 머복이 첫 책이 돼요.</li>
-        <li><b>토스뱅크 태아적금</b> — 임신 서류 없이 가입, 기본 1%, 월 20만원까지 12개월. 출산 후 머복이 이름으로 토스 아이통장을 만들면 <b>최고 5%</b>. 지금 가입하면 만기(2027년 12월) 전에 아이통장을 만들 수 있어요.</li>
-        <li><b>마미톡</b>(앱) — 다니는 산부인과가 제휴 병원이면 병원 바코드로 연결해서 <b>초음파 영상을 폰으로</b> 봐요(첫 진료 때 "마미톡 돼요?" 물어보기). 일부 기능은 유료라 결제는 안 해도 돼요.</li>
-        <li>산부인과 첫 진료 때 산모수첩·웰컴키트를 주는 병원이 많아요.</li>
-      </ul></dd></div>
-    <div><dt>30주쯤</dt><dd><b>하기스 허그박스</b>(맘큐) — 신생아 기저귀 샘플 + 산모용품. 맘큐 회원 가입 → 산모수첩 사진 → <b>배송비 3,500원</b>. 임신 중~출산 후 3개월, 아이디당 1번. 가입하면 기저귀 첫 구매 <b>50% 쿠폰(최대 2만원, 30일 유효)</b>이 나와서, <b>30주 이후</b>에 가입해 박스 받고 같은 달 신생아 기저귀를 쿠폰으로 사는 게 요령.</dd></div>
-    <div><dt>2027. 4. 1.~4.</dt><dd><b>베페 베이비페어</b>(코엑스 Hall A) — 이때 약 25주라 <b>유모차·카시트·아기띠</b> 직접 보고 고르기 딱 좋아요. 베페 누리집(befe.co.kr) 회원 가입 → <b>무료입장 사전 신청</b>(현장 구매는 1만원). 현장 한정 할인에 바로 계약하지 말고 <b>환불·청약철회 조건을 서면으로</b> 받기. 코엑스·마곡 다른 베이비페어 2027년 일정은 아직 안 나왔어요.</dd></div>
-    <div class="why"><dt>조심</dt><dd>
-      <ul>
-        <li><b>'무료 만삭·성장앨범 촬영'</b>: 한국소비자원 피해 상담 중 '무료 촬영' 상술이 많고(평균 계약금 약 79만원), "무료"로 시작해 50일·100일·돌 앨범을 묶어 계약하게 한 뒤 해지하면 촬영비를 청구하는 구조가 흔해요. 찍을 거면 <b>총액을 계약서에 적고, 단계별로 나눠 신용카드로</b> 결제.</li>
-        <li><b>'무료 박스' 응모</b>는 대부분 개인정보 <b>제3자 제공 동의</b>가 조건이고, 받는 곳에 <b>보험 대리점·학습지</b>가 자주 있어요(예: 베이비뉴스 해피박스 → 보험 대리점 등 4곳에 제공). 영업 전화가 싫으면 건너뛰고, 받았으면 앱 설정에서 광고 동의 철회.</li>
-        <li>분유 샘플은 공식으로 신청받는 곳이 거의 없어요(식약처 단속 대상) — 보통 병원·조리원에서 받아요.</li>
-        <li>이미 끝난 것(블로그에 아직 돌지만 안 됨): 앙쥬, 보솜이 샘플, 남양아이 혜택, 매일 마더박스, 현대백화점 H맘스클럽 웰컴키트.</li>
-      </ul></dd></div>
-  </dl>
+<div class="how" id="h-gift">
+  <div class="hd"><input type="checkbox" data-k="t-gift" id="t-gift"><h3>🎁 임신하면 받는 무료 선물 총정리<span class="amt">맘카페·블로그·스레드 정리글 + 공식 페이지로 확인 (2026년 12월 7일)</span></h3></div>
+  <div class="doit">
+    <p class="go">👉 이렇게 하면 끝</p>
+    <ol class="steps">
+      <li><b>산모수첩 사진 1장</b> 찍어 두기 — 이름·출산예정일이 보이게, <b>주민번호 뒷자리·병원 환자번호는 가리고</b>. 거의 모든 곳이 이걸 올리라고 해요.</li>
+      <li>아래 <b>① 신청만 하면 오는 곳</b>부터 오늘 한 번에 (30분이면 끝).</li>
+      <li><b>매달 1일</b>에 <b>② 추첨 박스</b> 몰아서 응모 — 떨어지면 다음 달 또. 출산 후에도 되는 곳이 많아요.</li>
+      <li>받고 나면 각 앱·사이트에서 <b>광고 문자 수신 동의 끄기</b>.</li>
+    </ol>
+    <p class="warnline">⚠ <b>③ 보험 전화 오는 곳</b>은 건너뛰기. 신청서에 '보험 상담' 체크칸이 있으면 꼭 빼기.</p>
+  </div>
+
+  <div style="padding:4px 16px 10px">
+    <h4 style="font-size:19px;margin:12px 0 4px">✔ 보건소에서 이미 받은 것 (12/7)</h4>
+    <p style="margin:0">엄마들 후기를 보면 도봉구보건소 축하 선물에는 보통 <b>엽산 · 임산부 배지 · 물티슈 · 손세정제 · 칫솔·치약 · 임산부 수첩</b>이 들어 있어요(시기·재고에 따라 달라요).</p>
+    <p style="margin:6px 0 0">🔜 <b>16주에 또 받는 것</b>: 철분제 5개월치 · 임산부 자동차 표지 (<a href="#h-bogun">보건소 카드</a>)</p>
+
+    <h4 style="font-size:19px;margin:22px 0 2px">① 신청만 하면 오는 곳 — 추첨 없음, 보험 전화 없음</h4>
+    <div class="gift"><input type="checkbox" data-k="g-hug" aria-label="신청함"><span class="ico">🧷</span><span class="tx"><b>하기스 허그박스</b><span class="get">하기스 기저귀 여러 종 · 물티슈 · 산모 패드 · 튼살크림 등</span><span class="pills"><span class="pill won">배송비 3,500원</span><span class="pill">임신 중 ~ 출산 후 3개월</span></span><span class="hw"><a href="https://www.momq.co.kr/event/202004180005" target="_blank" rel="noopener">맘큐(momq.co.kr) 허그박스</a> → 회원가입 → 산모수첩 사진 → 배송비 결제. <b>후기 쓰면 3,500원을 맘큐 적립금으로 돌려줘요.</b> 한 번만 받을 수 있어서, 기저귀 첫 구매 할인 쿠폰까지 쓰려면 <b>30주쯤</b> 신청하는 엄마들이 많아요.</span></span></div>
+    <div class="gift"><input type="checkbox" data-k="g-apta" aria-label="신청함"><span class="ico">🍼</span><span class="tx"><b>압타클럽 웰컴기프트</b> (압타밀 분유 회사)<span class="get">웰컴 선물 1가지 고르기 (모바일 쿠폰 등)</span><span class="pills"><span class="pill won">완전 무료</span><span class="pill">임신 중 ~ 생후 120일</span></span><span class="hw"><a href="https://aptaclubkorea.com/" target="_blank" rel="noopener">aptaclubkorea.com</a> → 산모수첩으로 가입 → 1~2일 뒤 승인 → <b>마이페이지에서 선물 받기</b>. 가입만 하면 끝이라 제일 먼저 하기 좋아요.</span></span></div>
+    <div class="gift"><input type="checkbox" data-k="g-primage" aria-label="신청함"><span class="ico">🧴</span><span class="tx"><b>쁘리마쥬 샘플</b><span class="get">유기농 아기 로션·워시·크림 샘플</span><span class="pills"><span class="pill won">완전 무료</span></span><span class="hw"><a href="https://primagekorea.com/EVENT" target="_blank" rel="noopener">primagekorea.com</a> → 샘플 신청. 택배가 아니라 <b>우편함</b>으로 와요.</span></span></div>
+    <div class="gift"><input type="checkbox" data-k="g-mustela" aria-label="신청함"><span class="ico">🧴</span><span class="tx"><b>무스텔라 체험키트</b><span class="get">아기 보습크림 샘플 4개 (20ml 1 + 3ml 3)</span><span class="pills"><span class="pill won">제품 0원 + 배송비 3,000원</span></span><span class="hw">무스텔라 공식몰(mustelashop.co.kr) → '공식몰 무료 체험키트' → 주문. 임산부 인증 없이 돼요.</span></span></div>
+    <div class="gift"><input type="checkbox" data-k="g-mamaman" aria-label="신청함"><span class="ico">📦</span><span class="tx"><b>마마망 체험키트</b><span class="get">여러 육아 브랜드 샘플 모음</span><span class="pills"><span class="pill won">제품 0원 + 배송비 3,000원</span></span><span class="hw">마마망(mamaman.co.kr) 회원가입 → '무료체험키트'.</span></span></div>
+    <div class="gift"><input type="checkbox" data-k="g-roobee" aria-label="신청함"><span class="ico">🌡️</span><span class="tx"><b>루비락 '루비맘스' 출산축하선물</b><span class="get">아기 탕온도계 · 턱받이 · 손톱깎이 · "초인종 누르지 마세요" 자석 등</span><span class="pills"><span class="pill won">완전 무료</span><span class="pill due">⏰ 임신 6개월(21주)부터 · 선착순</span></span><span class="hw"><a href="https://www.roobeelac.com/event/event.php" target="_blank" rel="noopener">roobeelac.com 이벤트</a> → 회원가입 → 신청. 엄마 1명당 1번. <span data-wk="21"></span></span></span></div>
+
+    <h4 style="font-size:19px;margin:22px 0 2px">② 매달 응모하는 추첨 박스 — 많이 뽑는 순서</h4>
+    <p class="note" style="margin:2px 0 6px">구성은 매달 바뀌어요(기저귀·물티슈·젖병·스킨케어·분유 등). 대부분 <b>회원가입 + 산모수첩 사진 + 신청서</b>, 몇 곳은 <b>SNS 공유</b>까지 해야 해요.</p>
+    <div class="cal">
+      <div class="cr"><div class="cd">매달<b>2,000명</b></div><div class="ct"><b>킨도 감탄박스</b> — 기저귀·물티슈·산모 패드<span class="hw">kindoh.co.kr → 감탄박스. 임신 중 ~ 출산 후 3개월. 모집 날짜는 매달 공지(10월은 7~18일). <b>당첨 확률이 제일 높아요.</b></span></div></div>
+      <div class="cr"><div class="cd">매달<b>300명</b></div><div class="ct"><b>매일 앱솔루트 산양 임신축하박스</b> — 산양분유 1캔 등<span class="hw">매일아이 회원 임산부. absolute.maeil.com</span></div></div>
+      <div class="cr"><div class="cd">매달 1일<b>10시</b></div><div class="ct"><b>페넬로페 더퍼스트박스</b> — 선착순 200명 · 기저귀·물티슈·산모용품<span class="hw"><b>1~2분이면 끝나요.</b> 카톡 '페넬로페' 채널 추가 → 신청서. 이름·주소·예정일을 메모장에 미리 써 두고 붙여넣기. 임신 중에만.</span></div></div>
+      <div class="cr"><div class="cd">매달<b>200명</b></div><div class="ct"><b>베베킹 박스</b><span class="hw">bebeking.co.kr → 신청서. 매달 1일~말일. <b>택배비는 받을 때 내요(착불).</b></span></div></div>
+      <div class="cr"><div class="cd">매달<b>200명</b></div><div class="ct"><b>베베폼 임신박스</b><span class="hw">bebeform.co.kr/giftbox → 신청서 + 블로그나 SNS에 공유.</span></div></div>
+      <div class="cr"><div class="cd">한 달 2번<b>100명씩</b></div><div class="ct"><b>맘스다이어리 맘스팩</b><span class="hw">맘스다이어리 앱 이벤트에 <b>기대평 댓글만</b> 달면 응모(1~15일, 16일~말일). 당첨되면 배송비 4,500원. 앱에 일기를 쓰는 사람이 잘 뽑힌대요 — 머복이 일기 책도 무료로 만들어 줘요.</span></div></div>
+      <div class="cr"><div class="cd">매달 1~20일<b>100명</b></div><div class="ct"><b>베베숲 마음박스</b> — 물티슈·스킨케어·세제 (무료배송)<span class="hw"><a href="https://www.bebesup.co.kr/proc/heartbox" target="_blank" rel="noopener">bebesup.co.kr 마음박스</a> + 카톡 채널. <b>출산 예정 5개월 전부터</b> 신청 가능 → 유이는 2월쯤부터. <span data-wk="18.5"></span></span></div></div>
+      <div class="cr"><div class="cd">매달<b>100명</b></div><div class="ct"><b>맘스홀릭베이비 임신축하박스</b> (회원 370만 맘카페)<span class="hw">cafe.naver.com/imsanbu 카페 가입 → 이벤트 글에서 '응모하기'. <b>발표는 카페 당첨자 게시판에만</b> 올라와요.</span></div></div>
+      <div class="cr"><div class="cd">매달<b>100명</b></div><div class="ct"><b>아이품고 / 아기를부탁해</b> — 배송비까지 무료<span class="hw">아이품고: 앱 설치 + 인스타 팔로우 + 댓글. 아기를부탁해: SNS에 공유한 글 주소까지 내야 신청 완료(지우면 탈락).</span></div></div>
+      <div class="cr"><div class="cd">매달<b>50명</b></div><div class="ct"><b>마더케이 처음박스</b> — 젖병·쪽쪽이·수유패드 (10만원 상당) / <b>프리솔라</b> — 임산부 영양제<span class="hw">뽑는 사람이 적어서 시간 날 때만.</span></div></div>
+      <div class="cr"><div class="cd">매달 1~25일</div><div class="ct"><b>헤넬 리스프링박스</b> — 산후 탈모용 샴푸팩·토닉·세럼<span class="hw">henell.co.kr 이벤트 글에 댓글 + 카톡 채널.</span></div></div>
+    </div>
+
+    <h4 style="font-size:19px;margin:22px 0 2px">③ 보험 전화가 오는 곳 — 건너뛰기</h4>
+    <ul>
+      <li><b>베이비빌리 첫인사박스</b> — 태아보험 <b>상담 신청</b>을 해야 추첨 대상</li>
+      <li><b>마미온</b> — 전화·카톡 상담을 거쳐서 보내 줘요</li>
+      <li><b>베베하우스</b> — 신청서 맨 끝 <b>'보험 상담' 체크칸</b> (하려면 꼭 빼기)</li>
+      <li><b>우리아이연구소 · 일동후디스 트루맘박스</b> — 당첨되면 상담 전화</li>
+      <li><b>베이비뉴스 해피박스</b> — 개인정보가 보험 대리점 등에 넘어가요</li>
+    </ul>
+
+    <h4 style="font-size:19px;margin:22px 0 2px">④ 선물은 아니지만 공짜로 챙길 것</h4>
+    <ul>
+      <li><b>마미톡</b> — 다니는 병원이 제휴면 초음파 영상을 폰으로 봐요. <b>진료 갈 때마다 바코드를 보여 줘야</b> 그날 영상이 저장돼요(자동 아님 — 놓쳤다는 후기가 많아요).</li>
+      <li><b>맘스다이어리</b> — 하루 사진 1장 + 글 한 줄 → 육아일기 <b>책으로 무료 출판</b>. 임신 일기부터 쓰면 머복이 첫 책.</li>
+      <li><b>토스뱅크 태아적금</b> — 기본 1%, 출산 후 머복이 이름 토스 아이통장 만들면 <b>최고 5%</b> (월 20만원까지 12개월).</li>
+      <li><b>베페 베이비페어</b> (2027. 4. 1.~4. 코엑스) — 베페 누리집에서 <b>무료입장 사전 신청</b>(현장은 1만원). 이때 약 25주라 유모차·카시트 직접 보기 딱 좋아요. 현장 계약은 환불 조건을 서면으로 받고.</li>
+      <li>산부인과 첫 진료 때 산모수첩·웰컴키트를 주는 병원이 많아요.</li>
+    </ul>
+
+    <h4 style="font-size:19px;margin:22px 0 2px">⚠ 조심</h4>
+    <ul>
+      <li><b>'무료 만삭·성장앨범 촬영'</b> — 무료로 시작해 50일·100일·돌 앨범을 묶어 계약하게 하고, 해지하면 촬영비를 청구하는 경우가 많아요(소비자원 상담 평균 계약금 약 79만원). 찍을 거면 <b>총액을 계약서에</b>.</li>
+      <li>분유 샘플은 공식 신청처가 거의 없어요(식약처 단속 대상) — 보통 병원·조리원에서 받아요.</li>
+      <li>블로그에 아직 돌지만 <b>끝난 것</b>: 앙쥬 · 보솜이 샘플 · 남양아이 · 매일 마더박스 · 현대백화점 H맘스클럽 웰컴키트 · 일리윤 케어박스(방식 바뀜).</li>
+    </ul>
+  </div>
 </div>
-<div class="card ok">
-  <p style="margin:0"><span class="done">✔ 자동 가입</span> <b>도봉구 구민안전보험</b> — 도봉구 주민이면 신청 없이 이미 가입돼 있어요. <b>임산부가 다쳤을 때 치료비 최대 100만원</b>(건당 3만원 본인부담), 머복이도 태어나면 만 13세 전까지 다쳤을 때 100만원. 다치면 사고 후 3년 안에 신한EZ손해보험 <span class="tel">1544-2580</span>에 청구.</p>
-</div>
+<p class="card ok" style="font-size:17px"><b>✔ 자동 가입: 도봉구 구민안전보험</b> — 도봉구 주민이면 신청 없이 이미 가입돼 있어요. 유이가 다쳤을 때 치료비 최대 100만원(건당 3만원 본인부담), 머복이도 태어나면 만 13세 전까지. 다치면 사고 후 3년 안에 신한EZ손해보험 <span class="tel">1544-2580</span>에 청구.</p>
 </section>
 
 <section id="card">
@@ -734,6 +957,21 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <!-- ===================== 돈 총정리 ===================== -->
 <section id="money">
 <h2>⑥ 받을 수 있는 돈·혜택 총정리 (첫째 · 도봉구)</h2>
+<div class="money">
+  <div class="mt big"><span class="e">💰</span><span class="l">머복이네가 받는 큰돈만 더하면</span><span class="n">약 1,510만원 + 매달 20만원</span><span class="w">0~1세를 집에서 키우면 매달 30만원 더 · 아래 5칸 합계(새 제도·사업자등록 기준)</span></div>
+  <div class="mt"><span class="e">👶</span><span class="n">1,000만원</span><span class="l">아이맞이지원금</span><span class="w">출생 후 1년, 석 달마다 4번 · 새 제도</span></div>
+  <div class="mt"><span class="e">💼</span><span class="n">240만원</span><span class="l">1인 사업자 출산급여</span><span class="w">나라 150 + 서울 90 · 사업자등록 필요</span></div>
+  <div class="mt"><span class="e">💳</span><span class="n">100만원</span><span class="l">임신·출산 진료비</span><span class="w">지금 · 국민행복카드</span></div>
+  <div class="mt"><span class="e">🤱</span><span class="n">100만원</span><span class="l">서울 산후조리경비</span><span class="w">출산 후 180일 안 신청</span></div>
+  <div class="mt"><span class="e">🚌</span><span class="n">70만원</span><span class="l">서울 임산부 교통비</span><span class="w">지금 · 몽땅정보통</span></div>
+  <div class="mt"><span class="e">🧒</span><span class="n">월 20만원</span><span class="l">아동기본수당</span><span class="w">13세 전까지 · 새 제도</span></div>
+  <div class="mt"><span class="e">🧹</span><span class="n">70만원어치</span><span class="l">서울형 가사서비스</span><span class="w">소득 조건 있음</span></div>
+  <div class="mt"><span class="e">🏠</span><span class="n">최대 35만원</span><span class="l">산후도우미 도봉구 환급</span><span class="w">본인부담의 90%</span></div>
+  <div class="mt"><span class="e">🚕</span><span class="n">10만원</span><span class="l">서울 엄마아빠택시</span><span class="w">출생 후 · 24개월 전</span></div>
+  <div class="mt"><span class="e">🚆</span><span class="n">40% 할인</span><span class="l">KTX·SRT 일반실</span><span class="w">유이 + 같이 타는 1명</span></div>
+</div>
+<p class="note" style="margin:0 2px 10px">조건·신청 방법은 아래 표와 각 카드에 있어요. 집이 전·월세면 <a href="#h-house">주거 지원</a>이 금액이 제일 커요.</p>
+
 <div class="card blue" id="reformBox">
   <b>📢 머복이는 '새 출산지원 제도' 대상이에요 (2026년 12월 2일 국회 예산 통과)</b>
   <ul>
@@ -767,7 +1005,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <tr><td><b>도봉구 구민안전보험</b></td><td>임산부 다치면 최대 100만원</td><td>자동 가입</td><td>다치면 신한EZ손보 1544-2580</td></tr>
 <tr><td><b>서울 엄마 북돋움</b></td><td>책 꾸러미 (책 1 + 그림책 2)</td><td>임신 12주~ · 교통비 신청 때 체크</td><td>무료</td></tr>
 <tr><td><b>서울 임산부 친환경농산물</b></td><td>24만원어치 (본인 4.8만)</td><td>2027년 7월쯤 공고 · 추첨</td><td>나오면 이 앱에 올림</td></tr>
-<tr><td>35세 이상 임산부 의료비</td><td>50만원</td><td>—</td><td>2027−1993=34세라 <b>해당 안 됨</b></td></tr>
+<tr><td>35세 이상 임산부 의료비</td><td>50만원</td><td>—</td><td>유이는 35세 전이라 <b>해당 안 됨</b></td></tr>
 </table></div>
 
 <h3>출산 후에 받는 것</h3>
@@ -901,14 +1139,15 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 
 <div class="how">
   <div class="hd"><input type="checkbox" data-k="b-birthpay"><h3>1인 사업자 출산급여 받는 법<span class="amt">나라 150만 + 서울 90만 = 240만원</span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 240만원</span><span class="pill due">⏰ 출산 후 1년 안</span></div><ol class="steps"><li>출생신고 끝나면 <b>고용24</b>(work24.go.kr) → <span class="tap">고용보험 미적용자 출산급여</span> 신청 → 150만원 (보통 14일 안).</li><li>150만원 받은 뒤 <b>몽땅정보통</b> → <span class="tap">1인 자영업자 임산부 출산급여</span> → 90만원.</li></ol><p class="warnline">⚠ 그 전에 <b>2027년 1월 부가세 · 5월 종합소득세 신고</b>를 꼭 해 둬야 소득 증빙이 돼요.</p></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>고용보험이 없는 1인 사업자·프리랜서 엄마에게 주는 출산급여. 나라(고용노동부) <b>150만원</b> + 서울시 <b>90만원</b>.</dd></div>
     <div><dt>누가</dt><dd>유이 — 조건: ① <b>출산일에 사업자등록이 살아 있을 것</b> ② 출산일에 <b>직원이 없을 것</b> ③ 소득은 <b>세금 신고된 소득</b>으로 확인(2026년부터) → 그래서 <b>2027년 1월 부가세·5월 종소세 신고를 꼭</b> 해 두기. 서울 90만원은 머복이가 서울에 주민등록돼 있으면 돼요.</dd></div>
     <div><dt>언제</dt><dd><b>출산 후 1년 안.</b> 몸 회복되고 출생신고 끝난 뒤 바로 하면 돼요.</dd></div>
     <div><dt>어디서</dt><dd>나라 150만: <b>고용24</b>(work24.go.kr) 또는 고용센터 · 서울 90만: 150만원을 받은 뒤 <b>몽땅정보통</b></dd></div>
     <div><dt>어떻게</dt><dd>고용24 → '고용보험 미적용자 출산급여' 신청 → 보통 14일 안에 결정 → 지급되면 몽땅정보통에서 서울 90만원 신청. 막히면 고용노동부 <span class="tel">1350</span>.</dd></div>
     <div class="why"><dt>왜</dt><dd>회사원은 출산휴가급여를 받지만 1인 사업자는 못 받아서, 그 대신 주는 돈이에요. 사업자등록 하나로 240만원이 생기는 셈.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 <p class="note">국세청 <span class="tel">126</span> · 고용노동부 <span class="tel">1350</span> · 카페 세금 특강(N잡 세금)은 영상이라 내용 대조는 못 했지만, 위 내용은 국세청 안내·법 조문·국세청 회신으로 확인했어요.</p>
 </section>
@@ -927,7 +1166,8 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 
 <div class="how">
   <div class="hd"><input type="checkbox" data-k="a-birth"><h3>출생신고 + 행복출산 원스톱 (한 번에 다 신청)<span class="amt">출생 후 1개월 안 · <span data-due-off="30" data-pre="예상: "></span></span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 출생 후 1개월 안 (지원금은 60일 안)</span></div><ol class="steps"><li>병원에서 <b>출생증명서</b> 받기.</li><li>동 주민센터에 가서 <span class="say">"출생신고하고 행복출산 원스톱도 같이요"</span> — 신분증 · 출생증명서 · 한전 고객번호(전기요금 고지서) · 통장.</li><li>몽땅정보통에서 따로: <b>산후조리경비 100만</b> · <b>엄마아빠택시 10만</b> (원스톱에 안 들어 있어요).</li></ol></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>머복이 출생신고를 하면서 <b>'행복출산 원스톱'</b>으로 아래를 <b>한 번에</b> 신청해요: 출산지원금(새 제도) · 아동수당 · 출산가구 <b>전기요금 30% 할인</b> · <b>도봉구 출생축하용품</b>(택배) · 유축기 대여 등.</dd></div>
     <div><dt>누가</dt><dd>유이 또는 남편(양가 부모님도 대리 가능 — 대리인 신분증 + 유이 신분증 사본, 단 온라인 대리는 안 돼요).</dd></div>
     <div><dt>언제</dt><dd>출생 후 <b>1개월 안</b>(늦으면 과태료). 지원금이 <b>60일 안 신청</b> 기준인 것들이 있으니 퇴원하고 바로 하는 게 안전해요.</dd></div>
@@ -939,12 +1179,13 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li>머복이 <b>건강보험 등록</b>이 같이 됐는지 확인(안 됐으면 건강보험공단 <span class="tel">1577-1000</span>)</li>
       </ol></dd></div>
     <div class="why"><dt>왜</dt><dd>병원이 출생 사실을 알려 주는 '출생통보제'가 있어도 <b>부모 신고는 따로</b> 해야 해요. 그리고 서울 산후조리경비·교통비·엄마아빠택시는 원스톱에 <b>안 들어 있어서</b> 몽땅정보통에서 따로 해야 해요(아래).</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <div class="how">
   <div class="hd"><input type="checkbox" data-k="a-helper"><h3>산후도우미(산모·신생아 건강관리) 신청<span class="amt">예정일 40일 전부터 · <span id="due40b"></span></span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 예정일 40일 전부터</span><span class="pill won">💰 실제 부담 약 5만~35만원</span></div><ol class="steps"><li><b>예정일 40일 전</b>이 되면 도봉구보건소 3층(<span class="tel">02-2091-4691</span>) 방문 또는 복지로에서 신청.</li><li>업체에 전화 <span class="say">"○월 ○일 퇴원 예정, 10일 표준형이요"</span> 예약.</li><li>본인부담금은 <b>일반 카드·현금</b>으로 내기 → 끝나고 <b>90일 안</b>에 도봉구 90% 환급 신청 (<span class="tel">02-2091-4557</span>).</li></ol><p class="warnline">⚠ 본인부담금을 <b>서울 산후조리경비로 내면 도봉구 환급이 깎여요</b>.</p></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>정부 교육을 받은 <b>건강관리사가 집에 와서</b> 유이 몸조리·머복이 목욕·수유 도움·간단한 집안일을 해 줘요. 첫째는 <b>5일·10일·15일</b> 중 골라요(보통 10일).</dd></div>
     <div><dt>누가</dt><dd>유이. 소득에 따라 내는 돈이 달라요 — <b>부부 건강보험료(본인 부담분) 한 달 합계</b>로 봐요. 첫째는 <b>3인 가구</b>(머복이 포함) 기준:
       <div class="tbl"><table>
@@ -963,18 +1204,19 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
         <li>서비스 끝나고 <b>90일 안</b>에 도봉구 환급 신청: 신청서 + 업체 영수증 + 유이 통장 사본 → 보건소 6층 지역보건과 방문 또는 이메일 yang1589@dobong.go.kr (문의 <span class="tel">02-2091-4557</span>). 조건: 신청일 기준 도봉구 <b>6개월 이상</b> 주민등록.</li>
       </ol></dd></div>
     <div class="why"><dt>왜</dt><dd>조리원 2주 뒤 집에 오면 제일 힘들어요. 이 서비스는 도봉구 환급까지 받으면 <b>10일에 5만원 안팎(소득 낮은 쪽)~35만원</b>이라 가성비가 아주 좋아요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <div class="how">
   <div class="hd"><input type="checkbox" data-k="a-180"><h3>서울형 산후조리경비 100만원<span class="amt">출산 후 180일 안 · <span data-due-off="179" data-pre="예상 마감: "></span></span></h3></div>
-  <dl class="w6">
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill won">💰 100만원</span><span class="pill due">⏰ 출산 후 180일 안</span></div><ol class="steps"><li>출산 후 <b>몽땅정보통</b> → <span class="tap">서울형 산후조리경비</span> → 신청 (유이 본인 휴대폰).</li><li>2주 안에 삼성카드에 100만원 → <b>약국·한의원·산후마사지·필라테스</b>에서 이 카드로 결제하면 자동으로 빠져요.</li></ol><p class="warnline">⚠ <b>조리원비·산후도우미 본인부담금엔 쓰지 말기.</b></p></div>
+  <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>삼성 국민행복카드에 100만원. <b>약국·한의원·한약·건강식품·산후마사지·산후운동(필라테스·요가 등)·심리상담</b>에 결제하면 카드값에서 자동으로 빠져요(2026년 7월부터 <b>서울 가게만</b>).</dd></div>
     <div><dt>누가</dt><dd><b>유이 본인만</b>(본인 휴대폰 인증), 서울 90일 이상 거주.</dd></div>
     <div><dt>언제</dt><dd>출산 후 <b>180일 안 신청</b>(임신 중엔 신청 안 돼요), <b>출산 후 1년이 되는 달 말일까지</b> 사용. 처리 14일 안.</dd></div>
     <div><dt>어디서</dt><dd>몽땅정보통(umppa.seoul.go.kr)</dd></div>
     <div class="why"><dt>주의</dt><dd><b>조리원비엔 못 써요.</b> 그리고 <b>산후도우미 본인부담금에도 쓰지 마세요</b>(도봉구 환급이 깎여요). 국민행복 진료비 바우처로 결제한 건엔 적용 안 돼요.</dd></div>
-  </dl>
+  </dl></details>
 </div>
 
 <h3>그 밖에 날짜 맞춰 할 일</h3>
@@ -1260,8 +1502,11 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
   var boxes=document.querySelectorAll('input[type=checkbox][data-k]');
   for(var i=0;i<boxes.length;i++){(function(cb){
     cb.checked=!!st.c[cb.getAttribute('data-k')];
-    cb.addEventListener('change',function(){st.c[cb.getAttribute('data-k')]=cb.checked;save();});
+    cb.addEventListener('change',function(){var k=cb.getAttribute('data-k');st.c[k]=cb.checked;save();var same=document.querySelectorAll('input[type=checkbox][data-k="'+k+'"]');for(var x=0;x<same.length;x++){same[x].checked=cb.checked;}prog();});
   })(boxes[i]);}
+
+  function prog(){var t=document.querySelectorAll('.tile>input[data-k]'),n=0;for(var i=0;i<t.length;i++){if(t[i].checked)n++;}var pb=document.getElementById('progBar'),pt=document.getElementById('progTxt');if(pb){pb.style.width=(t.length?Math.round(n*100/t.length):0)+'%';pt.textContent=n+' / '+t.length+' 끝';}}
+  prog();
 
   // 좁은 화면에서 표를 카드로
   var tbls=document.querySelectorAll('.tbl');
@@ -1300,11 +1545,12 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
       for(var j=0;j<offs.length;j++){offs[j].textContent='';}
       d50.textContent='';d40.textContent='';rm.textContent='';
       var wks0=document.querySelectorAll('[data-wk]');for(var q=0;q<wks0.length;q++){wks0[q].textContent='';}
-      var b40=document.getElementById('due40b');if(b40)b40.textContent='';heroD.textContent='예정일을 넣으면 머복이 만나는 날까지 D-day가 떠요 →';
+      var b40=document.getElementById('due40b');if(b40)b40.textContent='';heroD.textContent='예정일을 넣으면 머복이 만나는 날까지 D-day가 떠요 →';var rn0=document.querySelectorAll('.rn');for(var z=0;z<rn0.length;z++){rn0[z].classList.remove('past','next');}
       return;
     }
     var t=today(), days=Math.round((t-lmp)/DAY), w=Math.floor(days/7), dd=days-w*7, left=Math.round((due-t)/DAY);
     var wf=days/7;
+    var rns=document.querySelectorAll('.rn[data-w]'),nx=false;for(var r=0;r<rns.length;r++){var rw=parseFloat(rns[r].getAttribute('data-w'));rns[r].classList.remove('past','next');if(wf>=rw+1){rns[r].classList.add('past');}else if(!nx){rns[r].classList.add('next');nx=true;}}
     var html='';
     if(days<0){html='<p>날짜를 다시 확인해 주세요.</p>';}
     else{
