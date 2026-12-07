@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7d6e0">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="2026-12-07 14:24">
+<meta name="build" content="2026-12-07 21:02">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -232,6 +232,87 @@ h3.sub{margin:30px 0 4px;font-size:20px}
 .hl{background:linear-gradient(transparent 60%,#ffe08a 60%)}
 
 footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
+
+/* ===== 📅 머복이 달력 ===== */
+#plan{scroll-margin-top:58px}
+.nextup{display:grid;gap:8px;margin:10px 0 12px}
+.nu-h{margin:0 0 2px;font-size:19px;font-weight:900}
+.nu{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.nu .nd{flex:0 0 66px;text-align:center;font-weight:900;font-size:19px;border-radius:12px;padding:9px 0;background:#f3eee8;color:#4a3f45}
+.nu.k-do .nd{background:#e0577a;color:#fff}
+.nu.k-hosp .nd{background:#dcebff;color:#1d4f96}
+.nu.k-gift .nd{background:#ffeab0;color:#7a5200}
+.nu.k-me .nd{background:#3aa06a;color:#fff}
+.nu.k-due .nd{background:#ffd6e5;color:#a3264f}
+.nu .nt{flex:1;min-width:0}
+.nu .nt b{display:block;font-size:18.5px;line-height:1.35}
+.nu .nt small{display:block;font-size:16px;color:var(--sub);font-weight:700;margin-top:3px;line-height:1.4}
+.calbox{padding:14px 10px 12px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.calhead b{font-size:24px;font-weight:900}
+.calhead button{width:52px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:20px;color:var(--ink);cursor:pointer}
+.calhead button:disabled{opacity:.25}
+.calchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.calchips::-webkit-scrollbar{display:none}
+.calchips button{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:16.5px;font-weight:800;color:var(--sub);cursor:pointer}
+.calchips button small{font-size:14px;font-weight:700}
+.calchips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.calgrid{display:grid;grid-template-columns:36px repeat(7,minmax(0,1fr));gap:3px}
+.cg-h{text-align:center;font-size:15px;font-weight:800;color:var(--sub);padding:2px 0 4px}
+.cg-h.cg-wh{color:var(--pri);font-size:13.5px;padding-top:3px}
+.cg-h.sun{color:#c62828}.cg-h.sat{color:#2c5fa8}
+.cg-w{display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:var(--pri);line-height:1;background:#fdf0f4;border-radius:10px}
+.cg-w small{font-size:12.5px;font-weight:800}
+.cg-d{position:relative;min-height:60px;border:0;border-radius:10px;background:#f7f3ef;padding:5px 0 3px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cg-d.out{background:transparent;cursor:default}
+.cg-d b{font-size:17px;line-height:1.25;font-weight:800;min-width:26px;text-align:center}
+.cg-d span{font-size:20px;line-height:1.1;white-space:nowrap}
+.cg-d span.two{font-size:15px;letter-spacing:0}
+.cg-d.red b{color:#c62828}.cg-d.blue b{color:#2c5fa8}
+.cg-d.k-do{background:#ffd9e0;box-shadow:inset 0 0 0 2px #e0577a}
+.cg-d.k-hosp{background:#dcebff}
+.cg-d.k-gift{background:#fff0bf}
+.cg-d.k-me{background:#d6f2e1;box-shadow:inset 0 0 0 2px #3aa06a}
+.cg-d.k-due{background:#ffd6e5;box-shadow:inset 0 0 0 2px #d2557a}
+.cg-d.past{opacity:.42}
+.cg-d.today b{background:#1f2430;color:#fff!important;border-radius:999px;padding:0 5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:15.5px;font-weight:700;color:#4a4f5c}
+.legend i{display:inline-block;width:17px;height:17px;border-radius:5px;vertical-align:-3px;margin-right:5px}
+.calnote{margin:8px 2px 0;font-size:16px;color:var(--sub);line-height:1.55}
+.callist{margin-top:12px;border-top:1.5px solid var(--line)}
+.ce{display:flex;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px dashed var(--line);border-radius:10px}
+.ce .cd{flex:0 0 60px;align-self:flex-start;text-align:center;border-radius:12px;padding:6px 0;font-size:15px;font-weight:800;line-height:1.25;background:#f3eee8;color:#4a3f45}
+.ce .cd b{display:block;font-size:19px}
+.ce.k-do .cd{background:#ffd9e0;color:#a3203f}
+.ce.k-hosp .cd{background:#dcebff;color:#1d4f96}
+.ce.k-gift .cd{background:#fff0bf;color:#7a5200}
+.ce.k-me .cd{background:#d6f2e1;color:#17683f}
+.ce.k-due .cd{background:#ffd6e5;color:#a3264f}
+.ce .ct{flex:1;min-width:0;font-size:18px;line-height:1.45}
+.ce .ct a{color:var(--ink);text-decoration:none}
+.ce .ct b{display:block}
+.ce .ct small{display:block;font-size:16px;color:var(--sub);font-weight:600;margin-top:2px}
+.ce .dl{flex:0 0 auto;font-size:15px;font-weight:900;color:#4a3f45;background:#f3eee8;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ce .dl.hot{background:#e0577a;color:#fff}
+.ce .dl.ok{background:var(--okbg);color:var(--ok)}
+.ce .del{flex:0 0 42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:18px;color:var(--sub);cursor:pointer}
+.ce.past{opacity:.5}
+.ce.flash{animation:ceFl 1.8s ease}
+@keyframes ceFl{0%,45%{background:#fff3b0}100%{background:transparent}}
+.calhol{margin:10px 2px 0;font-size:16px;color:#c62828;font-weight:700;line-height:1.5}
+.caladd{margin-top:14px;border:1.5px dashed #9fd8bb;border-radius:14px;background:#f4fbf7;padding:0 12px}
+.caladd>summary{padding:14px 0;font-size:18px;font-weight:900;color:#17683f;cursor:pointer}
+.caladd .q{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.caladd .q button{padding:9px 13px;border-radius:999px;border:1.5px solid #bfe5d2;background:#fff;font-size:16.5px;font-weight:800;color:var(--ink);cursor:pointer}
+.caladd .q button.on{background:#1f8a5b;color:#fff;border-color:#1f8a5b}
+.caladd label{display:block;font-size:16.5px;font-weight:800;margin:8px 0 4px}
+.caladd input{display:block;width:100%;font-size:18px;padding:11px 12px;border-radius:12px;border:1.5px solid #ddd2c9;box-sizing:border-box;background:#fff;color:var(--ink);font-family:inherit}
+.caladd .go2{display:block;width:100%;margin:12px 0 10px;padding:14px;border-radius:14px;border:0;background:#1f8a5b;color:#fff;font-size:18.5px;font-weight:900;cursor:pointer}
+.caladd .msg{margin:6px 0 0;font-size:16px;color:#b3261e;font-weight:800}
+.caladd .msg:empty{display:none}
+#h-hatvit{border:2px solid #f0b7c7}
+#h-hatvit .steps a.tel{font-weight:900}
+@media (max-width:360px){.calgrid{grid-template-columns:30px repeat(7,minmax(0,1fr));gap:2px}.cg-d span{font-size:17px}.cg-d span.two{font-size:13px}.cg-w{font-size:15px}}
 </style>
 </head>
 <body>
@@ -257,15 +338,89 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
 </div></header>
 
 <nav class="chips" aria-label="바로가기">
-  <a href="#calc">주수 계산</a><a href="#today">✅ 체크리스트</a><a href="#h-gift">🎁 무료 선물</a><a href="#card">삼성카드</a><a class="hot" href="#danger">🚨 바로 병원</a><a href="#timeline">주수별 타임라인</a><a href="#money">받을 돈</a><a href="#biz">사업자·세금</a><a href="#after">출산 후</a><a href="#dad">아빠 할 일</a><a href="#life">생활 수칙</a><a href="#food">음식·약</a><a href="#prep">준비물</a><a href="#myth">가짜 정보</a><a href="#contact">연락처</a><a href="#src">출처</a>
+  <a class="hot" href="#plan">📅 달력</a><a href="#calc">주수 계산</a><a href="#today">✅ 체크리스트</a><a href="#h-gift">🎁 무료 선물</a><a href="#card">삼성카드</a><a class="hot" href="#danger">🚨 바로 병원</a><a href="#timeline">주수별 타임라인</a><a href="#money">받을 돈</a><a href="#biz">사업자·세금</a><a href="#after">출산 후</a><a href="#dad">아빠 할 일</a><a href="#life">생활 수칙</a><a href="#food">음식·약</a><a href="#prep">준비물</a><a href="#myth">가짜 정보</a><a href="#contact">연락처</a><a href="#src">출처</a>
 </nav>
 
 <main class="wrap">
+<!-- ===================== 📅 머복이 달력 ===================== -->
+<section id="plan">
+<h2>📅 머복이 달력 — 날짜별로 할 일</h2>
+<div class="nextup" id="nextUp"></div>
+
+<div class="card calbox">
+  <div class="calhead"><button type="button" id="calPrev" aria-label="이전 달">◀</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="다음 달">▶</button></div>
+  <div class="calchips" id="calChips"></div>
+  <div class="calgrid" id="calGrid"></div>
+  <div class="legend"><span><i style="background:#ffd9e0;box-shadow:inset 0 0 0 2px #e0577a"></i>꼭 할 일·마감</span><span><i style="background:#dcebff"></i>병원·검사</span><span><i style="background:#fff0bf"></i>선물·혜택</span><span><i style="background:#d6f2e1;box-shadow:inset 0 0 0 2px #3aa06a"></i>내가 넣은 일정</span><span><b style="background:#1f2430;color:#fff;border-radius:999px;padding:0 6px">7</b> 오늘</span><span><b style="color:#c62828">빨간 숫자</b> 쉬는 날</span></div>
+  <p class="calnote" id="calNote"></p>
+  <div class="callist" id="calList"></div>
+  <details class="caladd" id="calAdd"><summary>＋ 내 일정 넣기 (초진 · 조리원 상담 · 진료 날짜)</summary>
+    <div class="q" id="evQ">
+      <button type="button" data-q="🏥|햇빛병원 초진">🏥 햇빛 초진</button>
+      <button type="button" data-q="🛏️|햇빛 조리원 상담">🛏️ 조리원 상담</button>
+      <button type="button" data-q="🎓|난임병원 졸업">🎓 난임병원 졸업</button>
+      <button type="button" data-q="🩺|햇빛병원 진료">🩺 진료</button>
+      <button type="button" data-q="💆|조리원 산전마사지">💆 산전마사지</button>
+      <button type="button" data-q="📌|">📌 기타</button>
+    </div>
+    <label for="evD">날짜</label><input type="date" id="evD">
+    <label for="evT">무엇 (시간도 같이 쓰면 좋아요)</label><input type="text" id="evT" placeholder="예: 햇빛병원 초진 오전 10시">
+    <p class="msg" id="evMsg"></p>
+    <button type="button" class="go2" id="evAdd">달력에 넣기</button>
+    <p class="calnote" style="margin:0 0 12px">이 폰에만 저장돼요. 유이 폰과 아빠 폰은 따로 넣어야 해요. 날짜 칸을 눌러도 여기로 와요.</p>
+  </details>
+</div>
+
+<div class="how" id="h-hatvit">
+  <div class="hd"><input type="checkbox" data-k="t-call" id="t-call"><h3>🏥 햇빛병원으로 옮기기 + 조리원 잡기<span class="amt">난임병원은 그대로 다니면서 햇빛병원 초진을 먼저 → 같은 날 조리원 상담</span></h3></div>
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p>
+    <div class="pills"><span class="pill due">⏰ 12/8(화) 아침 9시</span><span class="pill bring">📞 병원 1811-6161</span><span class="pill bring">📞 조리원 02-996-1511</span><span class="pill won">💰 조리원 일반실 2주 440만 (공구 400만)</span></div>
+    <ol class="steps">
+      <li><b>9시 땡</b> 병원에 전화 <a class="tel" href="tel:18116161">1811-6161</a> (산부인과 예약은 이 번호로만 받아요)<br><span class="say">"지금 난임병원 다니는 8주 임산부인데요, 햇빛병원에서 분만까지 하려고요. 초진 제일 빠른 날로 잡아 주세요."</span><br>원장님은 안 골라도 돼요. 첫날 상담실에서 정해 줘요.</li>
+      <li>끊고 바로 조리원에 전화 <a class="tel" href="tel:029961511">02-996-1511</a><br><span class="say">"7월 ○일 예정이고 햇빛병원에서 낳을 거예요. 7월에 남은 방 있어요? 상담 예약하고 싶어요."</span><br><b>방이 남았으면</b> 그 자리에서 잡기 → 예약금 10%(일반실 44만원)를 계좌이체하면 예약 끝. <b>없으면 대기</b> 걸고 몇 번인지 물어 두기.</li>
+      <li>초진 날 = 조리원 상담 날로 맞추기. 오전에 병원(도봉로 74) → 오후에 조리원(도봉로 131, 걸어서 7분). 잡은 날짜는 위 달력 <span class="tap">＋ 내 일정 넣기</span>에 넣기.</li>
+      <li>초진 때 들고 갈 것: <b>신분증 · 국민행복카드 · 난임병원 초음파 사진</b>. 기록이 아직 없으면 말로 해도 돼요. 아빠도 진료실에 같이 들어가 초음파를 볼 수 있어요. 마미톡은 등록비 1,000원이고, 받은 바코드 스티커는 산모수첩에 붙이기.</li>
+      <li>난임병원 <b>졸업하는 날</b>(보통 8~10주)에 수납 창구에서 <span class="say">"분만병원으로 옮겨요. 의무기록 사본이랑 진료의뢰서 주세요."</span> → 다음 햇빛 진료 때 내기. 질정·주사·아스피린은 <b>난임병원이 그만 쓰라고 한 날까지</b>.</li>
+    </ol>
+    <ul class="check">
+      <li><input type="checkbox" data-k="t-hosp" aria-label="완료"><div><b>햇빛병원 초진 예약함</b></div></li>
+      <li><input type="checkbox" data-k="t-joriwon" aria-label="완료"><div><b>햇빛 조리원 예약 (또는 대기 걸어 둠)</b></div></li>
+    </ul>
+    <p class="warnline">⚠ 2026년 후기를 보면 7~8주에 가도 VIP실은 이미 다 찼고, 10주에 간 사람은 일반실을 겨우 잡았어요. 그래서 내일 바로 전화하는 게 맞아요.</p>
+  </div>
+  <details class="more"><summary>자세히 보기 — 가격 · 공구 · 환불 · 대기 · 가는 길</summary><dl class="w6">
+    <div><dt>무엇</dt><dd><b>햇빛병원</b>(강북구 미아동 도봉로 74): 보건복지부 지정 <b>산부인과 전문병원</b>이에요. 분만·응급은 24시간이고 전문의가 늘 있어요. 무통분만도 24시간 돼요.<br><b>햇빛산후조리원</b>(도봉로 131): 병원이 직접 운영하는 따로 떨어진 건물이에요. 신생아실은 햇빛병원 소아과가 봐요.</dd></div>
+    <div><dt>얼마</dt><dd>2주(13박 14일), 햇빛병원에서 낳는 산모 기준 (2026년 후기·조리원 홈페이지)
+      <div class="tbl"><table>
+      <tr><th>방</th><th>보통 가격</th><th>공구 가격</th></tr>
+      <tr><td><b>일반실</b>(스탠다드)</td><td>440만원</td><td><b>400만원</b></td></tr>
+      <tr><td>VIP (트윈)</td><td>550만원</td><td>450만원</td></tr>
+      <tr><td>VVIP 2 (트윈)</td><td>600만원</td><td>500만원</td></tr>
+      <tr><td>VVIP 1 (더블)</td><td>700만원</td><td>600만원</td></tr>
+      </table></div>
+      산전 마사지 2번 · 산후 마사지 2번이 들어 있어요(일반실 기준). 보호자 밥 1끼 16,000원, 하루 더 있으면 일반실 34만원 · VIP 43만원.</dd></div>
+    <div><dt>공구</dt><dd><b>햇빛병원 네이버 카페</b>(cafe.naver.com/hatvit12)에서 공구 팀(5명)을 늘 모집해요. 팀에 들어가 신청서를 내면 돼요. 햇빛병원 산모만 할 수 있어요.<br>⚠ <b>공구로 계약하면 취소해도 예약금을 돌려주지 않아요</b>(조리원 약관). 서울형 안심 조리원(250만원) 같은 다른 곳으로 바꿀 수도 있으면 공구 말고 <b>일반 예약</b>으로 해요.</dd></div>
+    <div><dt>환불</dt><dd>일반 예약은 <b>계약하고 24시간 안</b>이나 <b>입소 31일 전까지</b> 취소하면 예약금을 다 돌려받아요. 21~30일 전이면 60%, 10~20일 전이면 30%, 9일 안이면 못 받아요. 응급으로 다른 병원에서 낳았거나 산모·아기가 입원해서 못 가면 다 돌려받아요.</dd></div>
+    <div><dt>대기</dt><dd>대기 5번에서 시작해 <b>17주에 자리가 났다</b>는 후기가 있고, 14번이라 다른 조리원으로 간 후기도 있어요. 대기를 걸면 2~3주마다 전화해서 몇 번인지 물어보세요.</dd></div>
+    <div><dt>알아 둘 것</dt><dd>
+      <ul>
+        <li>아빠는 <b>매일 출퇴근하며 같이 지낼 수 없어요</b>. 주말에 며칠 자고 가는 건 돼요.</li>
+        <li>상담 때 방 구경은 안 시켜 줘요(감염 관리). 360도 사진으로 보여 줘요.</li>
+        <li>조리원이 꽉 차 있으면 병원 입원실에서 기다리고, 기다린 날은 조리원 날수에서 빼요.</li>
+        <li>조리원 상담 때 "추가 마사지는 <b>서울 산후조리경비 100만원</b>으로 결제돼요"라고 들었다는 후기가 있어요. 조리원비 자체는 안 돼요. 강북사랑상품권은 받아요.</li>
+        <li>산전 마사지는 29~30주쯤 문자가 와요. 시간은 평일 12:00 · 13:40만 있어서 진료 날에 붙여 잡는 사람이 많아요.</li>
+      </ul></dd></div>
+    <div><dt>언제 전화</dt><dd>병원 예약 전화는 평일 9~18시(점심 1~2시 빼고), 토요일 8:30~14:30이고 일요일·공휴일엔 안 받아요. 진료는 평일 9~18시, 토요일 8:30~14:30, 일요일·공휴일 9~13시(당번 의사)예요. 분만·응급은 24시간 <a class="tel" href="tel:029441350">02-944-1350</a>. 카카오톡은 @햇빛병원 · @햇빛산후조리원. 첫 진료는 1시간쯤 기다렸다는 후기가 많아요. 분만이나 응급수술이 있으면 더 밀려요.</dd></div>
+    <div><dt>가는 길</dt><dd>병원은 <b>미아사거리역 1번 출구</b>에서 수유 쪽으로 걸어서 4분이에요. 지하주차장 B1~B5를 쓰고, 방문증을 받으면 무료예요. 조리원은 병원에서 걸어서 5~10분이고 버스로는 한 정거장(도봉세무서)이에요. 조리원 주차장은 좁아서 상담 때는 근처 도봉세무서 주차장을 썼다는 후기가 있어요.</dd></div>
+  </dl></details>
+</div>
+</section>
+
 
 <div class="card warn" style="margin-top:16px;font-size:17.5px">
   <b style="font-size:19px">📖 이렇게 보면 돼요</b>
   <ol class="steps" style="margin-top:4px">
-    <li>맨 위 <a href="#calc">①</a>에 <b>출산예정일</b> 넣기 → 모든 날짜가 달력 날짜로 바뀌어요.</li>
+    <li>맨 위 <a href="#plan">📅 달력</a>의 <b>다가오는 일정</b>부터 보기.</li><li><a href="#calc">① 계산기</a>에 <b>출산예정일</b>(난임병원에서 받은 날) 넣기 → 달력과 모든 날짜가 맞춰져요.</li>
     <li><a href="#today">② 체크리스트</a>만 위에서부터 하나씩. 제목을 누르면 <b>"이렇게 하면 끝"</b> 순서가 나와요.</li>
     <li>끝낸 건 네모 ☑ (이 폰에 저장돼요). 긴 설명은 <b>"자세히 보기"</b>를 눌렀을 때만 나와요.</li>
   </ol>
@@ -319,6 +474,8 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
 
 <div class="lane l1">
   <p class="lane-h">🔥 오늘 ~ 이번 주<small>12월 안에 끝내기</small></p>
+  <div class="tile"><input type="checkbox" data-k="t-hosp" aria-label="완료"><a href="#h-hatvit"><span class="ico">🏥</span><span class="tx"><b>햇빛병원 초진 잡기</b><span class="one">아침 9시 <b>1811-6161</b> → <b>"난임병원 다니는데 분만까지 하려고요"</b></span><span class="pills"><span class="pill due">⏰ 12/8(화) 9시</span></span></span><span class="arr">›</span></a></div>
+  <div class="tile"><input type="checkbox" data-k="t-joriwon" aria-label="완료"><a href="#h-hatvit"><span class="ico">🛏️</span><span class="tx"><b>햇빛 조리원 잡기</b><span class="one">끊고 바로 <b>02-996-1511</b> → 방 있으면 예약, 없으면 <b>대기</b></span><span class="pills"><span class="pill won">💰 일반실 2주 440만 (공구 400만)</span><span class="pill due">⏰ 12/8 같이</span></span></span><span class="arr">›</span></a></div>
   <div class="tile"><input type="checkbox" data-k="t-card" aria-label="완료"><a href="#h-card"><span class="ico">💳</span><span class="tx"><b>국민행복카드 + 진료비 100만원</b><span class="one">카드 오면 <b>삼성카드 앱 → 국가바우처 → 진료비 신청</b></span><span class="pills"><span class="pill won">💰 100만원</span><span class="pill due">⏰ 오늘</span></span></span><span class="arr">›</span></a></div>
   <div class="tile"><input type="checkbox" data-k="t-epost" aria-label="완료"><a href="#h-epost"><span class="ico">📮</span><span class="tx"><b>우체국 엄마보험 (무료 태아보험)</b><span class="one">우체국 가서 <b>"엄마보험 가입하러 왔어요"</b></span><span class="pills"><span class="pill won">💰 보험료 0원</span><span class="pill due">⏰ 12/31까지</span></span></span><span class="arr">›</span></a></div>
   <div class="tile"><input type="checkbox" data-k="t-biz" aria-label="완료"><a href="#h-biz"><span class="ico">💼</span><span class="tx"><b>유이 사업자등록</b><span class="one"><b>손택스 앱 → 사업자등록 신청</b> (코드는 2문항으로)</span><span class="pills"><span class="pill won">💰 출산급여 240만 · 세금 감면</span><span class="pill due">⏰ 12/31까지</span></span></span><span class="arr">›</span></a></div>
@@ -332,8 +489,6 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
 <div class="lane l2">
   <p class="lane-h">⏰ 1차 기형아 검사(11주) 전<small><span data-wk="11"></span></small></p>
   <div class="tile"><input type="checkbox" data-k="t-fetal" aria-label="완료"><a href="#h-fetal"><span class="ico">🛡️</span><span class="tx"><b>머복이 태아보험</b><span class="one">2~3곳 <b>같은 조건</b>으로 견적 → 11주 전에 가입</span><span class="pills"><span class="pill won">💰 월 3~5만원대가 보통</span><span class="pill due">⏰ 마감 22주 6일</span></span></span><span class="arr">›</span></a></div>
-  <div class="tile"><input type="checkbox" data-k="t-hosp" aria-label="완료"><a href="#h-hosp"><span class="ico">🏨</span><span class="tx"><b>분만 병원 정하기</b><span class="one">다니는 병원에 <b>"여기서 분만도 하세요?"</b></span></span><span class="arr">›</span></a></div>
-  <div class="tile"><input type="checkbox" data-k="t-joriwon" aria-label="완료"><a href="#h-joriwon"><span class="ico">🛏️</span><span class="tx"><b>산후조리원 예약</b><span class="one">2~3곳 투어 → 1곳 <b>계약금만</b> 걸기</span><span class="pills"><span class="pill won">💰 2주 약 500만 (안심 조리원 250만)</span></span></span><span class="arr">›</span></a></div>
 </div>
 
 <div class="lane l3">
@@ -575,8 +730,8 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
   </dl>
 </div>
 <div class="how" id="h-joriwon">
-  <div class="hd"><input type="checkbox" data-k="t-joriwon" id="t-joriwon"><h3>산후조리원 정하기<span class="amt">서울 일반실 2주 평균 약 500만원 · 반값 '서울형 안심 조리원'이 도봉에 있음</span></h3></div>
-  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12주 전후</span><span class="pill won">💰 2주 약 500만 · 안심 조리원 250만</span></div><ol class="steps"><li>집 근처 2~3곳에 전화해서 <b>투어 예약</b> — 마미캠프 <span class="tel">02-993-4300</span> · 에이치큐브 <span class="tel">02-995-8000</span> · 소중한맘 <span class="tel">02-903-0033</span>.</li><li>투어 때 <b>2주 총액·추가 요금·환불 규정</b> 묻기 → 마음에 드는 1곳에 <b>계약금만</b> 걸고 예약. 계약서 사진 찍기.</li><li><b>서울형 안심 조리원</b>(마미캠프, 250만원) 7월 출산분 모집이 나오면 이 앱에 올릴게요 → 붙으면 일반 조리원 취소 (입소 31일 전까지 전액 환불).</li></ol></div>
+  <div class="hd"><input type="checkbox" data-k="t-joriwon" id="t-joriwon"><h3>산후조리원 정하기<span class="amt">햇빛산후조리원 일반실 2주 440만원 (공구 400만원) · 12/8 병원 전화하고 바로</span></h3></div>
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12/8(화) 병원 전화 끝나고 바로</span><span class="pill bring">📞 02-996-1511</span><span class="pill won">💰 일반실 2주 440만 · 공구 400만</span></div><ol class="steps"><li><b>햇빛산후조리원</b>에 전화 → 7월에 방이 있으면 예약금 10%를 넣고 잡기, 없으면 대기 (할 말은 <a href="#h-hatvit">맨 위 카드</a>에).</li><li><b>공구냐 일반 예약이냐</b>: 공구가 40만원 싸지만 <b>취소하면 예약금을 못 돌려받아요</b>. 아래 서울형 안심 조리원(250만원)에 응모해 볼 거면 일반 예약으로 해요.</li><li>서울형 안심 조리원(도봉 마미캠프, 250만원) 7월 출산분 모집이 나오면 이 앱에 올릴게요. 붙으면 햇빛은 입소 31일 전까지 취소해요(일반 예약이면 전액 환불).</li></ol></div>
   <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>출산 후 2주 머무는 곳. 서울 평균은 <b>일반실 2주 약 480~505만원, 특실 약 760~810만원</b>(전국에서 제일 비싸요).
       <br><b>반값 방법:</b> 도봉 창동 <b>'마미캠프'</b>가 <b>서울형 안심 산후조리원</b>이에요. 표준요금 390만원 중 서울시가 140만원을 내 줘서 <b>본인부담 250만원</b>.</dd></div>
@@ -597,12 +752,12 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
         <li>투어 때 물어볼 것: ① 2주 총액과 <b>추가 요금</b>(마사지·사진 등 — 유료 서비스 요금을 공개한 곳이 3분의 1뿐) ② 신생아실 <b>CCTV·실시간 영상</b> ③ 직원 감염 관리(예방접종·건강진단), 아기가 아프면 어느 병원으로 옮기는지 ④ 출산일이 바뀌면 입소일·요금 조정 ⑤ <b>환불 규정이 위 기준과 같은지</b></li>
         <li>계약서 사진 찍어 두기.</li>
       </ol></dd></div>
-    <div class="why"><dt>왜·돈</dt><dd>조리원비는 지원금으로 못 내요(서울 산후조리경비 100만원은 조리원 X). 대신 <b>남편이 회사원이면 연말정산 의료비 공제(200만원 한도)</b>에 넣을 수 있어요. 국민행복 삼성카드로 결제하면 7% 할인(월 한도 안에서)도 붙어요.</dd></div>
+    <div class="why"><dt>왜·돈</dt><dd>조리원비는 지원금으로 못 내요(서울 산후조리경비 100만원은 조리원 X). 다만 조리원 안 유료 마사지는 산후조리경비로 냈다는 상담 후기가 있어요. 대신 <b>남편이 회사원이면 연말정산 의료비 공제(200만원 한도)</b>에 넣을 수 있어요. 국민행복 삼성카드로 결제하면 7% 할인(월 한도 안에서)도 붙어요.</dd></div>
   </dl></details>
 </div>
 <div class="how" id="h-hosp">
-  <div class="hd"><input type="checkbox" data-k="t-hosp" id="t-hosp"><h3>분만 병원 정하기<span class="amt">임신 12주 전후 · 다니는 산부인과가 분만을 안 하면 옮기기</span></h3></div>
-  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12주 전후 (늦어도 20주)</span></div><ol class="steps"><li>다니는 산부인과에 <span class="say">"여기서 분만도 하세요?"</span>.</li><li><b>한다</b> → 거기서 계속. <b>안 한다</b> → 아래 표에서 고르기 (도봉구 분만 병원은 <b>에이치큐브병원</b> 1곳).</li><li>옮길 병원에 <b>초진 예약</b> → 보건소 피검사 결과지·초음파 사진 챙겨 가기.</li></ol></div>
+  <div class="hd"><input type="checkbox" data-k="t-hosp" id="t-hosp"><h3>분만 병원 정하기<span class="amt">햇빛병원(강북 미아동)으로 정함 · 12/8 초진 예약</span></h3></div>
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12/8(화) 9시 전화</span><span class="pill bring">📞 1811-6161</span></div><ol class="steps"><li class="ok">분만 병원은 <b>햇빛병원</b>(강북 미아동)으로 정했어요. 보건복지부 지정 산부인과 전문병원이고 24시간 분만해요.</li><li>전화할 말 · 초진 준비물 · 난임병원 졸업 서류는 맨 위 <a href="#h-hatvit">🏥 햇빛병원 옮기기</a> 카드 순서대로 하면 돼요.</li><li>조산 기미나 임신중독증처럼 위험한 일이 생기면 신생아중환자실(NICU)이 있는 대학병원으로 옮기기도 해요. 근처 대학병원은 아래 표에 있어요.</li></ol></div>
   <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>머복이를 낳을 병원. 동네 산부인과 중엔 <b>진료만 하고 분만은 안 하는 곳</b>이 많아서, 그런 곳이면 중기 전에 분만 병원으로 옮겨야 해요.</dd></div>
     <div><dt>누가</dt><dd>유이 + 남편이 같이 정해요. 진통 오면 남편이 운전해서 가야 하니까 <b>집에서 30분 안</b>이 기준.</dd></div>
@@ -614,7 +769,7 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
       <tr><td><b>노원을지대병원</b></td><td>노원 하계동</td><td>대학병원 · 24시간 · <b>신생아중환자실(NICU)</b> · 고위험 임신 진료</td><td><span class="tel">1899-0001</span></td></tr>
       <tr><td><b>상계백병원</b></td><td>노원 상계동</td><td>대학병원 · NICU</td><td><span class="tel">02-950-1114</span></td></tr>
       <tr><td><b>퀸스메디산부인과</b></td><td>노원 공릉동</td><td>여성 전문의원 · 24시간 분만 · 전문의 5명</td><td><span class="tel">02-948-7588</span></td></tr>
-      <tr><td><b>햇빛병원</b></td><td>강북 미아동</td><td>여성병원 · 24시간 · 전문의 11명 · 같은 건물 조리원</td><td><span class="tel">02-983-7771</span></td></tr>
+      <tr><td><b>햇빛병원</b></td><td>강북 미아동</td><td><b>유이가 고른 곳 ✔</b> · 보건복지부 지정 산부인과 전문병원 · 24시간 분만(전문의 상주) · 조리원은 걸어서 7분 거리 다른 건물</td><td><span class="tel">1811-6161</span></td></tr>
       <tr><td><b>의정부을지대병원 · 의정부성모병원</b></td><td>의정부</td><td>대학병원 · 24시간 · NICU · 성모병원은 고위험 임산부 집중치료실</td><td>을지 <span class="tel">031-951-1000</span></td></tr>
       </table></div>
       <span class="note">한일병원(쌍문동)은 분만기관 목록에 없어요. 고대안암병원(성북)도 NICU가 있는 큰 병원이에요.</span></dd></div>
@@ -914,8 +1069,8 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
   <p class="small" id="due50"></p>
 </div></div>
 
-<div class="tl" data-w0="34.4" data-w1="36"><div class="card">
-  <h3><span class="wk">34주 3일~</span> (예정일 40일 전) 산후도우미 지원 신청 시작<span class="when"></span></h3>
+<div class="tl" data-w0="34.286" data-w1="36"><div class="card">
+  <h3><span class="wk">34주 2일~</span> (예정일 40일 전) 산후도우미 지원 신청 시작<span class="when"></span></h3>
   <ul>
     <li><b>산모·신생아 건강관리 지원</b>: 출산예정일 40일 전 ~ 출산 후 60일 신청. 도봉구보건소 3층 <b>도봉아이맘건강센터</b> 방문 또는 복지로 온라인.</li>
     <li>첫째는 <b>건강보험료 기준 중위소득 150% 이하</b> 가정이 대상(수급자·차상위 포함). 소득 기준을 넘으면 정부지원은 안 되지만, <b>서울형 산후조리경비 100만원으로 산후도우미 비용을 낼 수 있어요.</b></li>
@@ -1585,6 +1740,158 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
   lmpI.addEventListener('change',function(){st.lmp=lmpI.value;if(lmpI.value){st.due='';dueI.value='';}save();render();});
   document.getElementById('calcReset').addEventListener('click',function(){st.due='';st.lmp='';dueI.value='';lmpI.value='';save();render();});
   render();
+
+  // ===== 📅 머복이 달력 =====
+  var HOL={'2026-12-25':1,'2027-01-01':1,'2027-02-06':1,'2027-02-07':1,'2027-02-08':1,'2027-02-09':1,'2027-03-01':1,'2027-05-01':1,'2027-05-03':1,'2027-05-05':1,'2027-05-13':1,'2027-06-06':1,'2027-07-17':1,'2027-07-19':1,'2027-08-15':1,'2027-08-16':1};
+  var HOLTXT={'2026-12':'12/25 성탄절','2027-01':'1/1 새해 첫날','2027-02':'2/6~2/9 설 연휴','2027-03':'3/1 삼일절','2027-05':'5/1 노동절 · 5/3 대체공휴일 · 5/5 어린이날 · 5/13 부처님오신날','2027-06':'6/6 현충일','2027-07':'7/17 제헌절 · 7/19 대체공휴일','2027-08':'8/15 광복절 · 8/16 대체공휴일'};
+  var calM=null;
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function ym(d){var m=d.getMonth()+1;return d.getFullYear()+'-'+(m<10?'0':'')+m;}
+  function calBase(){
+    var due=parse(st.due), lmp=parse(st.lmp), guess=false;
+    if(due){lmp=add(due,-280);} else if(lmp){due=add(lmp,280);} else {lmp=new Date(2026,9,12);due=add(lmp,280);guess=true;}
+    return {lmp:lmp,due:due,guess:guess};
+  }
+  function calEvents(b){
+    var L=b.lmp, ev=[];
+    function W(w){return add(L,Math.round(w*7));}
+    function P(d,e,t,s,k,h,o){var x={d:d,e:e,t:t,s:s||'',k:k,h:h||''};if(o){for(var z in o)x[z]=o[z];}ev.push(x);return x;}
+    var C=st.c||{};
+    P(new Date(2026,11,8),'📞','햇빛병원 전화 — 초진 + 조리원 예약','아침 9시 병원 1811-6161 → 끊고 조리원 02-996-1511','do','#h-hatvit',{done:!!C['t-call']});
+    var dl=[];if(!C['t-epost'])dl.push('엄마보험');if(!C['t-biz'])dl.push('사업자등록');if(!C['t-saving'])dl.push('아이키움 적금(선택)');
+    P(new Date(2026,11,31),'⏰',dl.length?'마감: '+dl.join(' · '):'12월 마감 3개 다 끝','12/31이 지나면 못 해요','do','#today',{done:!dl.length});
+    P(W(10+6/7),'🛡️','태아보험 가입은 오늘까지 (11주 전)','2~3곳에서 같은 조건으로 견적 받고 가입','do','#h-fetal',{done:!!C['t-fetal']});
+    P(W(11),'🩺','1차 기형아 검사(NT) — 11~13주 사이','햇빛병원 진료 때 · 날짜는 병원이 잡아 줘요','hosp','#timeline');
+    P(W(16),'🩸','보건소 3층 — 철분제 · 쿼드 검사 · 주차 표지','임신확인서 · 신분증 들고','hosp','#h-bogun');
+    P(W(20),'🔍','정밀 초음파 — 20~24주 사이','','hosp','#timeline');
+    P(W(22+6/7),'🛡️','태아보험 태아특약 · 엄마보험 산모특약 마감','이날이 지나면 태아특약은 못 넣어요','do','#h-fetal');
+    P(W(24),'🍬','임신성 당뇨 검사 — 24~28주 사이','','hosp','#timeline');
+    P(W(27),'💉','백일해 주사 — 27~36주 사이','국민행복카드로 결제','hosp','#timeline');
+    P(W(28),'💓','이제 진료 2주마다 · 태동 세기 시작','','hosp','#timeline');
+    P(W(29),'💆','조리원 산전 마사지 문자 올 때쯤 (2번 무료)','평일 12:00 · 13:40만 돼요 → 진료 날에 붙여 잡기','gift','#h-hatvit');
+    P(add(b.due,-50),'👨','아빠 출산휴가 쓸 수 있는 첫날 (예정일 50일 전)','회사원이면 20일 · 회사에 미리 말해 두기','gift','#dad');
+    P(add(b.due,-40),'🧳','산후도우미 신청 시작 (예정일 40일 전) · 출산가방','도봉구보건소 3층 또는 복지로','do','#after');
+    P(W(36),'🚗','이제 매주 진료 · 카시트 설치','병원 가는 길(밤 시간) 한 번 미리 가 보기','hosp','#timeline');
+    P(b.due,'🎉','머복이 예정일','','due','#calc');
+    P(new Date(2027,3,1),'🎪','베이비페어(베페) 4/1~4/4 · 코엑스','베페 누리집에서 무료입장 사전 신청 (현장은 1만원)','gift','#h-gift');
+    for(var m=new Date(2027,0,1);m<=b.due;m=new Date(m.getFullYear(),m.getMonth()+1,1)){
+      P(m,'🎁','매달 1일 선물 응모 — 페넬로페 오전 10시 선착순','추첨 박스는 1~20일에 · 🎁 카드 ②번 목록','gift','#h-gift',{mon:1});
+    }
+    var my=st.ev||[];
+    for(var i=0;i<my.length;i++){var dd=parse(my[i].d);if(dd)P(dd,my[i].e||'📌',my[i].t||'내 일정','','me','',{i:i});}
+    for(var hk in HOL){P(parse(hk),'','','','hol','');}
+    ev.sort(function(a,b2){return a.d-b2.d;});
+    return ev;
+  }
+  var PRI={due:0,'do':1,me:2,hosp:3,gift:4};
+  function calRender(){
+    var grid=document.getElementById('calGrid'); if(!grid)return;
+    var b=calBase(), L=b.lmp, ev=calEvents(b), t=today();
+    var byDay={};
+    for(var i=0;i<ev.length;i++){var k0=iso(ev[i].d);(byDay[k0]=byDay[k0]||[]).push(ev[i]);}
+    var first=new Date(2026,11,1), last=new Date(b.due.getFullYear(),b.due.getMonth(),1), tm=new Date(t.getFullYear(),t.getMonth(),1);
+    if(tm<first)first=tm; if(tm>last)last=tm;
+    if(!calM)calM=tm; if(calM<first)calM=first; if(calM>last)calM=last;
+    // 달 고르기
+    var ch='';
+    for(var m=new Date(first);m<=last;m=new Date(m.getFullYear(),m.getMonth()+1,1)){
+      ch+='<button type="button" data-m="'+iso(m)+'"'+(+m===+calM?' class="on"':'')+'>'+(m.getMonth()===0||+m===+first?'<small>'+String(m.getFullYear()).slice(2)+'년 </small>':'')+(m.getMonth()+1)+'월</button>';
+    }
+    var chips=document.getElementById('calChips'); chips.innerHTML=ch;
+    var on=chips.querySelector('.on'); if(on){chips.scrollLeft=Math.max(0,on.offsetLeft-chips.clientWidth/2+on.offsetWidth/2);}
+    var y=calM.getFullYear(), mo=calM.getMonth(), F=new Date(y,mo,1), E=new Date(y,mo+1,0);
+    document.getElementById('calTitle').textContent=y+'년 '+(mo+1)+'월';
+    document.getElementById('calPrev').disabled=(+calM<=+first);
+    document.getElementById('calNext').disabled=(+calM>=+last);
+    // 칸: 한 줄 = 머복이 한 주
+    var n0=Math.floor(Math.round((F-L)/DAY)/7), rs=add(L,n0*7);
+    var h='<div class="cg-h cg-wh">주수</div>';
+    for(var c=0;c<7;c++){var wd=add(rs,c).getDay();h+='<div class="cg-h'+(wd===0?' sun':(wd===6?' sat':''))+'">'+WD[wd]+'</div>';}
+    for(var r=rs,n=n0;r<=E;r=add(r,7),n++){
+      h+='<div class="cg-w">'+(n>=0&&n<=42?n+'<small>주</small>':'')+'</div>';
+      for(var c2=0;c2<7;c2++){
+        var d=add(r,c2), k=iso(d);
+        if(d<F||d>E){h+='<div class="cg-d out"></div>';continue;}
+        var es=byDay[k]||[], cls='cg-d', wd2=d.getDay(), top=null, ems='', cnt=0;
+        if(wd2===0||HOL[k])cls+=' red'; else if(wd2===6)cls+=' blue';
+        for(var q=0;q<es.length;q++){var e=es[q];if(e.k==='hol')continue;if(!top||PRI[e.k]<PRI[top])top=e.k;if(cnt<2)ems+=e.e;cnt++;}
+        if(top)cls+=' k-'+top;
+        if(+d===+t)cls+=' today'; else if(d<t)cls+=' past';
+        h+='<button type="button" class="'+cls+'" data-d="'+k+'" aria-label="'+(mo+1)+'월 '+d.getDate()+'일"><b>'+d.getDate()+'</b><span'+(cnt>1?' class="two"':'')+'>'+ems+'</span></button>';
+      }
+    }
+    grid.innerHTML=h;
+    // 이달 일정 목록
+    var lh='';
+    for(var j=0;j<ev.length;j++){
+      var x=ev[j]; if(x.k==='hol'||x.d<F||x.d>E)continue;
+      var df=Math.round((x.d-t)/DAY), lab=x.done?'✔ 끝':(df===0?'오늘':(df===1?'내일':(df>1?'D-'+df:'')));
+      var tt='<b>'+x.e+' '+esc(x.t)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'');
+      lh+='<div class="ce k-'+x.k+(df<0||x.done?' past':'')+'" data-d="'+iso(x.d)+'"><span class="cd"><b>'+(x.d.getMonth()+1)+'/'+x.d.getDate()+'</b>'+WD[x.d.getDay()]+'</span>'
+        +'<span class="ct">'+(x.h?'<a href="'+x.h+'">'+tt+'</a>':tt)+'</span>'
+        +(lab?'<span class="dl'+(x.done?' ok':(df<=1?' hot':''))+'">'+lab+'</span>':'')
+        +(x.k==='me'?'<button type="button" class="del" data-del="'+x.i+'" aria-label="지우기">✕</button>':'')+'</div>';
+    }
+    if(!lh)lh='<p class="calnote">이달엔 큰 일정이 없어요. 날짜 칸을 누르면 내 일정을 넣을 수 있어요.</p>';
+    if(HOLTXT[ym(F)])lh+='<p class="calhol">🔴 쉬는 날 (병원 예약 전화도 쉼): '+HOLTXT[ym(F)]+'</p>';
+    document.getElementById('calList').innerHTML=lh;
+    document.getElementById('calNote').innerHTML=(b.guess?'⚠ 지금은 <b>"12/7에 8주"로 잡은 어림 날짜</b>예요. 난임병원에서 받은 예정일을 <a href="#calc">① 계산기</a>에 넣으면 날짜가 다 맞춰져요.<br>':'예정일 <b>'+f(b.due,true)+'</b> 기준이에요. ')+'왼쪽 숫자는 <b>머복이 주수</b>예요. 한 줄이 한 주예요. 날짜 칸을 누르면 그날 일정이 나와요.';
+    // 다가오는 일정
+    var up=[];
+    for(var u=0;u<ev.length&&up.length<3;u++){var y2=ev[u];if(y2.k==='hol'||y2.mon||y2.done||y2.d<t)continue;up.push(y2);}
+    var nh='<p class="nu-h">⏭ 다가오는 일정</p>';
+    for(var v=0;v<up.length;v++){
+      var z=up[v], dz=Math.round((z.d-t)/DAY), lz=dz===0?'오늘':(dz===1?'내일':'D-'+dz);
+      nh+='<a class="nu k-'+z.k+'" href="'+(z.h||'#plan')+'"><span class="nd">'+lz+'</span><span class="nt"><b>'+z.e+' '+esc(z.t)+'</b><small>'+f(z.d,false)+(z.s?' · '+esc(z.s):'')+'</small></span></a>';
+    }
+    document.getElementById('nextUp').innerHTML=nh;
+  }
+  function calFlash(k){
+    var it=document.querySelector('.ce[data-d="'+k+'"]'); if(!it)return false;
+    it.scrollIntoView({behavior:'smooth',block:'center'});
+    it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash');
+    return true;
+  }
+  (function(){
+    var sec=document.getElementById('plan'); if(!sec)return;
+    var evD=document.getElementById('evD'), evT=document.getElementById('evT'), evMsg=document.getElementById('evMsg'), addBox=document.getElementById('calAdd'), evE='📌';
+    sec.addEventListener('click',function(e){
+      var el=e.target.closest?e.target.closest('button,a'):null; if(!el)return;
+      if(el.id==='calPrev'){calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);calRender();return;}
+      if(el.id==='calNext'){calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);calRender();return;}
+      if(el.hasAttribute('data-m')){calM=parse(el.getAttribute('data-m'));calRender();return;}
+      if(el.classList.contains('cg-d')){
+        var k=el.getAttribute('data-d');
+        if(!calFlash(k)){addBox.open=true;evD.value=k;evMsg.textContent='';addBox.scrollIntoView({behavior:'smooth',block:'center'});}
+        return;
+      }
+      if(el.hasAttribute('data-del')){
+        var i=parseInt(el.getAttribute('data-del'),10), it=(st.ev||[])[i];
+        if(it&&confirm((it.t||'이 일정')+' — 지울까요?')){st.ev.splice(i,1);save();calRender();}
+        return;
+      }
+      if(el.hasAttribute('data-q')){
+        var qq=el.getAttribute('data-q').split('|'); evE=qq[0]; if(qq[1])evT.value=qq[1]; else evT.value='';
+        var qs=document.querySelectorAll('#evQ button'); for(var z=0;z<qs.length;z++)qs[z].classList.toggle('on',qs[z]===el);
+        if(!evD.value)evD.focus(); else evT.focus();
+        return;
+      }
+      if(el.id==='evAdd'){
+        var dv=evD.value, tv=(evT.value||'').trim();
+        if(!parse(dv)){evMsg.textContent='날짜를 골라 주세요.';return;}
+        if(!tv){evMsg.textContent='무엇인지 써 주세요.';return;}
+        st.ev=st.ev||[]; st.ev.push({d:dv,t:tv.slice(0,60),e:evE}); st.ev.sort(function(a,b2){return a.d<b2.d?-1:(a.d>b2.d?1:0);}); save();
+        evT.value=''; evMsg.textContent=''; evE='📌';
+        var qs2=document.querySelectorAll('#evQ button'); for(var z2=0;z2<qs2.length;z2++)qs2[z2].classList.remove('on');
+        var pd=parse(dv); calM=new Date(pd.getFullYear(),pd.getMonth(),1); calRender(); setTimeout(function(){calFlash(dv);},60);
+        return;
+      }
+    });
+    dueI.addEventListener('change',calRender); lmpI.addEventListener('change',calRender);
+    document.getElementById('calcReset').addEventListener('click',calRender);
+    document.addEventListener('change',function(e){var x=e.target;if(x&&x.matches&&x.matches('input[type=checkbox][data-k]'))calRender();});
+    calRender();
+  })();
 })();
 (function(){
   var m=document.querySelector('meta[name=build]'), cur=m?m.content:'local', v=document.getElementById('ver'), b=document.getElementById('upd');
