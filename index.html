@@ -10,9 +10,9 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="임신 지침서">
+<meta name="apple-mobile-web-app-title" content="머복이">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>임산부 종합 지침서 — 도봉구 · 첫째</title>
+<title>머복이 만나러 가는 길</title>
 <style>
 :root{--bg:#fbf7f4;--card:#fff;--ink:#1f2430;--sub:#5b6270;--line:#ece4dd;--pri:#d2557a;--pri2:#fde9ef;--ok:#1f8a5b;--okbg:#e6f5ee;--warn:#9a5b00;--warnbg:#fff4e0;--red:#c62828;--redbg:#fdecec;--blue:#2c5fa8;--bluebg:#e9f0fb}
 *{box-sizing:border-box}
@@ -21,6 +21,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.68 -apple-system
 .wrap{max-width:780px;margin:0 auto;padding:0 16px 90px}
 header.top{background:linear-gradient(135deg,#f7d6e0,#fbe9d9);padding:26px 16px 20px}
 header.top .wrap{padding-bottom:0}
+.hero{display:flex;gap:14px;align-items:center}
+.hero .mobok{flex:none;width:92px;height:92px}
+.hero .who{margin:0 0 2px;font-size:15px;font-weight:700;color:var(--pri)}
+.heroD{display:inline-block;margin:10px 0 0;padding:6px 14px;border-radius:999px;background:#fff;color:var(--pri);font-weight:800;font-size:16px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.heroD:empty{display:none}
+@media (max-width:380px){.hero .mobok{width:72px;height:72px}}
 h1{font-size:26px;line-height:1.3;margin:0 0 6px}
 .lead{margin:0;color:#4a3f45;font-size:15.5px}
 nav.chips{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 12px;-webkit-overflow-scrolling:touch}
@@ -82,6 +88,24 @@ a{color:var(--blue)}
 .kbd{display:inline-block;border:1px solid #d8cfc7;border-radius:6px;padding:0 6px;background:#fff;font-size:14px}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 footer{margin-top:40px;font-size:14px;color:var(--sub)}
+/* 6하원칙 카드: 무엇·누가·언제·어디서·어떻게·왜 */
+.how{background:#fff;border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.how>.hd{display:flex;gap:10px;align-items:flex-start;padding:13px 16px;background:var(--pri2);border-bottom:1px solid #f6c9d7}
+.how>.hd input{width:22px;height:22px;flex:0 0 22px;margin:3px 0 0;accent-color:var(--pri)}
+.how>.hd h3{margin:0;font-size:18px;line-height:1.4;flex:1}
+.how>.hd .amt{display:block;font-size:15px;color:var(--pri);font-weight:800;margin-top:2px}
+.how:has(>.hd input:checked)>.hd{background:var(--okbg);border-color:#bfe5d2}
+.how:has(>.hd input:checked)>.w6{opacity:.55}
+.w6{margin:0;padding:6px 16px 12px}
+.w6>div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.w6>div:last-child{border-bottom:0}
+.w6 dt{font-weight:800;color:var(--pri);font-size:15px;padding-top:1px}
+.w6 dd{margin:0}
+.w6 dd ol,.w6 dd ul{margin:2px 0;padding-left:20px}
+.w6 dd li{margin:3px 0}
+.w6 .why dt{color:var(--warn)}
+@media (max-width:380px){.w6>div{grid-template-columns:1fr;gap:2px}}
+.note{font-size:14.5px;color:var(--sub);margin:6px 0 0}
 @media (max-width:640px){
 .tbl.stack{border:0;background:transparent;overflow:visible}
 .tbl.stack table{min-width:0}
@@ -97,14 +121,29 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <h1>임산부 종합 지침서</h1>
-  <p class="lead">서울 도봉구 · 첫째 아기 · 엄마는 혼자 일하는 유튜버(1인 사업자)<br>
+<header class="top"><div class="wrap hero">
+<svg class="mobok" viewBox="0 0 120 120" role="img" aria-label="머복이">
+  <defs><radialGradient id="mbF" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="#fffaf6"/><stop offset="1" stop-color="#ffdccb"/></radialGradient></defs>
+  <ellipse cx="60" cy="108" rx="32" ry="5" fill="#b8435f" opacity=".18"/>
+  <circle cx="23" cy="68" r="9" fill="#ffdccb"/><circle cx="97" cy="68" r="9" fill="#ffdccb"/>
+  <ellipse cx="60" cy="66" rx="38" ry="36" fill="url(#mbF)"/>
+  <path d="M60 31 C51 24 53 13 62 14 C70 15 70 23 64 24" fill="none" stroke="#6b4338" stroke-width="4" stroke-linecap="round"/>
+  <path d="M41 66 q6.5 -6.5 13 0 M66 66 q6.5 -6.5 13 0" fill="none" stroke="#3b2a2a" stroke-width="3.6" stroke-linecap="round"/>
+  <ellipse cx="39" cy="78" rx="7" ry="4.5" fill="#ff8fab" opacity=".6"/><ellipse cx="81" cy="78" rx="7" ry="4.5" fill="#ff8fab" opacity=".6"/>
+  <path d="M54.5 79 q5.5 5.5 11 0" fill="none" stroke="#3b2a2a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M33 50 q7 -13 22 -17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+</svg>
+<div>
+  <p class="who">유이의 임신·출산 지침서</p>
+  <h1>머복이 만나러 가는 길</h1>
+  <p class="lead">서울 도봉구 · 첫째 머복이 · 유이는 혼자 일하는 유튜버(1인 사업자)<br>
   정리 기준일 <b>2026년 12월 7일</b> · 공식 자료(복지로·서울시·도봉구청·고용노동부·국세청)로 확인한 것만 넣었어요.</p>
+  <a class="heroD" id="heroD" href="#calc"></a>
+</div>
 </div></header>
 
 <nav class="chips" aria-label="바로가기">
-  <a href="#calc">주수 계산</a><a href="#today">지금 할 일</a><a class="hot" href="#danger">🚨 바로 병원</a><a href="#timeline">주수별 타임라인</a><a href="#money">받을 돈 총정리</a><a href="#biz">사업자등록·세금</a><a href="#after">출산 후 신청</a><a href="#dad">남편 할 일</a><a href="#life">생활 수칙</a><a href="#food">음식·약</a><a href="#prep">출산 준비물</a><a href="#myth">가짜 정보</a><a href="#contact">연락처</a><a href="#src">출처</a>
+  <a href="#calc">주수 계산</a><a href="#today">지금 할 일</a><a class="hot" href="#danger">🚨 바로 병원</a><a href="#timeline">주수별 타임라인</a><a href="#money">받을 돈 총정리</a><a href="#biz">사업자등록·세금</a><a href="#after">출산 후 신청</a><a href="#dad">아빠 할 일</a><a href="#life">생활 수칙</a><a href="#food">음식·약</a><a href="#prep">출산 준비물</a><a href="#myth">가짜 정보</a><a href="#contact">연락처</a><a href="#src">출처</a>
 </nav>
 
 <main class="wrap">
@@ -120,7 +159,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 
 <!-- ===================== 계산기 ===================== -->
 <section id="calc">
-<h2>① 우리 아기 주수 계산기</h2>
+<h2>① 머복이 주수 계산기</h2>
 <div class="card calc pink">
   <p class="muted" style="margin-top:0">병원에서 받은 <b>출산예정일</b>을 넣는 게 가장 정확해요(초음파로 고쳐 주는 경우가 많아요). 모르면 마지막 생리 시작일을 넣어요.</p>
   <label for="due">출산예정일 (병원에서 알려 준 날)</label>
@@ -160,7 +199,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
     </ul></div></li>
   <li><input type="checkbox" data-k="t-bus" id="t-bus"><div><b>서울 임산부 교통비 70만원 신청</b> <span class="tag t-ok">공식 확인</span>
     <ul>
-      <li>어디서: <b>탄생육아 몽땅정보통</b>(umppa.seoul.go.kr) — <b>와이프 본인 명의 휴대폰으로 본인만</b> 신청(대리 X). 또는 동 주민센터 방문(신분증·임신확인서).</li>
+      <li>어디서: <b>탄생육아 몽땅정보통</b>(umppa.seoul.go.kr) — <b>유이 본인 명의 휴대폰으로 본인만</b> 신청(대리 X). 또는 동 주민센터 방문(신분증·임신확인서).</li>
       <li>조건: 신청일 기준 <b>서울에 90일(3개월) 이상 주민등록</b>(2026.7.1부터). 임신 중 ~ 출산 후 6개월까지 신청.</li>
       <li>받는 법: 협약 카드(위 목록)에 <b>포인트로 70만원</b>. 버스·지하철·택시·철도·주유(서울 안)에 써요. 출산(예정)일부터 12개월 안에 사용.</li>
       <li>둘째는 80만, 셋째 이상 100만원이에요.</li>
@@ -172,7 +211,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
     <ul><li>산부인과·약사 또는 <b>한국마더세이프전문상담센터 <span class="tel">1588-7309</span></b>에 물어봐요. 갑상선약처럼 <b>임의로 끊으면 안 되는 약</b>도 있어요.</li></ul></div></li>
   <li><input type="checkbox" data-k="t-flu" id="t-flu"><div><b>독감 예방접종 (지금 독감 철!)</b>
     <ul><li>임신부는 <b>국가 무료 접종 대상</b>이고 <b>임신 주수와 상관없이</b> 맞을 수 있어요. 보건소·지정 병원에 "임신부 무료 독감" 문의. 이미 맞았으면 체크.</li></ul></div></li>
-  <li><input type="checkbox" data-k="t-biz" id="t-biz"><div><b>와이프 사업자등록 — 등록 버튼 누르기 전에 <a href="#biz">⑥ 사업자등록·세금</a> 먼저 읽기</b>
+  <li><input type="checkbox" data-k="t-biz" id="t-biz"><div><b>유이 사업자등록 — 등록 버튼 누르기 전에 <a href="#biz">⑥ 사업자등록·세금</a> 먼저 읽기</b>
     <ul><li>처음 고르는 <b>업종코드</b>가 5년 세금 감면을 좌우하고, <b>나중에 바꾸면 되돌리기 어려워요.</b></li></ul></div></li>
   <li><input type="checkbox" data-k="t-hosp" id="t-hosp"><div><b>분만 병원 정하기</b>
     <ul><li>집에서 가까운지(진통 때 30분 안), 24시간 분만·응급 가능한지, 신생아 중환자실(NICU) 있는지 또는 가까운 큰 병원과 연계되는지, 분만 예약을 언제까지 해야 하는지 물어보기.</li></ul></div></li>
@@ -244,7 +283,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
   <ul>
     <li><b>병원 초기 검사:</b> 혈액형·Rh, 빈혈, 풍진 항체, B형간염, 매독, HIV, 소변검사 (병원에 따라 갑상선·혈당·자궁경부 검사). 보건소에서 한 항목은 결과지를 보여주고 중복 여부 물어보기.</li>
     <li><b>풍진 항체가 없으면:</b> 임신 중엔 접종 못 해요 → 출산 후 접종. 지금은 발진·열 나는 사람과 접촉 피하기.</li>
-    <li>12주까지는 유산이 가장 많은 시기지만, 대부분 <b>염색체 문제라 엄마 행동 탓이 아니에요.</b> 무거운 짐·무리한 운동만 피하면 돼요.</li>
+    <li>12주까지는 유산이 가장 많은 시기지만, 대부분 <b>염색체 문제라 유이 행동 탓이 아니에요.</b> 무거운 짐·무리한 운동만 피하면 돼요.</li>
   </ul>
 </div></div>
 
@@ -263,7 +302,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
   <ul>
     <li><b>2차 혈액검사(쿼드 등):</b> 보통 15~20주. 1·2차 결과가 고위험이면 양수검사(보통 16~20주) 상담.</li>
     <li><b>철분제 매일(16주부터):</b> 보건소 철분제(맘편한 임신으로 신청). 우유·커피·녹차와 2시간 띄우고, 비타민C(오렌지주스 등)와 먹으면 흡수가 잘 돼요. 속이 쓰리면 자기 전에. 변비가 흔하니 물·채소 많이.</li>
-    <li><b>태동:</b> 첫 아기는 보통 18~22주쯤 처음 느껴요(뽀글뽀글한 느낌).</li>
+    <li><b>태동:</b> 첫째는 보통 18~22주쯤 처음 느껴요(머복이가 뽀글뽀글 인사하는 느낌).</li>
     <li>컨디션이 가장 좋은 시기 → 여행·치과·이사·조리원 투어는 이때.</li>
   </ul>
 </div></div>
@@ -271,7 +310,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <div class="tl" data-w0="20" data-w1="24"><div class="card">
   <h3><span class="wk">20~24주</span> 정밀 초음파<span class="when"></span></h3>
   <ul>
-    <li><b>정밀 초음파:</b> 아기 장기·뼈·심장 구조를 자세히 봐요. 남편도 같이 가면 좋아요.</li>
+    <li><b>정밀 초음파:</b> 머복이 장기·뼈·심장 구조를 자세히 봐요. 남편도 같이 가면 좋아요.</li>
     <li><b>치과 치료 적기:</b> 스케일링·충치 치료 괜찮아요(국민행복카드 사용 가능). 치과에 임신 사실 먼저 말하기.</li>
     <li><b>몸:</b> 허리 통증, 다리 쥐, 배 튼살·가려움 → 보습·스트레칭·편한 신발.</li>
   </ul>
@@ -289,8 +328,8 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <div class="tl" data-w0="27" data-w1="36"><div class="card">
   <h3><span class="wk">27~36주</span> 백일해(Tdap) 예방접종<span class="when"></span></h3>
   <ul>
-    <li>엄마가 맞으면 항체가 아기에게 넘어가, 아기가 첫 접종(생후 2개월) 전까지 보호돼요. <b>매 임신마다</b> 권장.</li>
-    <li><b>남편·아기 돌봐 줄 조부모</b>도 출산 2주 전까지 맞는 게 권장돼요.</li>
+    <li>유이가 맞으면 항체가 머복이에게 넘어가, 머복이가 첫 접종(생후 2개월) 전까지 보호돼요. <b>매 임신마다</b> 권장.</li>
+    <li><b>남편·머복이 돌봐 줄 조부모</b>도 출산 2주 전까지 맞는 게 권장돼요.</li>
     <li>도봉구보건소에 임산부·가족 무료 지원이 있는지 먼저 문의(구마다 달라요). <span class="tag t-warn">바뀔 수 있음</span></li>
   </ul>
 </div></div>
@@ -298,10 +337,10 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <div class="tl" data-w0="28" data-w1="32"><div class="card">
   <h3><span class="wk">28~32주</span> 후기 시작 — 태동 세기<span class="when"></span></h3>
   <ul>
-    <li><b>태동 세기:</b> 매일 아기가 잘 노는 시간에 옆으로 누워 세기. <b>2시간 안에 10번</b>이 안 되거나 평소보다 확 줄면 바로 병원.</li>
+    <li><b>태동 세기:</b> 매일 머복이가 잘 노는 시간에 옆으로 누워 세기. <b>2시간 안에 10번</b>이 안 되거나 평소보다 확 줄면 바로 병원.</li>
     <li><b>잘 때는 옆으로</b>(왼쪽·오른쪽 다 괜찮아요). 똑바로 오래 누워 있지 않기.</li>
     <li>조산 신호(<a href="#danger">③</a>) 한 번 더 읽어 두기.</li>
-    <li>출산 준비물·아기 방 준비 시작 → <a href="#prep">⑪</a></li>
+    <li>출산 준비물·머복이 방 준비 시작 → <a href="#prep">⑪</a></li>
   </ul>
 </div></div>
 
@@ -329,7 +368,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <div class="tl" data-w0="35" data-w1="37"><div class="card">
   <h3><span class="wk">35~37주</span> GBS 검사 · 출산가방 완성<span class="when"></span></h3>
   <ul>
-    <li><b>GBS(B군 연쇄상구균) 검사:</b> 병원이 권하면 35~37주에. 양성이면 진통 중 항생제로 아기 감염을 막아요.</li>
+    <li><b>GBS(B군 연쇄상구균) 검사:</b> 병원이 권하면 35~37주에. 양성이면 진통 중 항생제로 머복이 감염을 막아요.</li>
     <li>병원 가는 길·주차·<b>야간 분만실 출입구</b> 확인. 진통 오면 누가 운전할지, 연락할 사람 정해 두기.</li>
     <li>36주부터 <b>매주 진료</b>, 태아 심박 검사(NST).</li>
   </ul>
@@ -400,13 +439,13 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 
 <!-- ===================== 사업자 ===================== -->
 <section id="biz">
-<h2>⑥ 와이프 사업자등록(유튜브) · 세금 · 1인 사업자 혜택</h2>
+<h2>⑥ 유이 사업자등록(유튜브) · 세금 · 1인 사업자 혜택</h2>
 
 <div class="card red">
   <b>등록 버튼 누르기 전에 — 결론 먼저</b>
   <ol>
     <li><b>5년 세금 감면(청년 창업중소기업 세액감면)은 업종코드 <u>921505</u>(미디어콘텐츠창작업·과세)여야 받을 수 있어요.</b> 많이 쓰는 <b>940306</b>(1인미디어콘텐츠창작자·면세)은 감면 대상이 아니라는 게 국세청 해석이라고 세무사들이 공통으로 말해요. <span class="tag t-blue">세무사 확인</span></li>
-    <li>와이프는 <b>창업 당시 만 34세 이하 = '청년'</b>이에요. 사업장이 <b>도봉구 집</b>이면 서울 = 수도권 과밀억제권역이라 <b>감면율 50%</b>, 기간은 <b>5개 과세연도</b>, 한도 연 5억원(2026년 창업분 기준).</li>
+    <li>유이는 <b>창업 당시 만 34세 이하 = '청년'</b>이에요. 사업장이 <b>도봉구 집</b>이면 서울 = 수도권 과밀억제권역이라 <b>감면율 50%</b>, 기간은 <b>5개 과세연도</b>, 한도 연 5억원(2026년 창업분 기준).</li>
     <li>921505는 원칙적으로 <b>사업용 시설(작업 공간·촬영/편집 장비)이나 인력</b>이 있어야 해요. "집에서 혼자, 개인 노트북 하나"면 940306이 원칙이라는 의견이 많아요. 시설 없이 921505로 했다가 나중에 940306으로 판정되면 <b>감면 취소 + 가산세</b> 위험.</li>
     <li><b>처음 등록하는 업종이 중요해요.</b> 나중에 업종을 <b>바꾸거나 추가</b>하면 '창업'으로 안 봐서 그 부분은 감면을 못 받아요. 앞으로 할 일(강의·판매 등)이 정해져 있으면 처음에 같이.</li>
     <li><b>5년은 '첫 소득이 생긴 해'부터 세요.</b> 12월에 등록하고 12월에 수익이 잡히면 <b>2026년(한 달)이 1년차</b>로 써져요. 또 등록 전부터 유튜브 수익이 있었다면 '새 창업'으로 인정되는지, 몇 년부터 세는지가 사람마다 달라요. → <b>오늘 등록 전에 세무사·국세청(126)에 아래 질문지로 꼭 물어보기.</b></li>
@@ -452,7 +491,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <tr><td>국민행복카드 진료비 · 서울 교통비 · 산후조리경비 · 첫만남이용권 · 부모급여 · 아동수당</td><td><span class="done">영향 없음</span> — 소득 기준이 없어요</td></tr>
 <tr><td><b>1인 사업자 출산급여 150만 + 서울 90만</b></td><td><span class="done">오히려 유리</span> — '사업자등록증이 있는 1인 사업자'가 대상이고, 소득은 <b>세금 신고한 소득</b>으로 봐요. 출산일에 직원이 없어야 해요(임신 진단 뒤 1명 채용은 예외).</td></tr>
 <tr><td>산모·신생아 건강관리(산후도우미 정부지원)</td><td>△ 건강보험료 기준이라, 보험료가 오르면 기준(중위소득 150%)을 넘을 수 있어요</td></tr>
-<tr><td>건강보험 피부양자</td><td>△ 지금 와이프가 남편(직장가입자) 밑 피부양자라면: 사업자등록 + 사업소득이 생기면 피부양자에서 빠져 <b>지역가입자 보험료</b>가 나와요. (사업자등록이 없어도 사업소득이 연 500만원을 넘으면 빠져요.) 남편이 지역가입자면 원래 한 세대로 같이 매겨져요.</td></tr>
+<tr><td>건강보험 피부양자</td><td>△ 지금 유이가 남편(직장가입자) 밑 피부양자라면: 사업자등록 + 사업소득이 생기면 피부양자에서 빠져 <b>지역가입자 보험료</b>가 나와요. (사업자등록이 없어도 사업소득이 연 500만원을 넘으면 빠져요.) 남편이 지역가입자면 원래 한 세대로 같이 매겨져요.</td></tr>
 <tr><td>의료비·산후조리원 세액공제</td><td>△ 사업소득만 있는 사람은 의료비 세액공제를 거의 못 받아요 → <b>남편이 근로소득자</b>면 남편 연말정산에 넣는 게 유리해요</td></tr>
 </table></div>
 
@@ -477,7 +516,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
     <li>사업자등록 뒤 건강보험(피부양자/지역가입자)과 국민연금은 어떻게 바뀌고 대략 얼마인가요?</li>
     <li>출산 후 고용24 출산급여(150만원) 신청할 때 필요한 소득 서류는 뭔가요?</li>
   </ol>
-  <p class="small" style="margin-bottom:0">무료 상담: 국세청 세미래콜센터 <span class="tel">126</span> · 도봉구청에 '마을세무사' 무료 상담 문의 가능. 와이프가 들었다는 카페 세금 특강(N잡 세금, 이현준 세무사)은 영상이라 이 문서엔 내용을 못 넣었어요 — 위 질문지 들고 영상 내용과 맞춰 보세요.</p>
+  <p class="small" style="margin-bottom:0">무료 상담: 국세청 세미래콜센터 <span class="tel">126</span> · 도봉구청에 '마을세무사' 무료 상담 문의 가능. 유이가 들었다는 카페 세금 특강(N잡 세금, 이현준 세무사)은 영상이라 이 문서엔 내용을 못 넣었어요 — 위 질문지 들고 영상 내용과 맞춰 보세요.</p>
 </div>
 
 <details>
@@ -496,9 +535,9 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <div class="card">
 <h3 style="margin-top:0">병원에서</h3>
 <ul>
-  <li>아기 <b>B형간염 1차 접종</b>(출생 직후), <b>선천성 대사이상 검사·신생아 청각 선별검사</b>(국가 지원)</li>
+  <li>머복이 <b>B형간염 1차 접종</b>(출생 직후), <b>선천성 대사이상 검사·신생아 청각 선별검사</b>(국가 지원)</li>
   <li><b>출생증명서</b> 받기(출생신고에 필요). 퇴원은 <b>카시트</b>로 (6세 미만 카시트는 법적 의무).</li>
-  <li>아기는 <b>등을 대고</b>, 딱딱하고 평평한 매트에, 베개·두꺼운 이불·인형 없이 재우기 (영아 돌연사 예방)</li>
+  <li>머복이는 <b>등을 대고</b>, 딱딱하고 평평한 매트에, 베개·두꺼운 이불·인형 없이 재우기 (영아 돌연사 예방)</li>
 </ul>
 </div>
 
@@ -507,13 +546,13 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
   <li><input type="checkbox" data-k="a-birth"><div><b>출생신고 — 출생 후 1개월 안</b> <span class="small" data-due-off="30" data-pre="예상: "></span>
     <ul><li>동 주민센터 또는 온라인(대법원 전자가족관계등록시스템, 병원이 지원하면). 병원이 출생 사실을 통보하는 '출생통보제'가 있어도 <b>부모가 신고는 따로</b> 해야 해요. 늦으면 과태료.</li>
     <li>신고할 때 <b>'행복출산 원스톱'</b>으로 첫만남이용권·부모급여·아동수당·전기요금 할인·도봉구 출생축하용품 등을 <b>한 번에</b> 신청하기 → 60일 기한을 놓치지 않아요.</li>
-    <li>아기 건강보험 등록이 같이 됐는지 확인(안 됐으면 건강보험공단 1577-1000).</li></ul></div></li>
+    <li>머복이 건강보험 등록이 같이 됐는지 확인(안 됐으면 건강보험공단 1577-1000).</li></ul></div></li>
   <li><input type="checkbox" data-k="a-60"><div><b>부모급여·아동수당 — 출생 후 60일 안</b> <span class="small" data-due-off="59" data-pre="예상 마감: "></span>
     <ul><li>60일이 지나면 <b>신청한 달부터만</b> 나와요(지난 달 소급 X).</li></ul></div></li>
   <li><input type="checkbox" data-k="a-helper"><div><b>산모·신생아 건강관리(산후도우미) — 출산 후 60일 안</b> (가능하면 출산 전에 신청)</div></li>
-  <li><input type="checkbox" data-k="a-vac"><div><b>아기 접종·검진</b>
-    <ul><li>BCG(결핵) 생후 4주 안 · B형간염 2차 생후 1개월 · 영유아 건강검진 1차 생후 14~35일. '예방접종도우미' 앱에 아기 등록해 두면 알림이 와요.</li></ul></div></li>
-  <li><input type="checkbox" data-k="a-mom"><div><b>엄마 산후 검진 — 출산 후 4~6주</b>
+  <li><input type="checkbox" data-k="a-vac"><div><b>머복이 접종·검진</b>
+    <ul><li>BCG(결핵) 생후 4주 안 · B형간염 2차 생후 1개월 · 영유아 건강검진 1차 생후 14~35일. '예방접종도우미' 앱에 머복이 등록해 두면 알림이 와요.</li></ul></div></li>
+  <li><input type="checkbox" data-k="a-mom"><div><b>유이 산후 검진 — 출산 후 4~6주</b>
     <ul><li>회음부·제왕절개 상처, 출혈(오로), 혈압, 기분 체크. 풍진 항체가 없었다면 이때 접종 상담.</li></ul></div></li>
   <li><input type="checkbox" data-k="a-180"><div><b>서울형 산후조리경비 100만원 — 출산 후 180일 안</b> <span class="small" data-due-off="179" data-pre="예상 마감: "></span>
     <ul><li>몽땅정보통에서 <b>산모 본인 휴대폰 인증</b>으로만 신청. 협약 카드사(신한·삼성·KB국민·우리·BC)의 산모 명의 카드로 받아요. 서울 90일 이상 거주.</li></ul></div></li>
@@ -533,16 +572,16 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 
 <!-- ===================== 남편 ===================== -->
 <section id="dad">
-<h2>⑧ 남편(아빠)이 할 일</h2>
+<h2>⑧ 머복이 아빠(남편)가 할 일</h2>
 <div class="card">
 <ul class="check">
   <li><input type="checkbox" data-k="d-smoke"><div><b>간접흡연 0</b> — 집·차 안 금연, 옷에 밴 냄새도 조심</div></li>
   <li><input type="checkbox" data-k="d-cat"><div><b>고양이 화장실 청소·생고기 손질은 남편 담당</b> (톡소플라즈마 예방)</div></li>
   <li><input type="checkbox" data-k="d-lift"><div><b>무거운 짐·장보기·높은 곳 물건</b> 담당. 촬영 장비 옮기기도</div></li>
-  <li><input type="checkbox" data-k="d-tdap"><div><b>백일해(Tdap) 접종</b> — 출산 2주 전까지 (아기 돌볼 조부모도)</div></li>
+  <li><input type="checkbox" data-k="d-tdap"><div><b>백일해(Tdap) 접종</b> — 출산 2주 전까지 (머복이 돌볼 조부모도)</div></li>
   <li><input type="checkbox" data-k="d-visit"><div><b>중요한 진료 동행</b> — 1차 기형아 검사, 정밀 초음파, 임당 결과, 막달</div></li>
-  <li><input type="checkbox" data-k="d-admin"><div><b>행정 담당</b> — 출생신고·행복출산 원스톱·부모급여 60일 기한 챙기기 (몽땅정보통 산후조리경비·교통비는 와이프 본인만 가능)</div></li>
-  <li><input type="checkbox" data-k="d-mind"><div><b>와이프 기분 살피기</b> — 임신 중·출산 후 우울 신호(③)를 같이 기억하기</div></li>
+  <li><input type="checkbox" data-k="d-admin"><div><b>행정 담당</b> — 출생신고·행복출산 원스톱·부모급여 60일 기한 챙기기 (몽땅정보통 산후조리경비·교통비는 유이 본인만 가능)</div></li>
+  <li><input type="checkbox" data-k="d-mind"><div><b>유이 기분 살피기</b> — 임신 중·출산 후 우울 신호(③)를 같이 기억하기</div></li>
 </ul>
 </div>
 <div class="grid2">
@@ -551,7 +590,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
   <div class="card"><b>남편이 회사원이라면</b>
     <ul>
       <li><b>배우자 출산전후휴가 20일(유급)</b> — 2026.9.18부터 <b>출산예정일 50일 전 ~ 출산 후 120일</b> 사이에 사용</li>
-      <li>와이프가 유산·조산 위험이 있으면 <b>출산 전에도 육아휴직</b> 가능(2026.9.18~)</li>
+      <li>유이가 유산·조산 위험이 있으면 <b>출산 전에도 육아휴직</b> 가능(2026.9.18~)</li>
       <li>육아휴직은 부모 각각 쓸 수 있어요 — 회사 인사팀·고용24에서 급여 확인</li>
     </ul></div>
 </div>
@@ -627,7 +666,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
   <li><b>열·두통엔 아세트아미노펜(타이레놀 계열)</b>을 필요할 때 정해진 용량으로. 열을 참는 게 오히려 해로워요.</li>
   <li><b>이부프로펜·덱시부프로펜 등 소염진통제(NSAIDs)</b>는 <b>20주 이후엔 피하기</b> (의사 처방 없이).</li>
   <li>감기약·변비약·연고도 산부인과·약국에서 "임신 ○주"라고 말하고 받기.</li>
-  <li>남편이 탈모약(피나스테라이드 등)을 먹는다면 <b>깨지거나 부서진 알약을 와이프가 만지지 않게</b> 보관.</li>
+  <li>남편이 탈모약(피나스테라이드 등)을 먹는다면 <b>깨지거나 부서진 알약을 유이가 만지지 않게</b> 보관.</li>
   <li>헷갈리면 <b>마더세이프 <span class="tel">1588-7309</span></b> (약·방사선 노출 상담).</li>
 </ul>
 </div>
@@ -641,18 +680,18 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 <summary>출산가방 (34~36주까지)</summary>
 <ul class="check">
   <li><input type="checkbox" data-k="p1"><div><b>서류</b>: 신분증, 산모수첩, 국민행복카드, 보험 서류(있으면)</div></li>
-  <li><input type="checkbox" data-k="p2"><div><b>엄마</b>: 수유 브라 2~3, 수유 패드, 산모 패드(병원 제공 확인), 헐렁한 속옷</div></li>
+  <li><input type="checkbox" data-k="p2"><div><b>유이</b>: 수유 브라 2~3, 수유 패드, 산모 패드(병원 제공 확인), 헐렁한 속옷</div></li>
   <li><input type="checkbox" data-k="p3"><div>양말·얇은 카디건, 손목 보호대, 슬리퍼</div></li>
   <li><input type="checkbox" data-k="p4"><div>세면도구, 립밤, 머리끈, 빨대 텀블러, <b>긴 충전 케이블</b></div></li>
   <li><input type="checkbox" data-k="p5"><div>퇴원복(배가 아직 나와 있어요 — 헐렁하게)</div></li>
-  <li><input type="checkbox" data-k="p6"><div><b>아기</b>: 퇴원복·속싸개·겉싸개(계절 맞게), 기저귀 몇 장, 손수건</div></li>
+  <li><input type="checkbox" data-k="p6"><div><b>머복이</b>: 퇴원복·속싸개·겉싸개(계절 맞게), 기저귀 몇 장, 손수건</div></li>
   <li><input type="checkbox" data-k="p7"><div><b>카시트 차에 설치 완료</b></div></li>
 </ul>
 </details>
 <details>
 <summary>집에 준비 (출산 전까지)</summary>
 <ul class="check">
-  <li><input type="checkbox" data-k="h1"><div>아기 잠자리: 딱딱하고 평평한 매트, 베개·범퍼·두꺼운 이불 없이</div></li>
+  <li><input type="checkbox" data-k="h1"><div>머복이 잠자리: 딱딱하고 평평한 매트, 베개·범퍼·두꺼운 이불 없이</div></li>
   <li><input type="checkbox" data-k="h2"><div>신생아 기저귀, 물티슈, 가제 손수건 여러 장</div></li>
   <li><input type="checkbox" data-k="h3"><div>배냇저고리 5~6벌, 속싸개 2~3장</div></li>
   <li><input type="checkbox" data-k="h4"><div>젖병·세척솔·소독(분유나 유축 계획이면), 분유는 조금만 먼저</div></li>
@@ -744,7 +783,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
 </section>
 
 <footer>
-  이 문서는 2026년 12월 7일 기준으로 정리했어요. 지원 제도는 매년 바뀌니 신청 직전에 위 사이트·전화로 한 번 더 확인하세요. 건강 문제는 언제나 담당 의사 판단이 먼저예요.
+  이 문서는 2026년 12월 7일 기준으로 정리했어요. 지원 제도는 매년 바뀌니 신청 직전에 위 사이트·전화로 한 번 더 확인하세요. 건강 문제는 언제나 담당 의사 판단이 먼저예요.<br><b>유이도 머복이도, 건강하게 만나요.</b>
 </footer>
 </main>
 
@@ -792,12 +831,12 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
     if(due){lmp=add(due,-280);} else if(lmp){due=add(lmp,280);}
     var tls=document.querySelectorAll('.tl[data-w0]');
     var offs=document.querySelectorAll('[data-due-off]');
-    var d50=document.getElementById('due50'), d40=document.getElementById('due40'), rm=document.getElementById('reformMine');
+    var heroD=document.getElementById('heroD'), d50=document.getElementById('due50'), d40=document.getElementById('due40'), rm=document.getElementById('reformMine');
     if(!due){
       out.innerHTML='<p class="muted" style="margin:0">날짜를 넣으면 지금 몇 주인지, 아래 타임라인의 각 단계가 <b>달력 날짜</b>로 나와요.</p>';
       for(var i=0;i<tls.length;i++){tls[i].classList.remove('now','past');tls[i].querySelector('.when').textContent='';}
       for(var j=0;j<offs.length;j++){offs[j].textContent='';}
-      d50.textContent='';d40.textContent='';rm.textContent='';
+      d50.textContent='';d40.textContent='';rm.textContent='';heroD.textContent='예정일을 넣으면 머복이 만나는 날까지 D-day가 떠요 →';
       return;
     }
     var t=today(), days=Math.round((t-lmp)/DAY), w=Math.floor(days/7), dd=days-w*7, left=Math.round((due-t)/DAY);
@@ -805,8 +844,8 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
     var html='';
     if(days<0){html='<p>날짜를 다시 확인해 주세요.</p>';}
     else{
-      html+='<div class="big">지금 임신 '+w+'주 '+dd+'일</div>';
-      html+='<p style="margin:4px 0">출산예정일 <b>'+f(due,true)+'</b> · '+(left>=0?'D-'+left:'예정일 '+(-left)+'일 지남')+'</p>';
+      html+='<div class="big">머복이는 지금 '+w+'주 '+dd+'일</div>';
+      html+='<p style="margin:4px 0">머복이 만나는 날(예정일) <b>'+f(due,true)+'</b> · '+(left>=0?'D-'+left:'예정일 '+(-left)+'일 지남')+'</p>';
       var tri=w<14?'1분기(초기)':(w<28?'2분기(중기)':'3분기(후기)');
       html+='<p class="small" style="margin:0">'+tri+' · 마지막 생리 시작일 기준 '+f(lmp,true)+'</p>';
       var next=null;
@@ -814,6 +853,7 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
       if(next){html+='<p style="margin:8px 0 0">다음 단계: <b>'+next.querySelector('h3 .wk').textContent+'</b> '+next.querySelector('h3').childNodes[1].textContent.trim()+' — '+f(add(lmp,Math.round(parseFloat(next.getAttribute('data-w0'))*7)),false)+'부터</p>';}
     }
     out.innerHTML=html;
+    heroD.textContent=days<0?'':(left>0?'머복이 만나기 D-'+left+' · 지금 '+w+'주 '+dd+'일':(left===0?'오늘이 머복이 예정일이에요':'머복이 예정일 '+(-left)+'일 지남 · 곧 만나요'));
     for(var i2=0;i2<tls.length;i2++){
       var el=tls[i2], w0=parseFloat(el.getAttribute('data-w0')), w1=parseFloat(el.getAttribute('data-w1'));
       var s=add(lmp,Math.round(w0*7)), e=add(lmp,Math.round(w1*7)-1);
@@ -822,12 +862,12 @@ footer{margin-top:40px;font-size:14px;color:var(--sub)}
       if(wf>=w0&&wf<w1)el.classList.add('now'); else if(wf>=w1)el.classList.add('past');
     }
     for(var j2=0;j2<offs.length;j2++){var o=parseInt(offs[j2].getAttribute('data-due-off'),10);offs[j2].textContent='('+(offs[j2].getAttribute('data-pre')||'')+'예정일 기준 '+f(add(due,o),true)+' — 실제 출생일로 다시 계산)';}
-    d50.textContent='📅 예정일 50일 전 = '+f(add(due,-50),true)+' (남편 배우자 출산전후휴가 시작 가능일)';
+    d50.textContent='📅 예정일 50일 전 = '+f(add(due,-50),true)+' (아빠 배우자 출산전후휴가 시작 가능일)';
     d40.textContent='📅 예정일 40일 전 = '+f(add(due,-40),true)+' (산모·신생아 건강관리 신청 시작일)';
     var cut=new Date(2027,6,1), gap=Math.round((due-cut)/DAY);
-    if(Math.abs(gap)<=21){rm.innerHTML='👉 <b>우리 예정일('+f(due,true)+')이 2027년 7월 1일과 3주 이내</b>라, 실제 출생일이 언제냐에 따라 지금 제도 / 새 제도가 갈릴 수 있어요. 출산 전 확정 공고를 꼭 확인하세요.';}
-    else if(gap>0){rm.innerHTML='👉 <b>우리 예정일('+f(due,true)+')은 2027년 7월 1일 이후</b>라 새 제도(정부 계획) 대상이 될 가능성이 커요. 아래 표의 첫만남이용권·부모급여·아동수당 칸은 바뀔 수 있어요.';}
-    else{rm.innerHTML='👉 우리 예정일('+f(due,true)+')은 2027년 7월 1일 전이라, 계획대로라면 아래 표의 지금 제도를 받아요.';}
+    if(Math.abs(gap)<=21){rm.innerHTML='👉 <b>머복이 예정일('+f(due,true)+')이 2027년 7월 1일과 3주 이내</b>라, 실제 출생일이 언제냐에 따라 지금 제도 / 새 제도가 갈릴 수 있어요. 출산 전 확정 공고를 꼭 확인하세요.';}
+    else if(gap>0){rm.innerHTML='👉 <b>머복이 예정일('+f(due,true)+')은 2027년 7월 1일 이후</b>라 새 제도(정부 계획) 대상이 될 가능성이 커요. 아래 표의 첫만남이용권·부모급여·아동수당 칸은 바뀔 수 있어요.';}
+    else{rm.innerHTML='👉 머복이 예정일('+f(due,true)+')은 2027년 7월 1일 전이라, 계획대로라면 아래 표의 지금 제도를 받아요.';}
   }
   dueI.value=st.due||''; lmpI.value=st.lmp||'';
   dueI.addEventListener('change',function(){st.due=dueI.value;if(dueI.value){st.lmp='';lmpI.value='';}save();render();});

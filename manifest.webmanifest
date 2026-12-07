@@ -1,6 +1,6 @@
 {
-  "name": "임산부 종합 지침서",
-  "short_name": "임신 지침서",
+  "name": "머복이 만나러 가는 길 — 유이의 임신 지침서",
+  "short_name": "머복이",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -8,7 +8,17 @@
   "theme_color": "#f7d6e0",
   "lang": "ko",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

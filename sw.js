@@ -1,5 +1,5 @@
 // 인터넷이 약해도 마지막으로 본 지침서를 띄운다. 연결되면 늘 새 버전을 먼저 받는다.
-var C='preg-guide-v1';
+var C='mobok-v2';
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png']);}));});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
 self.addEventListener('fetch',function(e){
