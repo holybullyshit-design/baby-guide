@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7d6e0">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="2026-12-08 15:26">
+<meta name="build" content="2026-12-08 22:23">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -210,14 +210,35 @@ h3.sub{margin:30px 0 4px;font-size:20px}
 .mt.big{grid-column:1/-1;background:#eef9f2;border-color:#bfe5d2}
 .mt.big .n{font-size:30px}
 
-/* 이천 이사 시뮬레이션 */
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 6px}
-.vc{border:1.5px solid var(--line);border-radius:14px;padding:10px 11px;background:#fff;min-width:0}
-.vc.best{border-color:#93d3b2;background:#f2fbf6}
-.vc .vt{display:block;font-size:19px;font-weight:900;line-height:1.3}
-.vc .vt span{display:block;font-size:14.5px;color:var(--sub);font-weight:800}
-.vc ul{list-style:none;margin:6px 0 0;padding:0}
-.vc li{font-size:15.5px;line-height:1.42;padding:5px 0;border-top:1px dashed var(--line)}
+/* 대결(VS) 카드 · 추천 */
+.picks{background:#fff;border:2px solid var(--pri);border-radius:16px;padding:12px 14px 6px;margin:12px 0}
+.picks .pt{font-size:20px;font-weight:900;color:var(--pri)}
+.picks ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:p}
+.picks li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line);font-size:17.5px;line-height:1.4}
+.picks li:first-child{border-top:0}
+.picks li::before{counter-increment:p;content:counter(p);flex:0 0 28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;font-weight:900;text-align:center;line-height:28px;font-size:15px;margin-top:1px}
+.picks li small{display:block;color:var(--sub);font-size:15px;font-weight:700;margin-top:2px}
+.picks li small a{font-weight:900;text-decoration:none;background:var(--pri2);color:var(--pri);border-radius:999px;padding:0 8px;margin-left:2px}
+.duel{background:#fff;border:1.5px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden;scroll-margin-top:60px}
+.duel .dq{padding:11px 14px;font-size:19px;font-weight:900;line-height:1.35;background:#faf6f2;border-bottom:1px solid var(--line)}
+.duel .dq small{display:block;font-size:14.5px;color:var(--sub);font-weight:700}
+.duel .dh{display:grid;grid-template-columns:1fr 36px 1fr;padding:12px 10px 2px}
+.duel .dh .sd{align-content:center;text-align:center;font-size:18px;font-weight:900;line-height:1.25;padding:9px 4px;border-radius:12px;background:#f1ece6}
+.duel .dh .sd small{display:block;font-size:13.5px;font-weight:800;color:var(--sub);margin-top:2px}
+.duel .dh .sd.win{background:#e1f3e8;color:#17683f;box-shadow:inset 0 0 0 2px #7fcca4}
+.duel .dh .sd.win::before{content:"🏆";display:block;font-size:20px;line-height:1.1}
+.duel .dh .x{align-self:center;text-align:center;font-weight:900;color:var(--pri);font-size:15px}
+.duel .dr{padding:0 10px}
+.duel .dl{text-align:center;font-size:14px;font-weight:800;color:var(--sub);margin:9px 0 3px}
+.duel .dc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duel .dc>div{display:block;align-content:center;text-align:center;font-size:16px;line-height:1.35;padding:7px 6px;border-radius:10px;background:#f8f5f1}
+.duel .dc>div.w{background:#e6f5ee;color:#17683f;font-weight:800}
+.duel .dc>div.w::after{content:"✔";margin-left:4px}
+.duel .dv{margin:12px 10px;padding:10px 12px;border-radius:12px;background:var(--pri2);font-size:17px;line-height:1.5}
+.duel .dv b.k{color:var(--pri)}
+.duel .tip{margin:0 12px 12px;font-size:15.5px;color:var(--sub);line-height:1.45}
+.doit .duel{margin:12px 0}
+/* 이천 이사 타임테이블 */
 .mvroad{position:relative;margin:4px 0 8px}
 .mvroad::before{content:"";position:absolute;left:22px;top:18px;bottom:18px;width:4px;background:#e8e0d9;border-radius:4px}
 .mv{position:relative;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
@@ -232,9 +253,6 @@ h3.sub{margin:30px 0 4px;font-size:20px}
 .loc.se{background:var(--bluebg);color:var(--blue)}.loc.ic{background:var(--okbg);color:var(--ok)}
 .mv ul{margin:3px 0 0;padding-left:18px;font-size:16.5px;line-height:1.5}
 .mv li{margin:2px 0}
-.mvm{margin:10px 0}.mvm .mh{font-size:19px}.mvm ul{margin:6px 0 0;padding-left:20px;font-size:16.5px;line-height:1.5}.mvm li{margin:4px 0}
-.tbl tr.pick td{background:#f2fbf6}
-.tbl.stack tr.pick{border:2px solid #7fcca4;background:#f2fbf6}
 
 /* 선물 */
 .gift{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line)}
@@ -425,7 +443,7 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
       <tr><td>VVIP 1 (더블)</td><td>700만원</td><td>600만원</td></tr>
       </table></div>
       산전 마사지 2번 · 산후 마사지 2번이 들어 있어요(일반실 기준). 보호자 밥 1끼 16,000원, 하루 더 있으면 일반실 34만원 · VIP 43만원.</dd></div>
-    <div><dt>공구</dt><dd><b>햇빛병원 네이버 카페</b>(cafe.naver.com/hatvit12)에서 공구 팀(5명)을 늘 모집해요. 팀에 들어가 신청서를 내면 돼요. 햇빛병원 산모만 할 수 있어요.<br>⚠ <b>공구로 계약하면 취소해도 예약금을 돌려주지 않아요</b>(조리원 약관). 서울형 안심 조리원(250만원) 같은 다른 곳으로 바꿀 수도 있으면 공구 말고 <b>일반 예약</b>으로 해요.</dd></div>
+    <div><dt>공구</dt><dd><b>햇빛병원 네이버 카페</b>(cafe.naver.com/hatvit12)에서 공구 팀(5명)을 늘 모집해요. 팀에 들어가 신청서를 내면 돼요. 햇빛병원 산모만 할 수 있어요.<br>⚠ <b>공구로 계약하면 취소해도 예약금을 돌려주지 않아요</b>(조리원 약관). 서울형 안심 조리원(250만원) 같은 다른 곳으로 바꿀 수도 있으면 공구 말고 <b>일반 예약</b>으로 해요. 단, <b>4~5월에 이천으로 이사하면 안심 조리원은 대상이 아니라 공구가 나아요</b> (<a href="#d-jori">🏠 이천 이사 ⑤</a>).</dd></div>
     <div><dt>환불</dt><dd>일반 예약은 <b>계약하고 24시간 안</b>이나 <b>입소 31일 전까지</b> 취소하면 예약금을 다 돌려받아요. 21~30일 전이면 60%, 10~20일 전이면 30%, 9일 안이면 못 받아요. 응급으로 다른 병원에서 낳았거나 산모·아기가 입원해서 못 가면 다 돌려받아요.</dd></div>
     <div><dt>대기</dt><dd>대기 5번에서 시작해 <b>17주에 자리가 났다</b>는 후기가 있고, 14번이라 다른 조리원으로 간 후기도 있어요. 대기를 걸면 2~3주마다 전화해서 몇 번인지 물어보세요.</dd></div>
     <div><dt>알아 둘 것</dt><dd>
@@ -682,6 +700,30 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
 <div class="how" id="h-fetal">
   <div class="hd"><input type="checkbox" data-k="t-fetal" id="t-fetal"><h3>머복이 태아보험 가입<span class="amt">1차 기형아 검사(11주) 전이 제일 좋음 · 늦어도 22주 6일</span></h3></div>
   <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 11주 전 <span data-wk="11"></span></span><span class="pill due">마감 22주 6일</span><span class="pill won">💰 월 3~5만원대가 보통</span></div><ol class="steps"><li>견적 조건을 이 문장 그대로 불러 주기: <span class="say">"30세 만기, 순수보장형, 비갱신 위주로 태아특약 + 실손 + 수술·입원·진단비 넣어 주세요"</span>.</li><li>이 조건으로 <b>2~3곳</b> 견적 받기 — 현대해상 · KB · 메리츠 (<a href="#h-fetal2">아래 카드</a>).</li><li>비교: <b>출생 후 월 3~5만원대</b>면 보통. <b>10만원 넘으면</b> 겹치는 특약 빼 달라고 하기.</li><li><b>11주(1차 기형아 검사) 전에</b> 휴대폰 전자서명으로 가입. 유이 병력·먹는 약은 <b>사실대로</b>.</li></ol></div>
+<div class="doit"><p class="go">⚔️ 왜 이 조건? — 대결 3개</p>
+<div class="duel">
+  <div class="dq">만기</div>
+  <div class="dh"><div class="sd win">30세 만기</div><div class="x">VS</div><div class="sd">100세 만기</div></div>
+  <div class="dr"><div class="dl">보험료</div><div class="dc"><div class="w">싸요</div><div>비싸요</div></div></div>
+  <div class="dr"><div class="dl">보장 기간</div><div class="dc"><div>30세까지 (어릴 때 집중)</div><div class="w">평생</div></div></div>
+  <div class="dr"><div class="dl">30세 뒤</div><div class="dc"><div>병력 안 묻고 연장되는 상품 있음</div><div>그대로 이어짐</div></div></div>
+  <div class="dv"><b class="k">🏆 30세 만기</b> — 아이 때 많이 아프고, 어른 보험은 커서 다시 정하면 돼요. 같은 돈이면 보장을 두껍게.</div>
+</div>
+<div class="duel">
+  <div class="dq">끝나고 돌려받기</div>
+  <div class="dh"><div class="sd win">순수보장형</div><div class="x">VS</div><div class="sd">만기환급형</div></div>
+  <div class="dr"><div class="dl">보험료</div><div class="dc"><div class="w">싸요</div><div>비싸요</div></div></div>
+  <div class="dr"><div class="dl">만기 때</div><div class="dc"><div>돌려받는 돈 없음</div><div class="w">낸 돈 일부 돌려받음</div></div></div>
+  <div class="dv"><b class="k">🏆 순수보장형</b> — 차액을 따로 모으는 게 나아요. 엄마들도 대부분 이걸로 들어요.</div>
+</div>
+<div class="duel">
+  <div class="dq">보험료가 오르나</div>
+  <div class="dh"><div class="sd win">비갱신형</div><div class="x">VS</div><div class="sd">갱신형</div></div>
+  <div class="dr"><div class="dl">처음 보험료</div><div class="dc"><div>조금 비쌈</div><div class="w">쌈</div></div></div>
+  <div class="dr"><div class="dl">나중에</div><div class="dc"><div class="w">안 올라요</div><div>몇 년마다 올라요</div></div></div>
+  <div class="dv"><b class="k">🏆 비갱신 위주</b> — 20~30년 낼 보험이라 안 오르는 게 편해요. 실손(실비)은 원래 갱신형만 있어서 예외예요.</div>
+</div>
+</div>
   <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd><b>태아보험 = 어린이보험 + 태아특약 + 산모특약.</b> 뱃속에 있을 때 가입해서, 태어나자마자 생길 수 있는 일(선천이상 수술, 인큐베이터, 신생아 입원)부터 크면서 아픈 것·다친 것까지 보장해요. 실제 보장은 <b>태어난 날부터</b> 시작(산모특약은 임신 중부터).
       <br><span class="note"><b>우체국 무료 태아보험은?</b> 위 '대한민국 엄마보험'이 우체국이 무료로 해 주는 유일한 태아 보험이에요(머복이가 가입자). 그런데 머복이 보장은 <b>희귀질환 진단 100만원 1번(10년)</b>뿐이라, 선천이상 수술·인큐베이터·입원은 안 돼요. 그래서 엄마보험(무료)은 그냥 들고, <b>태아보험(유료)은 따로</b> 정하는 거예요.</span></dd></div>
@@ -694,12 +736,7 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
     <div><dt>어디서</dt><dd><b>많이 드는 곳 3곳과 엄마들 가입 순서는 <a href="#h-fetal2">바로 아래 카드</a>.</b> 손해보험사(현대해상·KB·메리츠·삼성화재·DB 등 — 태아특약 종류가 많아요), <b>우체국 'New든든한자녀지킴이보험'</b>(유료, 태아~15세 가입, 최대 100세 보장, 2026년 9월 개편). 다이렉트(온라인)나 설계사 모두 돼요 — <b>2~3곳 견적을 같은 조건으로</b> 받아 비교.</dd></div>
     <div><dt>어떻게</dt><dd>
       <ol>
-        <li><b>먼저 3가지 정하기</b>
-          <ul>
-            <li>만기: <b>30세 만기</b>(보험료 싸고 어릴 때 집중 보장, 30세에 '계약전환'으로 병력 고지 없이 연장 가능한 상품 있음) vs <b>100세 만기</b>(평생 보장, 보험료 비쌈)</li>
-            <li><b>순수보장형</b>(만기환급금 없음, 싸요) vs 만기환급형(비쌈) → 보통 순수보장형</li>
-            <li>가능하면 <b>비갱신형</b>(보험료가 안 올라요)</li>
-          </ul></li>
+        <li><b>먼저 3가지 정하기</b> → 위 대결 카드대로 <b>30세 만기 · 순수보장형 · 비갱신 위주</b>.</li>
         <li><b>꼭 넣을 것 — 태아 때만 넣을 수 있는 것(22주 6일 마감)</b>
           <ul>
             <li><b>선천이상 수술비</b> (구순구개열·심장 결손 등)</li>
@@ -720,7 +757,15 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
   </dl></details>
 </div>
 <div class="how" id="h-fetal2">
-  <div class="hd"><h3>태아보험 어디로? — 많이 드는 곳 3곳 + 엄마들이 실제로 하는 방법<span class="amt">2026년 12월 기사·블로그·스레드·인스타 조사</span></h3></div>
+  <div class="hd"><h3>태아보험 어디로? — 많이 드는 곳 3곳 + 엄마들이 실제로 하는 방법<span class="amt">⭐ 추천: 현대해상·KB 두 곳에 같은 조건으로 견적 → 싼 쪽</span></h3></div>
+  <div class="doit"><div class="duel">
+    <div class="dq">어떻게 가입?</div>
+    <div class="dh"><div class="sd">다이렉트<small>보험사 앱</small></div><div class="x">VS</div><div class="sd">설계사</div></div>
+    <div class="dr"><div class="dl">보험료</div><div class="dc"><div class="w">낮은 편</div><div>특약이 많이 붙기 쉬움</div></div></div>
+    <div class="dr"><div class="dl">설명</div><div class="dc"><div>내가 직접 골라야</div><div class="w">자세히 들음</div></div></div>
+    <div class="dr"><div class="dl">사은품</div><div class="dc"><div class="w">미끼 없음</div><div>"선물 드려요" (3만원 넘으면 불법)</div></div></div>
+    <div class="dv"><b class="k">🤝 둘 다 쓰기</b> — 설계사 1명에게 설명을 듣고, 같은 조건으로 다이렉트 견적을 받아 싼 쪽으로 가입해요. 엄마들이 제일 많이 하는 방법이에요.</div>
+  </div></div>
   <dl class="w6">
     <div><dt>많이 드는 곳</dt><dd>
       <div class="tbl"><table>
@@ -745,7 +790,6 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
         <li>실손은 태아 때 <b>같이</b>(같은 회사든 다른 회사든).</li>
         <li><b>태어나면</b> 출생신고 후 보험사에 <b>머복이 이름·주민등록번호를 등록</b>(출생 통지) — 그래야 보험금 청구가 바로 돼요.</li>
       </ol></dd></div>
-    <div><dt>다이렉트<br>vs 설계사</dt><dd><b>다이렉트</b>: 내가 직접 담보를 고르는 대신 보험료가 낮은 편인 경우가 많아요. <b>설계사</b>: 특약이 400개 가까이 된다고 할 만큼 많아서 설명을 듣기 편하지만, 특약을 과하게 넣는 경우가 많아요. 많이들 <b>설계사에게 설명을 듣고, 다이렉트 견적과 비교</b>해서 정해요.</dd></div>
     <div class="why"><dt>함정</dt><dd>
       <ul>
         <li><b>사은품·페이백</b>: 블로그에 "유모차·카시트 증정, 산모특약 페이백, 소개비 5만원"이 흔한데, 보험업법상 설계사가 줄 수 있는 건 <b>첫해 보험료의 10%와 3만원 중 적은 금액까지</b>예요. 그 이상은 불법이고, 사은품을 미끼로 비싼 설계를 넣는 경우가 많아요 → 사은품 말고 <b>보험료·담보</b>로 비교.</li>
@@ -757,7 +801,7 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
 </div>
 <div class="how" id="h-joriwon">
   <div class="hd"><input type="checkbox" data-k="t-joriwon" id="t-joriwon"><h3>산후조리원 정하기<span class="amt">햇빛산후조리원 일반실 2주 440만원 (공구 400만원) · 12/8 병원 전화하고 바로</span></h3></div>
-  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12/8(화) 병원 전화 끝나고 바로</span><span class="pill bring">📞 02-996-1511</span><span class="pill won">💰 일반실 2주 440만 · 공구 400만</span></div><ol class="steps"><li><b>햇빛산후조리원</b>에 전화 → 7월에 방이 있으면 예약금 10%를 넣고 잡기, 없으면 대기 (할 말은 <a href="#h-hatvit">맨 위 카드</a>에).</li><li><b>공구냐 일반 예약이냐</b>: 공구가 40만원 싸지만 <b>취소하면 예약금을 못 돌려받아요</b>. 아래 서울형 안심 조리원(250만원)에 응모해 볼 거면 일반 예약으로 해요.</li><li>서울형 안심 조리원(도봉 마미캠프, 250만원) 7월 출산분 모집이 나오면 이 앱에 올릴게요. 붙으면 햇빛은 입소 31일 전까지 취소해요(일반 예약이면 전액 환불).</li></ol></div>
+  <div class="doit"><p class="go">👉 이렇게 하면 끝</p><div class="pills"><span class="pill due">⏰ 12/8(화) 병원 전화 끝나고 바로</span><span class="pill bring">📞 02-996-1511</span><span class="pill won">💰 일반실 2주 440만 · 공구 400만</span></div><ol class="steps"><li><b>햇빛산후조리원</b>에 전화 → 7월에 방이 있으면 예약금 10%를 넣고 잡기, 없으면 대기 (할 말은 <a href="#h-hatvit">맨 위 카드</a>에).</li><li><b>공구 vs 일반 예약</b> → <b>4~5월에 이천으로 이사하면 공구</b>(40만원 쌈). 서울형 안심 조리원(250만원)은 입소할 때도 서울 주민등록을 보니까, 이사 가면 어차피 못 써요 (<a href="#d-jori">⑤ 대결</a>).</li><li>서울에 계속 살게 되면 거꾸로 <b>일반 예약</b> + 안심 조리원(도봉 마미캠프) 7월 출산분 응모. 붙으면 햇빛은 입소 31일 전까지 취소(전액 환불). 모집이 나오면 이 앱에 올릴게요.</li></ol></div>
   <details class="more"><summary>자세히 보기 — 누가 · 언제 · 어디서 · 왜 · 주의</summary><dl class="w6">
     <div><dt>무엇</dt><dd>출산 후 2주 머무는 곳. 서울 평균은 <b>일반실 2주 약 480~505만원, 특실 약 760~810만원</b>(전국에서 제일 비싸요).
       <br><b>반값 방법:</b> 도봉 창동 <b>'마미캠프'</b>가 <b>서울형 안심 산후조리원</b>이에요. 표준요금 390만원 중 서울시가 140만원을 내 줘서 <b>본인부담 250만원</b>.</dd></div>
@@ -1253,81 +1297,110 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
 
 <!-- ===================== 🏠 이천 이사 ===================== -->
 <section id="move">
-<h2>🏠 이천 이사 — 4~5월에 가면 이렇게 돼요</h2>
-<p class="lead" style="margin:0 2px 10px">예정일을 <b>2027년 7월 19일</b>로 놓고 날짜별로 돌려 본 시뮬레이션이에요(2026.12.08 조사). 출산은 지금처럼 <b>서울 햇빛병원</b>에서 해요.</p>
+<h2>🏠 이천 이사 — 대결로 비교</h2>
+<p class="lead" style="margin:0 2px 10px">예정일 2027년 7월 19일 기준 · 2026.12.08 조사(서울시·이천시·경기도 공식 안내 + 엄마들 후기). <b>초록 칸 = 이긴 쪽</b></p>
 
-<div class="money">
-  <div class="mt big"><span class="e">✅</span><span class="l">한 줄 결론</span><span class="n">4~5월 이사, 해도 돼요</span><span class="w">다른 때 옮겨도 돈 차이는 수십만원뿐이에요. 대신 <b>서울 병원 길이 멀어지고</b>, 이천 출산축하금 100만원은 <b>2028년 봄</b>에 받아요.</span></div>
-  <div class="mt"><span class="e">💰</span><span class="n">약 260만원</span><span class="l">서울·이천에서 받는 돈</span><span class="w">교통비 70 + 자영업 출산급여 90 + 축하금 100</span></div>
-  <div class="mt"><span class="e">🚗</span><span class="n">3~5번</span><span class="l">이천→서울 병원 왕복</span><span class="w">한 번에 왕복 3시간 · 37주부터는 서울에서 지내기</span></div>
+<div class="picks"><div class="pt">⭐ 제 추천</div><ol>
+  <li><div><b>출산 전, 4월 중순에 이사</b><small>출산 후보다 몸이 편하고, 5월보다 배가 가벼워요 → <a href="#d-month">①</a> <a href="#d-when">②</a></small></div></li>
+  <li><div><b>출산은 서울 햇빛병원 그대로</b><small>난임을 거쳐 온 첫째라 큰 병원 옆이 안심 → <a href="#d-hosp">③</a></small></div></li>
+  <li><div><b>37주(6월 28일)부터 서울에서 지내기</b><small>진통이 오면 이천에서 1시간 반 거리라서</small></div></li>
+  <li><div><b>돈 때문에 시기를 바꿀 필요는 없어요</b><small>서울 vs 이천 차이 약 45만원 → <a href="#d-money">④</a></small></div></li>
+  <li><div><b>햇빛 조리원은 공구(400만원)로</b><small>이천으로 가면 서울형 안심 조리원은 어차피 못 써요 → <a href="#d-jori">⑤</a></small></div></li>
+</ol></div>
+
+<div class="duel" id="d-month">
+  <div class="dq">① 언제 이사? <small>받는 돈은 똑같아요</small></div>
+  <div class="dh"><div class="sd win">4월 이사<small>24~28주</small></div><div class="x">VS</div><div class="sd">5월 이사<small>29~33주</small></div></div>
+  <div class="dr"><div class="dl">몸</div><div class="dc"><div class="w">배가 아직 가벼움</div><div>배가 무거움</div></div></div>
+  <div class="dr"><div class="dl">이사 뒤 서울 병원 왕복</div><div class="dc"><div>5번</div><div class="w">3번</div></div></div>
+  <div class="dr"><div class="dl">이천 보건소 무료 스케일링</div><div class="dc"><div class="w">받음 (4/18까지)</div><div>기간 지남</div></div></div>
+  <div class="dv"><b class="k">🏆 4월 중순</b> — 병원 두 번 더 가는 것보다 몸이 가벼운 게 중요해요. 4월 초 서울 진료 때 <b>임신당뇨 검사</b>(24~28주)를 받고 옮기면 딱 맞아요.</div>
+  <p class="tip">💡 1월 19일 전에 이천 집이 되면 더 좋아요: 이천 산후도우미 비용 90% 환급(26~130만원) + 출산축하금을 출산 직후에 받아요.</p>
 </div>
 
-<div class="how" id="h-move">
-  <div class="hd"><h3>📅 4월이냐 5월이냐<span class="amt">돈은 똑같아요 · 몸과 병원 길만 달라요</span></h3></div>
-  <div class="doit">
-    <div class="vs">
-      <div class="vc best"><b class="vt">4월 이사 ⭐<span>24~28주</span></b>
-        <ul>
-          <li>🙂 몸이 아직 괜찮아요 → <b>추천</b></li>
-          <li>🚗 서울 병원 왕복 <b>5번</b></li>
-          <li>🩸 임신당뇨 검사(24~28주)는 이사 전 서울 진료 때 받기</li>
-          <li>🦷 4월 18일 전에 이천 보건소 가면 무료 스케일링</li>
-        </ul></div>
-      <div class="vc"><b class="vt">5월 이사<span>29~33주</span></b>
-        <ul>
-          <li>😓 배가 무거워요 → 포장이사·입주청소 업체 필수</li>
-          <li>🚗 서울 병원 왕복 <b>3번</b></li>
-          <li>⚠ 배가 자주 뭉치면 유이는 손 떼고 쉬기</li>
-          <li>🦷 무료 스케일링은 지나가요(26주까지)</li>
-        </ul></div>
-    </div>
-  </div>
+<div class="duel" id="d-when">
+  <div class="dq">② 출산 전 이사 vs 출산 후 이사</div>
+  <div class="dh"><div class="sd win">출산 전<small>4월</small></div><div class="x">VS</div><div class="sd">출산 후<small>아기 3개월쯤</small></div></div>
+  <div class="dr"><div class="dl">이사할 때 몸</div><div class="dc"><div class="w">임신 중기 · 짐은 업체가</div><div>산후 회복 중 + 신생아</div></div></div>
+  <div class="dr"><div class="dl">서울 병원 다니기</div><div class="dc"><div>왕복 3시간 × 5번</div><div class="w">지금처럼 가까움</div></div></div>
+  <div class="dr"><div class="dl">지원금</div><div class="dc"><div>조금 적음</div><div class="w">최대 45만원 많음</div></div></div>
+  <div class="dr"><div class="dl">아기 소아과</div><div class="dc"><div class="w">처음부터 이천</div><div>중간에 옮김</div></div></div>
+  <div class="dr"><div class="dl">엄마들 투표 (매일아이)</div><div class="dc"><div class="w">625명</div><div>27명</div></div></div>
+  <div class="dv"><b class="k">🏆 출산 전</b> — 돈은 출산 후가 조금 많지만, 신생아를 데리고 하는 이사가 훨씬 힘들어요.<br>⚠ 지금 집이 <b>전월세·무주택</b>이면 서울 주거비(최대 720만원)가 걸려서 결과가 바뀔 수 있어요.</div>
+</div>
+
+<div class="duel" id="d-hosp">
+  <div class="dq">③ 어디서 낳을까?</div>
+  <div class="dh"><div class="sd win">서울 햇빛병원<small>지금 계획</small></div><div class="x">VS</div><div class="sd">이천 산부인과<small>양정분·마리나</small></div></div>
+  <div class="dr"><div class="dl">이천 집에서</div><div class="dc"><div>1시간 20분~2시간</div><div class="w">가까움</div></div></div>
+  <div class="dr"><div class="dl">병원 크기</div><div class="dc"><div class="w">산부인과 전문병원</div><div>작은 의원 · 신생아 중환자실 없음</div></div></div>
+  <div class="dr"><div class="dl">조리원 2주</div><div class="dc"><div>440만 (공구 400만)</div><div class="w">약 290만</div></div></div>
+  <div class="dr"><div class="dl">남편 오가기</div><div class="dc"><div>서울까지</div><div class="w">집 근처</div></div></div>
+  <div class="dv"><b class="k">🏆 햇빛병원</b> — 난임을 거쳐 온 첫째라 큰 병원이 안심이에요. 거리 문제는 37주부터 서울에서 지내면 풀려요.</div>
+  <p class="tip">💡 분당(분당차여성병원 등)은 이천에서 40~50분인 큰 병원이에요. 바꿀 거면 분만 예약이 차기 전, 이사할 때 같이 옮겨요.</p>
+</div>
+
+<div class="duel" id="d-money">
+  <div class="dq">④ 서울 돈 vs 이천 돈 <small>아기 낳을 때 주소로 갈려요 · 4~5월 이사면 이천</small></div>
+  <div class="dh"><div class="sd win">서울 주소<small>출산 후 이사</small></div><div class="x">VS</div><div class="sd">이천 주소<small>4~5월 이사</small></div></div>
+  <div class="dr"><div class="dl">조리원비 지원</div><div class="dc"><div class="w">100만</div><div>50만 (예산 나오면)</div></div></div>
+  <div class="dr"><div class="dl">출산축하금</div><div class="dc"><div>없음</div><div class="w">100만 (2028년 봄)</div></div></div>
+  <div class="dr"><div class="dl">1인 자영업자 출산급여</div><div class="dc"><div>90만</div><div>90만</div></div></div>
+  <div class="dr"><div class="dl">산후도우미 비용 환급</div><div class="dc"><div class="w">최대 35만</div><div>없음</div></div></div>
+  <div class="dr"><div class="dl">엄마아빠택시</div><div class="dc"><div class="w">10만</div><div>없음</div></div></div>
+  <div class="dr"><div class="dl">합계</div><div class="dc"><div class="w">약 235만</div><div>약 190만 (+50)</div></div></div>
+  <div class="dr"><div class="dl">전월세·무주택이면</div><div class="dc"><div class="w">주거비 최대 720만 (서울 2년)</div><div>없음</div></div></div>
+  <div class="dv"><b class="k">🤝 차이 약 45만원</b> — 이사 시기를 바꿀 만큼은 아니에요. 전월세·무주택일 때만 서울이 크게 이겨요.</div>
+  <p class="tip">둘 다 똑같이 받는 것: <b>서울 교통비 70만원</b>(이사 전에 신청해 두면) · 나라 돈(아이맞이지원금 1,000만원 · 진료비 100만원 · 고용24 출산급여 150만원 · 아동기본수당).</p>
+</div>
+
+<div class="duel" id="d-jori">
+  <div class="dq">⑤ 햇빛 조리원 예약 <small>이천 이사가 정해지면 답이 바뀌어요</small></div>
+  <div class="dh"><div class="sd win">공구<small>2주 400만</small></div><div class="x">VS</div><div class="sd">일반 예약<small>2주 440만</small></div></div>
+  <div class="dr"><div class="dl">값</div><div class="dc"><div class="w">40만원 쌈</div><div>40만원 비쌈</div></div></div>
+  <div class="dr"><div class="dl">취소하면</div><div class="dc"><div>예약금 못 돌려받음</div><div class="w">입소 31일 전까지 전액 환불</div></div></div>
+  <div class="dr"><div class="dl">서울형 안심 조리원(250만) 응모</div><div class="dc"><div>이천 가면 대상 아님</div><div>이천 가면 대상 아님</div></div></div>
+  <div class="dv"><b class="k">🏆 공구</b> — 일반 예약은 안심 조리원에 붙으면 취소하려고 고르는 건데, 이천으로 가면 안심 조리원은 서울에 살아야 해서 못 써요. 단, <b>이사나 병원이 아직 흔들리면</b> 일반 예약.</div>
 </div>
 
 <div class="how" id="h-move-tt">
-  <div class="hd"><input type="checkbox" data-k="mv-decide" id="mv-decide"><h3>🗓️ 타임테이블 — 지금부터 2028년 봄까지<span class="amt">파란 점 = 서울 · 초록 점 = 이천</span></h3></div>
+  <div class="hd"><input type="checkbox" data-k="mv-decide" id="mv-decide"><h3>🗓️ 추천대로 하면 — 타임테이블<span class="amt">4월 중순 이사 기준 · 5월이면 이사 날만 바뀌어요</span></h3></div>
   <div class="doit">
   <div class="mvroad">
     <div class="mv se"><span class="dot">📝</span><div><b class="mw">지금 ~ 12월 31일<span class="loc se">서울</span></b><ul>
-      <li>유이 사업자등록 <b>지금 서울 주소로</b> (<a href="#h-biz">💼 사업자</a>) — 이사 가도 세금 감면 50% 그대로</li>
-      <li><b>서울 임산부 교통비 70만원 신청</b> (<a href="#h-bus">🚌</a>) — <b>이사 전에만</b> 하면 이천 가서도 출산 후 1년까지 써요</li>
+      <li>유이 사업자등록 — <b>서울 주소로</b> (<a href="#h-biz">💼</a>)</li>
+      <li><b>서울 교통비 70만원 신청</b> (<a href="#h-bus">🚌</a>) — 이사 전에만 하면 이천 가서도 써요</li>
     </ul></div></div>
     <div class="mv se"><span class="dot">📦</span><div><b class="mw">1~3월<small>14~24주</small><span class="loc se">서울</span></b><ul>
-      <li>포장이사·입주청소 업체 예약 (봄은 이사철 → 1~2달 전에)</li>
-      <li>이사 날은 병원 가는 날과 겹치지 않게</li>
+      <li>포장이사·입주청소 업체 예약 (봄 이사철)</li>
     </ul></div></div>
-    <div class="mv ic hi"><span class="dot">🚚</span><div><b class="mw">4월 또는 5월 — 이사 날<span class="loc ic">이천</span></b><ul>
-      <li>짐은 업체·남편이. 유이는 무거운 것·청소약품 손대지 않기</li>
-      <li><b>14일 안에 전입신고</b> — 정부24 앱, 유이·남편 같이</li>
-      <li><b>이천시보건소</b> 임산부 등록 (<a class="tel" href="tel:03161907201">031-6190-7201</a>) → 철분제·임산부 주차표지</li>
-      <li>홈택스 → 사업자등록 정정 → 사업장 주소 바꾸기</li>
+    <div class="mv se"><span class="dot">🩸</span><div><b class="mw">4월 초<small>24~25주</small><span class="loc se">서울</span></b><ul>
+      <li>서울 병원에서 임신당뇨 검사</li>
     </ul></div></div>
-    <div class="mv ic"><span class="dot">🚗</span><div><b class="mw">이사 뒤 ~ 6월<small>~36주</small><span class="loc ic">이천→서울</span></b><ul>
-      <li>2주마다 서울 병원 (왕복 3시간)</li>
-      <li>서울 간 날 <b>서울 주유소</b>에서 교통비 카드로 주유 (주유는 서울에서만 돼요)</li>
+    <div class="mv ic hi"><span class="dot">🚚</span><div><b class="mw">4월 중순 — 이사<span class="loc ic">이천</span></b><ul>
+      <li><b>14일 안에 전입신고</b> (정부24 앱)</li>
+      <li>이천시보건소 등록 (<a class="tel" href="tel:03161907201">031-6190-7201</a>) → 철분제 · 주차표지 · 스케일링</li>
+      <li>홈택스 사업장 주소 바꾸기</li>
+    </ul></div></div>
+    <div class="mv ic"><span class="dot">🚗</span><div><b class="mw">4월 말 ~ 6월<span class="loc ic">이천→서울</span></b><ul>
+      <li>2주마다 서울 병원 · 주유는 서울에서 교통비 카드로</li>
     </ul></div></div>
     <div class="mv ic"><span class="dot">📋</span><div><b class="mw">6월 9일<small>34주</small><span class="loc ic">이천</span></b><ul>
-      <li><b>산후도우미 신청</b> — 이천시보건소 또는 복지로. 업체는 <b>이천 집으로 오는 곳</b>으로</li>
-      <li>이천 보건소 막달검사 무료 (34주부터)</li>
+      <li>산후도우미 신청 (이천시보건소·복지로) — <b>이천 집으로 오는 업체</b></li>
     </ul></div></div>
     <div class="mv se"><span class="dot">🧳</span><div><b class="mw">6월 28일<small>37주</small><span class="loc se">서울</span></b><ul>
-      <li><b>서울에서 지내기 시작</b>(부모님 댁 등) — 진통 오면 이천에서 1시간 반이라서</li>
-      <li>출산가방은 차에</li>
+      <li><b>서울에서 지내기 시작</b> · 출산가방은 차에</li>
     </ul></div></div>
-    <div class="mv se hi"><span class="dot">👶</span><div><b class="mw">7월 19일 전후 — 출산<span class="loc se">서울</span></b><ul>
-      <li>햇빛병원 출산 → 조리원 2주 (서울)</li>
+    <div class="mv se hi"><span class="dot">👶</span><div><b class="mw">7월 19일 — 출산<span class="loc se">서울</span></b><ul>
+      <li>햇빛병원 → 햇빛 조리원 2주</li>
     </ul></div></div>
-    <div class="mv ic"><span class="dot">📄</span><div><b class="mw">출산 후 한 달 안<span class="loc ic">이천 주소</span></b><ul>
-      <li>출생신고는 <b>이천 주소</b>로 (병원이 서울이어도 OK) → 행복출산 원스톱에서 나라 돈 한 번에</li>
-      <li>고용24 출산급여 150만원 → 받으면 이천시보건소에 <b>1인 자영업자 출산급여 90만원</b></li>
-      <li>경기도 산후조리비 50만원 — 7월생 예산이 나오면 (나오면 여기 올릴게요)</li>
+    <div class="mv ic"><span class="dot">📄</span><div><b class="mw">7월 말 ~ 8월<span class="loc ic">이천</span></b><ul>
+      <li>출생신고는 <b>이천 주소</b>로 (나라 돈 한 번에 신청)</li>
+      <li>고용24 출산급여 150만원 → 받으면 이천 자영업자 출산급여 90만원</li>
+      <li>이천 집으로 → 산후도우미 · 아기 접종은 이천 소아과</li>
     </ul></div></div>
-    <div class="mv ic"><span class="dot">🏠</span><div><b class="mw">8월<span class="loc ic">이천</span></b><ul>
-      <li>조리원 나와 이천 집으로 → 산후도우미 시작</li>
-      <li>아기 1개월 접종부터 이천 소아과</li>
-    </ul></div></div>
-    <div class="mv ic hi"><span class="dot">🎁</span><div><b class="mw">2028년 4~5월<span class="loc ic">이천</span></b><ul>
-      <li>이사한 지 1년 되는 날 → <b>이천 출산축하금 100만원</b> 신청 (행정복지센터 · 그날부터 1년 안에)</li>
+    <div class="mv ic hi"><span class="dot">🎁</span><div><b class="mw">2028년 4월<span class="loc ic">이천</span></b><ul>
+      <li>이사 1년 되는 날 → <b>이천 출산축하금 100만원</b> 신청</li>
     </ul></div></div>
   </div>
   <ul class="check">
@@ -1335,47 +1408,13 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
     <li><input type="checkbox" data-k="mv-jeonip" aria-label="완료"><div><b>이천 전입신고 (이사 후 14일 안)</b></div></li>
     <li><input type="checkbox" data-k="mv-bogun" aria-label="완료"><div><b>이천시보건소 임산부 등록</b></div></li>
     <li><input type="checkbox" data-k="mv-taxaddr" aria-label="완료"><div><b>홈택스 사업장 주소 정정</b></div></li>
-    <li><input type="checkbox" data-k="mv-chukha" aria-label="완료"><div><b>2028년 봄 이천 출산축하금 100만원 신청</b></div></li>
+    <li><input type="checkbox" data-k="mv-chukha" aria-label="완료"><div><b>2028년 4월 이천 출산축하금 신청</b></div></li>
   </ul>
-  <p class="warnline">⚠ 주소는 실제 사는 곳으로. 이천에 살면서 서울 돈 받으려고 서울 주소를 두면 <b>위장전입</b>이라 받은 돈을 돌려내야 해요(서울시가 전출입 전수조사 중).</p>
+  <p class="warnline">⚠ 주소는 실제 사는 곳으로. 이천에 살면서 서울 돈 때문에 서울 주소를 두면 <b>위장전입</b>이라 받은 돈을 돌려내야 해요.</p>
   </div>
-</div>
-
-<div class="how" id="h-move-money">
-  <div class="hd"><h3>💰 4~5월 이사하면 — 받는 돈 · 못 받는 돈<span class="amt">4월이든 5월이든 같아요</span></h3></div>
-  <div class="doit">
-    <div class="card ok mvm"><b class="mh">✔ 받는 돈</b><ul>
-      <li><b>서울 교통비 70만원</b> — 이사 전에 신청만 해 두면</li>
-      <li><b>이천 1인 자영업자 출산급여 90만원</b></li>
-      <li><b>이천 출산축하금 100만원</b> — 2028년 봄 (이사 1년 뒤)</li>
-      <li><b>경기도 산후조리비 50만원</b> — 7월생 예산이 나오면</li>
-    </ul></div>
-    <div class="card red mvm"><b class="mh">✗ 못 받는 돈</b><ul>
-      <li>서울 산후조리경비 100만원 — 출산 뒤 신청할 때 서울에 살아야 해요</li>
-      <li>서울 엄마아빠택시 10만원</li>
-      <li>산후도우미 비용 90% 환급 — 이천은 <b>출산 6개월 전(1월 19일)</b>부터 살아야 해요</li>
-      <li>서울 출산가구 주거비 최대 720만원 — 전월세·무주택이고 서울에서 낳아 2년 살 때만</li>
-    </ul></div>
-    <p class="note">나라 돈(아이맞이지원금 1,000만원 · 아동기본수당 · 진료비 100만원 · 고용24 출산급여 150만원)은 어디 살든 똑같아요.</p>
-  </div>
-</div>
-
-<div class="how" id="h-move-cmp">
-  <div class="hd"><h3>⚖️ 다른 때 옮기면?<span class="amt">돈은 비슷 · 몸과 병원 길이 갈려요</span></h3></div>
-  <div class="doit">
-  <div class="tbl"><table>
-    <tr><th>언제 옮기나</th><th>서울·이천 돈</th><th>이천 축하금</th><th>몸</th><th>서울 병원 왕복</th></tr>
-    <tr><td><b>1월 19일 전</b> (14주)</td><td>약 260만 + 산후도우미 환급(쓰면 26~130만)</td><td>출산 후 바로</td><td>입덧 끝 무렵</td><td>8번</td></tr>
-    <tr class="pick"><td><b>⭐ 4~5월</b> (24~33주)</td><td>약 260만</td><td>2028년 봄</td><td>4월 🙂 · 5월 😓</td><td>3~5번</td></tr>
-    <tr><td><b>출산 후</b> (아기 3개월쯤)</td><td>약 270~305만 (서울 산후조리경비 100 · 택시 10 · 도봉구 도우미 환급 최대 35)</td><td>✗</td><td>신생아 데리고 이사</td><td>0번</td></tr>
-  </table></div>
-  <p class="note">경기도 산후조리비 50만원이 7월생까지 나오면 1월 전입·4~5월 이사 쪽에 +50만. 지금 집이 <b>전월세·무주택</b>이면 서울 주거비(월 30만 × 2년)가 붙어서, 출산 후 <b>서울에 2년 더 살 수 있을 때만</b> 이야기가 달라져요.</p>
-  </div>
-  <details class="more"><summary>자세히 보기 — 병원·진통·엄마들 선택</summary><dl class="w6">
-    <div><dt>출산 병원</dt><dd><b>서울 햇빛병원 그대로</b>가 지금 계획과 제일 잘 맞아요. 이천에서 분만되는 곳은 양정분·마리나산부인과 2곳(둘 다 의원급, 신생아 중환자실 없음, 부설 조리원 2주 약 290만원 · 햇빛 440만원). 분당(분당차여성병원 등)은 이천에서 40~50분이고 큰 병원이 많아요. 바꿀 거면 분만 예약이 차기 전, <b>이사할 때 같이</b>.</dd></div>
+  <details class="more"><summary>자세히 보기 — 진통 오면 · 이천 덤</summary><dl class="w6">
     <div><dt>진통 오면</dt><dd>이천→미아동 약 80km, 차로 1시간 20분 안팎(막히면 2시간+). 진료 때 <span class="say">"이천으로 이사 가요. 1시간 반 거리인데 진통 오면 언제 출발해야 해요?"</span> 첫째는 보통 5분 간격이 1시간 이어지면 가는데, 멀면 <b>10분 간격일 때 미리 출발</b>하라는 병원이 많아요.</dd></div>
-    <div><dt>엄마들 선택</dt><dd>매일아이 투표 <b>출산 전 이사 625명 : 출산 후 27명</b>. "조리하면서 짐 싸기 힘들다", "신생아 있는 집에 사람 드나드는 게 불편하다"가 많았어요.</dd></div>
-    <div><dt>이천 덤</dt><dd>임산부 친환경 농산물 1년 24만원어치(추첨 · 2027년 6월 중순 ecoemall.com 신청) · 청년 신혼부부 전·월세 대출이자 1년 최대 200만원(부부 모두 이천 주민등록, 혼인 7년 안, 한 명 39세 이하, 무주택, 합산 연소득 8천만원 이하 · 매년 10~11월 모집) · 보건소 철분제(16주~)·막달검사 무료.</dd></div>
+    <div><dt>이천 덤</dt><dd>임산부 친환경 농산물 1년 24만원어치(추첨 · 2027년 6월 중순 ecoemall.com) · 청년 신혼부부 전·월세 대출이자 1년 최대 200만원(부부 모두 이천 주민등록, 혼인 7년 안, 한 명 39세 이하, 무주택, 합산 연소득 8천만원 이하 · 매년 10~11월 모집) · 보건소 막달검사 무료(34주~).</dd></div>
   </dl></details>
 </div>
 </section>
