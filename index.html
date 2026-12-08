@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7d6e0">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="2026-12-08 13:44">
+<meta name="build" content="2026-12-08 15:26">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -209,6 +209,32 @@ h3.sub{margin:30px 0 4px;font-size:20px}
 .mt .w{display:block;font-size:15.5px;color:var(--sub);font-weight:700;margin-top:2px;line-height:1.35}
 .mt.big{grid-column:1/-1;background:#eef9f2;border-color:#bfe5d2}
 .mt.big .n{font-size:30px}
+
+/* 이천 이사 시뮬레이션 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 6px}
+.vc{border:1.5px solid var(--line);border-radius:14px;padding:10px 11px;background:#fff;min-width:0}
+.vc.best{border-color:#93d3b2;background:#f2fbf6}
+.vc .vt{display:block;font-size:19px;font-weight:900;line-height:1.3}
+.vc .vt span{display:block;font-size:14.5px;color:var(--sub);font-weight:800}
+.vc ul{list-style:none;margin:6px 0 0;padding:0}
+.vc li{font-size:15.5px;line-height:1.42;padding:5px 0;border-top:1px dashed var(--line)}
+.mvroad{position:relative;margin:4px 0 8px}
+.mvroad::before{content:"";position:absolute;left:22px;top:18px;bottom:18px;width:4px;background:#e8e0d9;border-radius:4px}
+.mv{position:relative;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.mv .dot{flex:0 0 48px;height:48px;border-radius:50%;background:#fff;border:3px solid #e8e0d9;font-size:23px;line-height:42px;text-align:center;position:relative;z-index:1}
+.mv.se .dot{border-color:#8fb0e6}.mv.ic .dot{border-color:#7fcca4}
+.mv.hi .dot{border-color:var(--pri);box-shadow:0 0 0 5px rgba(210,85,122,.14)}
+.mv>div{flex:1;min-width:0;padding-top:3px}
+.mv .mw{display:block;font-size:19px;font-weight:900;line-height:1.35}
+.mv.hi .mw{color:var(--pri)}
+.mv .mw small{font-size:14.5px;color:var(--sub);font-weight:800;margin-left:5px}
+.loc{display:inline-block;font-size:13.5px;font-weight:800;border-radius:999px;padding:0 9px;margin-left:6px;vertical-align:2px;line-height:1.7}
+.loc.se{background:var(--bluebg);color:var(--blue)}.loc.ic{background:var(--okbg);color:var(--ok)}
+.mv ul{margin:3px 0 0;padding-left:18px;font-size:16.5px;line-height:1.5}
+.mv li{margin:2px 0}
+.mvm{margin:10px 0}.mvm .mh{font-size:19px}.mvm ul{margin:6px 0 0;padding-left:20px;font-size:16.5px;line-height:1.5}.mvm li{margin:4px 0}
+.tbl tr.pick td{background:#f2fbf6}
+.tbl.stack tr.pick{border:2px solid #7fcca4;background:#f2fbf6}
 
 /* 선물 */
 .gift{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line)}
@@ -1073,6 +1099,7 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
   <h3><span class="wk">34주 2일~</span> (예정일 40일 전) 산후도우미 지원 신청 시작<span class="when"></span></h3>
   <ul>
     <li><b>산모·신생아 건강관리 지원</b>: 출산예정일 40일 전 ~ 출산 후 60일 신청. 도봉구보건소 3층 <b>도봉아이맘건강센터</b> 방문 또는 복지로 온라인.</li>
+    <li>이천으로 이사했으면 <b>이천시보건소 모자건강팀</b>(<a class="tel" href="tel:03161907201">031-6190-7201</a>) 또는 복지로. 아래 도봉구 환급은 이천에선 출산 6개월 전부터 살아야 해서 4~5월 이사면 안 돼요 → <a href="#move">🏠 이천 이사</a></li>
     <li>첫째는 <b>건강보험료 기준 중위소득 150% 이하</b> 가정이 대상(수급자·차상위 포함). 소득 기준을 넘으면 정부지원은 안 되지만, <b>서울형 산후조리경비 100만원으로 산후도우미 비용을 낼 수 있어요.</b></li>
     <li>도봉구 6개월 이상 주민등록이면 본인부담금의 90%(최대 35만원)를 구가 추가 지원 — 서비스 끝나고 90일 안에 신청. <span class="tag t-ok">공식 확인</span></li>
   </ul>
@@ -1226,105 +1253,129 @@ footer{font-size:16px}.kbd{font-size:16px}.tl.now h3::after{font-size:14px}
 
 <!-- ===================== 🏠 이천 이사 ===================== -->
 <section id="move">
-<h2>🏠 이천 이사 — 언제 옮기면 이득일까?</h2>
-<p class="lead" style="margin:0 2px 10px">2026년 12월 8일 조사 · 예정일 <b>2027년 7월 중순</b> 기준(달력의 예정일을 바꾸면 주수만 조금 달라져요). 서울시·이천시·경기도 공식 안내와 엄마들 후기(블로그·인스타·카페)를 같이 봤어요.</p>
+<h2>🏠 이천 이사 — 4~5월에 가면 이렇게 돼요</h2>
+<p class="lead" style="margin:0 2px 10px">예정일을 <b>2027년 7월 19일</b>로 놓고 날짜별로 돌려 본 시뮬레이션이에요(2026.12.08 조사). 출산은 지금처럼 <b>서울 햇빛병원</b>에서 해요.</p>
 
 <div class="money">
-  <div class="mt big"><span class="e">⚖️</span><span class="l">한 줄 결론</span><span class="n">이사 시점에 따른 돈 차이는 50만원 안쪽</span><span class="w">서울에서 잃는 돈만큼 이천에서 받아요 → <b>몸 편한 때(임신 중기)</b>에 옮기면 돼요. 진짜 큰 차이는 아래 두 가지예요.</span></div>
-  <div class="mt"><span class="e">🏠</span><span class="n">최대 720만원</span><span class="l">서울 출산가구 주거비</span><span class="w">전·월세·무주택일 때만 · <b>서울에 2년 살아야</b> 다 받음</span></div>
-  <div class="mt"><span class="e">🛏️</span><span class="n">약 150만원</span><span class="l">조리원값 차이</span><span class="w">햇빛 일반실 440만 vs 이천 2주 약 290만</span></div>
+  <div class="mt big"><span class="e">✅</span><span class="l">한 줄 결론</span><span class="n">4~5월 이사, 해도 돼요</span><span class="w">다른 때 옮겨도 돈 차이는 수십만원뿐이에요. 대신 <b>서울 병원 길이 멀어지고</b>, 이천 출산축하금 100만원은 <b>2028년 봄</b>에 받아요.</span></div>
+  <div class="mt"><span class="e">💰</span><span class="n">약 260만원</span><span class="l">서울·이천에서 받는 돈</span><span class="w">교통비 70 + 자영업 출산급여 90 + 축하금 100</span></div>
+  <div class="mt"><span class="e">🚗</span><span class="n">3~5번</span><span class="l">이천→서울 병원 왕복</span><span class="w">한 번에 왕복 3시간 · 37주부터는 서울에서 지내기</span></div>
 </div>
 
 <div class="how" id="h-move">
-  <div class="hd"><input type="checkbox" data-k="mv-decide" id="mv-decide"><h3>👉 추천 순서 — 중기에 이사, 출산은 서울 햇빛병원<span class="amt">이사 전에 서울 교통비 신청 → 이사하고 14일 안에 전입신고 → 37주부터 서울에 머물 곳</span></h3></div>
-  <div class="doit"><p class="go">👉 이렇게 하면 끝</p>
-    <div class="pills"><span class="pill due">⏰ 1월 19일 전 전입이면 이천 돈 2개 바로</span><span class="pill due">⏰ 몸 편한 때 2~4월 (16~28주)</span><span class="pill won">💰 서울 교통비 70만원은 이사해도 그대로</span></div>
-    <ol class="steps">
-      <li><b>이사 전에</b> 서울 임산부 교통비 70만원 신청 끝내기 (<a href="#h-bus">🚌 교통비 카드</a>). 받은 뒤 이천으로 가도 <b>회수 안 하고 출산 후 1년까지</b> 써요. 버스·지하철·택시·KTX는 전국에서 되고, <b>주유만 서울 주유소</b>에서 돼요 → 병원 가는 날 서울에서 기름 넣기.</li>
-      <li>유이 사업자등록은 <b>지금 서울 집 주소로 12/31 전에</b> 그대로 하기 (<a href="#h-biz">💼 사업자</a>). 이천으로 옮겨도 <b>세금 감면 50%는 그대로</b>예요(올라가지도 내려가지도 않음). 이사 후 <span class="tap">홈택스 → 사업자등록 정정 → 사업장 주소</span>만 바꾸면 끝.</li>
-      <li><b>이사 날짜 정하기</b>: 집이 준비되면 <b>1월 19일(14주) 전</b> 전입이 돈으로는 제일 좋아요(출산 6개월 전이라 이천 출산축하금 100만원 바로 + 산후도우미 비용 90% 환급). 1월이 힘들면 <b>2~4월(16~28주)</b> — 몸이 제일 편한 때예요. 이때 옮기면 축하금은 <b>전입 1년 뒤</b>에 받고, 산후도우미 환급만 놓쳐요.</li>
-      <li>이사하고 <b>14일 안에 전입신고</b>(정부24 앱 → 전입신고, 유이·남편 같이). 주소만 서울에 두고 이천에 살면 <b>위장전입</b>이라 받은 돈을 돌려내야 할 수 있어요(서울시가 2025년 말부터 전수조사 중).</li>
-      <li>전입하고 <b>이천시보건소 모자건강팀</b>(<a class="tel" href="tel:03161907201">031-6190-7201</a>)에 임산부 등록: <span class="say">"서울에서 이사 온 ○주 임산부예요. 등록하고 철분제 받으러 왔어요."</span> → 철분제(16주~), <b>21~26주 무료 스케일링</b>, <b>34주 이후 막달검사 무료</b>, 임산부 주차 표지.</li>
-      <li>출산은 서울 햇빛병원 그대로. 이천→미아동은 <b>약 80km, 차로 1시간 20분 안팎, 막히면 2시간 넘게</b>. 초진 때 <span class="say">"이천으로 이사 가요. 1시간 반 거리인데 진통 오면 언제 출발해야 해요?"</span>라고 물어 두기. 보통 첫째는 진통이 5분 간격으로 1시간 이어지면 가는데, 멀면 <b>10분 간격일 때 미리 출발</b>하라고 하는 병원이 많아요. <b>37주부터는 서울에 머물 곳</b>(부모님 댁 등)을 정해 두면 마음이 편해요.</li>
-      <li>출산 후 출생신고는 <b>이천 주소</b>로(병원이 서울이어도 상관없어요) → <a href="#h-move-after">출산 뒤 이천에서 받을 것</a>.</li>
-    </ol>
-    <ul class="check">
-      <li><input type="checkbox" data-k="t-bus" aria-label="완료"><div><b>서울 교통비 70만원 신청 (이사 전)</b></div></li>
-      <li><input type="checkbox" data-k="mv-jeonip" aria-label="완료"><div><b>이천 전입신고 (이사 후 14일 안)</b></div></li>
-      <li><input type="checkbox" data-k="mv-bogun" aria-label="완료"><div><b>이천시보건소 임산부 등록</b></div></li>
-      <li><input type="checkbox" data-k="mv-taxaddr" aria-label="완료"><div><b>홈택스 사업장 주소 정정</b></div></li>
-    </ul>
-    <p class="warnline">⚠ 서울 주거비(월 30만원 × 2년)를 받을 수 있는 집이면 계산이 달라져요. 이 돈은 <b>이천으로 전출하는 순간 끊겨요</b>. 대상이면 "출산 후 서울에 2년 더 살기"가 최대 720만원 더 이득이에요 → 아래 표 맨 아래 줄.</p>
+  <div class="hd"><h3>📅 4월이냐 5월이냐<span class="amt">돈은 똑같아요 · 몸과 병원 길만 달라요</span></h3></div>
+  <div class="doit">
+    <div class="vs">
+      <div class="vc best"><b class="vt">4월 이사 ⭐<span>24~28주</span></b>
+        <ul>
+          <li>🙂 몸이 아직 괜찮아요 → <b>추천</b></li>
+          <li>🚗 서울 병원 왕복 <b>5번</b></li>
+          <li>🩸 임신당뇨 검사(24~28주)는 이사 전 서울 진료 때 받기</li>
+          <li>🦷 4월 18일 전에 이천 보건소 가면 무료 스케일링</li>
+        </ul></div>
+      <div class="vc"><b class="vt">5월 이사<span>29~33주</span></b>
+        <ul>
+          <li>😓 배가 무거워요 → 포장이사·입주청소 업체 필수</li>
+          <li>🚗 서울 병원 왕복 <b>3번</b></li>
+          <li>⚠ 배가 자주 뭉치면 유이는 손 떼고 쉬기</li>
+          <li>🦷 무료 스케일링은 지나가요(26주까지)</li>
+        </ul></div>
+    </div>
   </div>
-  <details class="more"><summary>자세히 보기 — 왜 이렇게 정했나</summary><dl class="w6">
-    <div><dt>엄마들 선택</dt><dd>매일아이 "출산 전 이사 vs 출산 후 이사" 투표에서 <b>출산 전 625명 : 출산 후 27명</b>. 이유는 "조리하면서 짐 싸기 힘들다", "신생아 있는 집에 사람 드나드는 게 불편하다", "새 동네에 미리 적응하고 낳는 게 낫다"가 많았어요. 실제로 35주에 옮긴 후기도 있지만 "만삭 이사는 포장이사 + 남편이 다 했다"는 말이 붙어요.</dd></div>
-    <div><dt>왜 중기</dt><dd>12주까지는 입덧·유산 걱정이 큰 시기이고, 28주가 넘으면 배가 무겁고 임당·막달 검사가 몰려요. 16~28주가 몸이 제일 안정돼서 이사하기 가장 편한 때예요. 무거운 짐·사다리·청소약품은 유이 말고 업체·남편이.</dd></div>
-    <div><dt>왜 1월 19일</dt><dd>이천 출산축하금과 산후도우미 환급은 <b>출생일 기준 6개월 전부터 이천에 주민등록·실거주</b>해야 바로 받아요. 7월 19일 예정이면 1월 19일이 기준이에요(예정일보다 빨리 낳으면 기준일도 당겨져요). 6개월이 안 되면 축하금은 <b>전입 1년이 지난 뒤</b>에 받고, 산후도우미 환급은 못 받아요.</dd></div>
-    <div><dt>돈이 비슷한 이유</dt><dd>출산 전에 옮기면 서울 산후조리경비 100만원을 못 받는 대신 이천 출산축하금 100만원을 받아요. 출산 후에 옮기면 그 반대예요. 1인 자영업자 출산급여 90만원은 <b>서울도 이천도 똑같이</b> 있어요(이천은 경기도 최초로 2026년부터). 아이맞이지원금 1,000만원·아동기본수당 월 20만원·진료비 100만원은 나라 돈이라 어디 살든 같아요.</dd></div>
-  </dl></details>
+</div>
+
+<div class="how" id="h-move-tt">
+  <div class="hd"><input type="checkbox" data-k="mv-decide" id="mv-decide"><h3>🗓️ 타임테이블 — 지금부터 2028년 봄까지<span class="amt">파란 점 = 서울 · 초록 점 = 이천</span></h3></div>
+  <div class="doit">
+  <div class="mvroad">
+    <div class="mv se"><span class="dot">📝</span><div><b class="mw">지금 ~ 12월 31일<span class="loc se">서울</span></b><ul>
+      <li>유이 사업자등록 <b>지금 서울 주소로</b> (<a href="#h-biz">💼 사업자</a>) — 이사 가도 세금 감면 50% 그대로</li>
+      <li><b>서울 임산부 교통비 70만원 신청</b> (<a href="#h-bus">🚌</a>) — <b>이사 전에만</b> 하면 이천 가서도 출산 후 1년까지 써요</li>
+    </ul></div></div>
+    <div class="mv se"><span class="dot">📦</span><div><b class="mw">1~3월<small>14~24주</small><span class="loc se">서울</span></b><ul>
+      <li>포장이사·입주청소 업체 예약 (봄은 이사철 → 1~2달 전에)</li>
+      <li>이사 날은 병원 가는 날과 겹치지 않게</li>
+    </ul></div></div>
+    <div class="mv ic hi"><span class="dot">🚚</span><div><b class="mw">4월 또는 5월 — 이사 날<span class="loc ic">이천</span></b><ul>
+      <li>짐은 업체·남편이. 유이는 무거운 것·청소약품 손대지 않기</li>
+      <li><b>14일 안에 전입신고</b> — 정부24 앱, 유이·남편 같이</li>
+      <li><b>이천시보건소</b> 임산부 등록 (<a class="tel" href="tel:03161907201">031-6190-7201</a>) → 철분제·임산부 주차표지</li>
+      <li>홈택스 → 사업자등록 정정 → 사업장 주소 바꾸기</li>
+    </ul></div></div>
+    <div class="mv ic"><span class="dot">🚗</span><div><b class="mw">이사 뒤 ~ 6월<small>~36주</small><span class="loc ic">이천→서울</span></b><ul>
+      <li>2주마다 서울 병원 (왕복 3시간)</li>
+      <li>서울 간 날 <b>서울 주유소</b>에서 교통비 카드로 주유 (주유는 서울에서만 돼요)</li>
+    </ul></div></div>
+    <div class="mv ic"><span class="dot">📋</span><div><b class="mw">6월 9일<small>34주</small><span class="loc ic">이천</span></b><ul>
+      <li><b>산후도우미 신청</b> — 이천시보건소 또는 복지로. 업체는 <b>이천 집으로 오는 곳</b>으로</li>
+      <li>이천 보건소 막달검사 무료 (34주부터)</li>
+    </ul></div></div>
+    <div class="mv se"><span class="dot">🧳</span><div><b class="mw">6월 28일<small>37주</small><span class="loc se">서울</span></b><ul>
+      <li><b>서울에서 지내기 시작</b>(부모님 댁 등) — 진통 오면 이천에서 1시간 반이라서</li>
+      <li>출산가방은 차에</li>
+    </ul></div></div>
+    <div class="mv se hi"><span class="dot">👶</span><div><b class="mw">7월 19일 전후 — 출산<span class="loc se">서울</span></b><ul>
+      <li>햇빛병원 출산 → 조리원 2주 (서울)</li>
+    </ul></div></div>
+    <div class="mv ic"><span class="dot">📄</span><div><b class="mw">출산 후 한 달 안<span class="loc ic">이천 주소</span></b><ul>
+      <li>출생신고는 <b>이천 주소</b>로 (병원이 서울이어도 OK) → 행복출산 원스톱에서 나라 돈 한 번에</li>
+      <li>고용24 출산급여 150만원 → 받으면 이천시보건소에 <b>1인 자영업자 출산급여 90만원</b></li>
+      <li>경기도 산후조리비 50만원 — 7월생 예산이 나오면 (나오면 여기 올릴게요)</li>
+    </ul></div></div>
+    <div class="mv ic"><span class="dot">🏠</span><div><b class="mw">8월<span class="loc ic">이천</span></b><ul>
+      <li>조리원 나와 이천 집으로 → 산후도우미 시작</li>
+      <li>아기 1개월 접종부터 이천 소아과</li>
+    </ul></div></div>
+    <div class="mv ic hi"><span class="dot">🎁</span><div><b class="mw">2028년 4~5월<span class="loc ic">이천</span></b><ul>
+      <li>이사한 지 1년 되는 날 → <b>이천 출산축하금 100만원</b> 신청 (행정복지센터 · 그날부터 1년 안에)</li>
+    </ul></div></div>
+  </div>
+  <ul class="check">
+    <li><input type="checkbox" data-k="t-bus" aria-label="완료"><div><b>서울 교통비 70만원 신청 (이사 전)</b></div></li>
+    <li><input type="checkbox" data-k="mv-jeonip" aria-label="완료"><div><b>이천 전입신고 (이사 후 14일 안)</b></div></li>
+    <li><input type="checkbox" data-k="mv-bogun" aria-label="완료"><div><b>이천시보건소 임산부 등록</b></div></li>
+    <li><input type="checkbox" data-k="mv-taxaddr" aria-label="완료"><div><b>홈택스 사업장 주소 정정</b></div></li>
+    <li><input type="checkbox" data-k="mv-chukha" aria-label="완료"><div><b>2028년 봄 이천 출산축하금 100만원 신청</b></div></li>
+  </ul>
+  <p class="warnline">⚠ 주소는 실제 사는 곳으로. 이천에 살면서 서울 돈 받으려고 서울 주소를 두면 <b>위장전입</b>이라 받은 돈을 돌려내야 해요(서울시가 전출입 전수조사 중).</p>
+  </div>
+</div>
+
+<div class="how" id="h-move-money">
+  <div class="hd"><h3>💰 4~5월 이사하면 — 받는 돈 · 못 받는 돈<span class="amt">4월이든 5월이든 같아요</span></h3></div>
+  <div class="doit">
+    <div class="card ok mvm"><b class="mh">✔ 받는 돈</b><ul>
+      <li><b>서울 교통비 70만원</b> — 이사 전에 신청만 해 두면</li>
+      <li><b>이천 1인 자영업자 출산급여 90만원</b></li>
+      <li><b>이천 출산축하금 100만원</b> — 2028년 봄 (이사 1년 뒤)</li>
+      <li><b>경기도 산후조리비 50만원</b> — 7월생 예산이 나오면</li>
+    </ul></div>
+    <div class="card red mvm"><b class="mh">✗ 못 받는 돈</b><ul>
+      <li>서울 산후조리경비 100만원 — 출산 뒤 신청할 때 서울에 살아야 해요</li>
+      <li>서울 엄마아빠택시 10만원</li>
+      <li>산후도우미 비용 90% 환급 — 이천은 <b>출산 6개월 전(1월 19일)</b>부터 살아야 해요</li>
+      <li>서울 출산가구 주거비 최대 720만원 — 전월세·무주택이고 서울에서 낳아 2년 살 때만</li>
+    </ul></div>
+    <p class="note">나라 돈(아이맞이지원금 1,000만원 · 아동기본수당 · 진료비 100만원 · 고용24 출산급여 150만원)은 어디 살든 똑같아요.</p>
+  </div>
 </div>
 
 <div class="how" id="h-move-cmp">
-  <div class="hd"><h3>📊 이사 시점별로 받는 돈 비교 (첫째 · 단태아)<span class="amt">✔ 받음 · ✗ 못 받음 · △ 조건부</span></h3></div>
+  <div class="hd"><h3>⚖️ 다른 때 옮기면?<span class="amt">돈은 비슷 · 몸과 병원 길이 갈려요</span></h3></div>
   <div class="doit">
   <div class="tbl"><table>
-    <tr><th>돈</th><th>A. 1월 19일 전 전입 (14주)</th><th>B. 2~4월 이사 (16~28주)</th><th>C. 출산 후 이사 (조리원 뒤)</th></tr>
-    <tr><td><b>서울 교통비 70만원</b></td><td>✔ 이사 전 신청</td><td>✔ 이사 전 신청</td><td>✔</td></tr>
-    <tr><td><b>서울 산후조리경비 100만원</b></td><td>✗ 신청할 때 서울에 90일 이상 살아야 해요</td><td>✗</td><td>✔ 출생신고 직후, <b>이사 전에</b> 신청 · 서울 가게에서만 써요</td></tr>
-    <tr><td><b>이천 출산축하금 100만원</b></td><td>✔ 출산 후 바로</td><td>△ 전입 1년 뒤 (2028년 봄)</td><td>✗ 아기가 서울에 출생신고돼서 안 돼요</td></tr>
-    <tr><td><b>1인 자영업자 출산급여 90만원</b></td><td>✔ 이천</td><td>✔ 이천</td><td>✔ 서울 (나라 150만 받은 뒤 이사 전에)</td></tr>
-    <tr><td><b>산후도우미 본인부담 90% 환급</b></td><td>✔ 이천</td><td>✗ 서울·이천 둘 다 안 돼요</td><td>✔ 도봉구 (최대 35만)</td></tr>
-    <tr><td><b>서울 엄마아빠택시 10만원</b></td><td>✗</td><td>✗</td><td>✔ 서울에서 쓰기</td></tr>
-    <tr><td><b>경기도 산후조리비 50만원</b></td><td>△ 2027년 예산은 6월생까지 → 하반기 예산이 붙으면 ✔</td><td>△ 같음</td><td>✗</td></tr>
-    <tr><td><b>서울형 안심 산후조리원</b> (마미캠프 2주 본인 250만)</td><td>✗ 입소할 때도 서울 1년 거주 확인</td><td>✗</td><td>△ 7월분 모집·추첨에 되면</td></tr>
-    <tr><td><b>합계(차이만)</b></td><td>약 <b>+0 ~ −10만</b></td><td>약 <b>−10만 ~ −45만</b> (산후도우미를 쓰면 차이가 커져요 · 축하금은 1년 늦게)</td><td>기준</td></tr>
-    <tr><td><b>서울 주거비 최대 720만원</b> (전·월세·무주택만)</td><td>✗</td><td>✗</td><td>△ 이사하는 달에 끊김 → <b>서울에 2년 살아야</b> 다 받음</td></tr>
+    <tr><th>언제 옮기나</th><th>서울·이천 돈</th><th>이천 축하금</th><th>몸</th><th>서울 병원 왕복</th></tr>
+    <tr><td><b>1월 19일 전</b> (14주)</td><td>약 260만 + 산후도우미 환급(쓰면 26~130만)</td><td>출산 후 바로</td><td>입덧 끝 무렵</td><td>8번</td></tr>
+    <tr class="pick"><td><b>⭐ 4~5월</b> (24~33주)</td><td>약 260만</td><td>2028년 봄</td><td>4월 🙂 · 5월 😓</td><td>3~5번</td></tr>
+    <tr><td><b>출산 후</b> (아기 3개월쯤)</td><td>약 270~305만 (서울 산후조리경비 100 · 택시 10 · 도봉구 도우미 환급 최대 35)</td><td>✗</td><td>신생아 데리고 이사</td><td>0번</td></tr>
   </table></div>
-  <p class="note">나라 돈(아이맞이지원금 1,000만원 · 아동기본수당 월 20만원 · 진료비 100만원 · 나라 출산급여 150만원 · 2027 신설 육아수당 150만원)은 A·B·C 모두 같아요. 아동기본수당 중 상품권 10만원은 사는 곳 지역화폐(서울사랑상품권 ↔ 이천사랑지역화폐)로 나와요.</p>
+  <p class="note">경기도 산후조리비 50만원이 7월생까지 나오면 1월 전입·4~5월 이사 쪽에 +50만. 지금 집이 <b>전월세·무주택</b>이면 서울 주거비(월 30만 × 2년)가 붙어서, 출산 후 <b>서울에 2년 더 살 수 있을 때만</b> 이야기가 달라져요.</p>
   </div>
-</div>
-
-<div class="how" id="h-move-diff">
-  <div class="hd"><h3>🤰 출산 전 이사 vs 출산 후 이사 — 생활에서 달라지는 것<span class="amt">돈 말고 몸·병원·조리원</span></h3></div>
-  <div class="doit">
-  <div class="tbl"><table>
-    <tr><th>무엇</th><th>출산 전 이사 (A·B)</th><th>출산 후 이사 (C)</th></tr>
-    <tr><td><b>몸</b></td><td>중기(16~28주)면 제일 편해요. 짐은 업체·남편이.</td><td>조리원 나와서 바로는 힘들어요. 산모 회복에 6~8주 걸려서 <b>출산 3개월 뒤쯤</b>을 많이 권해요. 신생아 짐(침대·젖병 소독기 등)이 늘어요.</td></tr>
-    <tr><td><b>병원 다니기</b></td><td>이천→햇빛병원 왕복 3시간 안팎. 36주부터는 <b>매주</b> 가요(4~5번). 진통이 오면 1시간 반 거리 → 37주부터 서울에 머물 곳 정하기.</td><td>출산 때까지 지금처럼 가까워요.</td></tr>
-    <tr><td><b>조리원</b></td><td>서울에서 낳으면 서울 조리원(햇빛 440만) → 이천 집. 이천에서 낳으면 이천 조리원(약 290만).</td><td>서울 조리원 → 이천 새집. 조리원에 있는 2주 동안 남편이 이사를 끝내면 돼요.</td></tr>
-    <tr><td><b>아기 첫 접종·검진</b></td><td>처음부터 이천 소아과로.</td><td>BCG·B형간염 2차(1개월) 뒤 옮기면 소아과를 한 번 바꿔야 해요.</td></tr>
-    <tr><td><b>출생신고 주소</b></td><td>이천 → 이천 돈 받음.</td><td>서울 → 서울 돈을 다 신청한 뒤 이사.</td></tr>
-  </table></div>
-  </div>
-</div>
-
-<div class="how" id="h-move-hosp">
-  <div class="hd"><h3>🏥 출산 병원 고르기 — 서울 그대로 vs 이천·분당<span class="amt">돈보다 거리·안전</span></h3></div>
-  <div class="doit">
-  <div class="tbl"><table>
-    <tr><th>어디</th><th>좋은 점</th><th>아쉬운 점</th></tr>
-    <tr><td><b>서울 햇빛병원</b> (지금)</td><td>산부인과 전문병원 · 24시간 분만·무통 · 조리원 바로 옆 · 이미 옮기는 중</td><td>이천에서 1시간 20분~2시간 · 조리원 2주 440만(공구 400만)</td></tr>
-    <tr><td><b>이천</b> 양정분산부인과 · 마리나산부인과</td><td>집에서 가까움 · 둘 다 24시간 분만·제왕절개 · 부설 조리원 2주 약 290만(YJB)</td><td>둘 다 <b>의원급</b>(신생아 중환자실 없음) · 이천에서 분만 되는 곳은 이 2곳뿐</td></tr>
-    <tr><td><b>분당</b> (분당차여성병원 등)</td><td>이천에서 40~50분 · 큰 병원·신생아 중환자실 있는 곳이 많음</td><td>병원을 한 번 더 옮겨야 함 · 조리원값은 서울과 비슷</td></tr>
-  </table></div>
-  <p class="note">난임병원을 거쳐 온 임신이라 마음이 쓰이면 큰 병원 가까이가 안심돼요. <b>서울 햇빛병원 유지 + 37주부터 서울에서 지내기</b>가 지금 계획과 제일 잘 맞아요. 병원을 이천·분당으로 바꿀 거면 늦을수록 분만 예약이 차니까, <b>이사할 때(중기) 같이</b> 옮기는 게 편해요.</p>
-  </div>
-</div>
-
-<div class="how" id="h-move-after">
-  <div class="hd"><input type="checkbox" data-k="mv-after" id="mv-after"><h3>👶 출산 뒤 이천에서 받을 것 (출생신고를 이천에서 하면)<span class="amt">출생신고 때 '행복출산 원스톱'에 같이 체크</span></h3></div>
-  <div class="doit">
-    <ol class="steps">
-      <li><b>출생신고</b>(정부24 온라인 또는 이천 행정복지센터) → <span class="tap">행복출산 원스톱</span>에서 아이맞이지원금·아동기본수당·<b>이천 출산축하금 100만원</b> 같이 신청.</li>
-      <li><b>고용24</b>에서 고용보험 미적용자 출산급여 150만원 → 결정통지서를 받으면 이천시보건소에 <b>1인 자영업자 출산급여 90만원</b> 신청(출산일에 유이·아기 모두 이천 주민등록).</li>
-      <li><b>산후도우미</b>를 쓰면 끝나고 <b>60일 안에</b> 이천시보건소에 영수증·통장 사본 → 본인부담의 90% 환급(1월 19일 전 전입했을 때).</li>
-      <li><b>경기도 산후조리비 50만원</b>(이천사랑지역화폐): 지금은 2027년 6월생까지만 예산이 있어요. 7월생도 받게 되면 이 앱에 올릴게요.</li>
-    </ol>
-  </div>
-  <details class="more"><summary>자세히 보기 — 이천에서 덤으로 받을 것</summary><dl class="w6">
-    <div><dt>임산부 친환경 농산물</dt><dd>서울과 똑같이 1년에 <b>24만원어치</b> 친환경 농산물, 추첨(2026년 이천 750명). 2026년 접수는 <b>6/17~6/30</b>, ecoemall.com(문의 <span class="tel">031-6190-7325</span>). 2027년 6월에 유이는 임신 중이라 신청할 수 있어요.</dd></div>
-    <div><dt>신혼부부 대출이자</dt><dd>이천시 청년 신혼부부 전·월세 대출이자 지원 — 1년에 <b>최대 200만원</b>(대출잔액의 2% 안, 자녀 1명당 +0.2%p). 조건: 부부 모두 이천 주민등록, 혼인 7년 안, 한 명 이상 39세 이하, 무주택, 부부 합산 연소득 8천만원 이하, 이천 85㎡ 이하·전세 환산 3억 이하. 1년에 한 번 모집(2026년은 10/27~11/10, 잡아바어플라이). 공공임대 거주자나 다른 기관에서 비슷한 지원을 받은 적 있으면 제외돼요.</dd></div>
-    <div><dt>보건소</dt><dd>임신 21~26주 <b>무료 스케일링</b>, 34주 이후 <b>막달검사 무료</b>, 철분제 16주~출산 전(최대 5개월분, 택배 가능), 임산부 자동차 표지(출산 후 6개월까지, 이천 공영주차장 편의). 갈 때 신분증 필수.</dd></div>
+  <details class="more"><summary>자세히 보기 — 병원·진통·엄마들 선택</summary><dl class="w6">
+    <div><dt>출산 병원</dt><dd><b>서울 햇빛병원 그대로</b>가 지금 계획과 제일 잘 맞아요. 이천에서 분만되는 곳은 양정분·마리나산부인과 2곳(둘 다 의원급, 신생아 중환자실 없음, 부설 조리원 2주 약 290만원 · 햇빛 440만원). 분당(분당차여성병원 등)은 이천에서 40~50분이고 큰 병원이 많아요. 바꿀 거면 분만 예약이 차기 전, <b>이사할 때 같이</b>.</dd></div>
+    <div><dt>진통 오면</dt><dd>이천→미아동 약 80km, 차로 1시간 20분 안팎(막히면 2시간+). 진료 때 <span class="say">"이천으로 이사 가요. 1시간 반 거리인데 진통 오면 언제 출발해야 해요?"</span> 첫째는 보통 5분 간격이 1시간 이어지면 가는데, 멀면 <b>10분 간격일 때 미리 출발</b>하라는 병원이 많아요.</dd></div>
+    <div><dt>엄마들 선택</dt><dd>매일아이 투표 <b>출산 전 이사 625명 : 출산 후 27명</b>. "조리하면서 짐 싸기 힘들다", "신생아 있는 집에 사람 드나드는 게 불편하다"가 많았어요.</dd></div>
+    <div><dt>이천 덤</dt><dd>임산부 친환경 농산물 1년 24만원어치(추첨 · 2027년 6월 중순 ecoemall.com 신청) · 청년 신혼부부 전·월세 대출이자 1년 최대 200만원(부부 모두 이천 주민등록, 혼인 7년 안, 한 명 39세 이하, 무주택, 합산 연소득 8천만원 이하 · 매년 10~11월 모집) · 보건소 철분제(16주~)·막달검사 무료.</dd></div>
   </dl></details>
 </div>
 </section>
